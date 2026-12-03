@@ -1,0 +1,70 @@
+/* estilos.css: a folha de estilos da página de treino do Clube das Criaturas.
+   As classes "escondido" e "evoluido" só fazem efeito quando o JavaScript
+   as põe nos elementos. */
+
+/* O corpo da página: a letra, as cores de base e o espaço à volta. */
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: #222222;
+  background-color: #fef6e4;
+}
+
+/* O cartão da criatura: uma caixa branca com borda amarela e cantos redondos,
+   que não passa de 22rem de largura. */
+.cartao {
+  max-width: 22rem;
+  padding: 1rem;
+  border: 4px solid #f4c430;
+  border-radius: 1rem;
+  background-color: #ffffff;
+}
+
+/* O nome da criatura, sem a margem de cima, para ficar junto à borda. */
+.cartao h2 {
+  margin-top: 0;
+}
+
+/* A caixa dos botões: os três lado a lado, e os que não cabem passam para baixo. */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Os botões com a letra da página. Sem o font: inherit, o browser
+   dava-lhes uma letra mais pequena do que a do texto. */
+button {
+  padding: 0.5rem 1rem;
+  border: 2px solid #222222;
+  border-radius: 0.5rem;
+  font: inherit;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+/* Um botão desligado fica mais claro, e o cursor mostra que não se pode carregar. */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* O foco do teclado bem visível: uma moldura grossa, afastada do botão. */
+button:focus-visible {
+  outline: 3px solid #1f4e8c;
+  outline-offset: 2px;
+}
+
+/* Um elemento com esta classe não aparece na página.
+   O JavaScript põe-na e tira-a para mostrar e esconder. */
+.escondido {
+  display: none;
+}
+
+/* O nome da criatura depois de evoluir: cor de âmbar.
+   O JavaScript põe esta classe no h2 quando a criatura evolui. */
+.evoluido {
+  color: #b45309;
+}

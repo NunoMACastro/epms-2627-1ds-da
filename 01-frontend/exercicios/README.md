@@ -13,5 +13,6 @@ Uma ficha não é um laboratório. O [laboratório](../laboratorios/README.md) g
 | 03 CSS e Flexbox | [ficha](03-css-e-flexbox-exercicios.md) |
 | 04 Responsividade e Grid | [ficha](04-responsividade-e-grid-exercicios.md) |
 | 05 Acessibilidade e frameworks de CSS | [ficha](05-acessibilidade-e-frameworks-de-css-exercicios.md) |
+| 06 JavaScript e DOM | [ficha](06-javascript-e-dom-exercicios.md) |
 
 ![Rodapé](../../imagens/rodape.png)

@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Página de treino do laboratório de JavaScript e DOM: o cartão de uma
+     criatura inventada, o Faíscão. Tem o HTML e o CSS, e o JavaScript
+     escreves tu, passo a passo, no criaturas.js. Conteúdo fictício. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clube das Criaturas</title>
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+  <body>
+    <main>
+      <h1>Clube das Criaturas</h1>
+
+      <!-- O cartão da criatura. Cada elemento que o JavaScript vai mudar
+           tem um id, que é o nome por onde o script o encontra. -->
+      <article class="cartao">
+        <h2 id="nome">Faíscão</h2>
+        <p>Tipo: elétrico</p>
+        <p id="nivel">Nível 1</p>
+        <!-- Começa escondido: a classe "escondido" tem uma regra no CSS. -->
+        <p id="ataque" class="escondido">Ataque especial: Trovão Faiscante</p>
+
+        <div class="botoes">
+          <button id="botao-ataque">Mostrar ataque</button>
+          <button id="botao-treinar">Treinar</button>
+          <!-- Começa desligado: só se pode evoluir no nível 5. -->
+          <button id="botao-evoluir" disabled>Evoluir</button>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
