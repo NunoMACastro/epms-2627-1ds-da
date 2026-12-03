@@ -16,6 +16,7 @@ O frontend é a parte de uma aplicação que corre no browser, a que o utilizado
 | 04 Responsividade e Grid | [guia](04-responsividade-e-grid.md) | [laboratório](laboratorios/04-responsividade-e-grid-laboratorio.md) | [ficha](exercicios/04-responsividade-e-grid-exercicios.md) | [Estante Digital responsiva](../exemplos/frontend/estante-digital-responsiva/README.md) |
 | 05 Acessibilidade e frameworks de CSS | [guia](05-acessibilidade-e-frameworks-de-css.md) | [laboratório](laboratorios/05-acessibilidade-e-frameworks-de-css-laboratorio.md) | [ficha](exercicios/05-acessibilidade-e-frameworks-de-css-exercicios.md) | [Estante Digital acessível](../exemplos/frontend/estante-digital-acessivel/README.md) |
 | 06 JavaScript e DOM | [guia](06-javascript-e-dom.md) | [laboratório](laboratorios/06-javascript-e-dom-laboratorio.md) | [ficha](exercicios/06-javascript-e-dom-exercicios.md) | [Estante Digital com JavaScript](../exemplos/frontend/estante-digital-com-javascript/README.md) |
+| 07 Listas e eventos | [guia](07-listas-e-eventos.md) | [laboratório](laboratorios/07-listas-e-eventos-laboratorio.md) | [ficha](exercicios/07-listas-e-eventos-exercicios.md) | [Estante Digital com pesquisa](../exemplos/frontend/estante-digital-com-pesquisa/README.md) |
 
 Os guias, com a matéria de cada tema, estão nesta pasta. Os laboratórios estão em [laboratorios](laboratorios/README.md), e as fichas de exercícios, em [exercicios](exercicios/README.md).
 

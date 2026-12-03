@@ -9,6 +9,7 @@ Sites completos e comentados, para abrir no browser e ler no editor. Cada exempl
 - [Estante Digital responsiva](frontend/estante-digital-responsiva/README.md): as mesmas três páginas, que se adaptam à largura do ecrã, com a Grid e uma media query.
 - [Estante Digital acessível](frontend/estante-digital-acessivel/README.md): as mesmas três páginas depois da auditoria de acessibilidade, com o relatório e uma página de comparação com o Bootstrap.
 - [Estante Digital com JavaScript](frontend/estante-digital-com-javascript/README.md): as mesmas três páginas, com dois botões na página inicial, o modo escuro e a vista compacta.
+- [Estante Digital com pesquisa](frontend/estante-digital-com-pesquisa/README.md): as mesmas três páginas, com os recursos numa lista no script. Os cartões são desenhados pelo script e filtrados por um campo de pesquisa.
 - [Clube de Robótica](frontend/clube-de-robotica/README.md): um site de duas páginas, mais curto, com uma notícia e uma tabela de dados.
 
 ![Rodapé](../imagens/rodape.png)

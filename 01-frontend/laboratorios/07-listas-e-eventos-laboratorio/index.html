@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Página de treino do laboratório de listas e eventos: a equipa do Clube
+     das Criaturas. Tem o HTML e o CSS, e o JavaScript escreves tu, passo a
+     passo, no equipa.js. Conteúdo fictício. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A minha equipa | Clube das Criaturas</title>
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+  <body>
+    <main>
+      <h1>A minha equipa</h1>
+
+      <!-- O campo de pesquisa. O for do label liga-o ao campo pelo id. -->
+      <p class="pesquisa">
+        <label for="pesquisa">Procurar uma criatura pelo nome</label>
+        <input type="search" id="pesquisa">
+      </p>
+
+      <!-- A lista da equipa começa vazia: o equipa.js desenha lá dentro
+           um cartão por criatura. -->
+      <ul id="equipa" class="cartoes"></ul>
+
+      <!-- A mensagem da lista vazia, escondida até não haver criaturas para mostrar. -->
+      <p id="equipa-vazia" class="escondido">Não há nenhuma criatura para mostrar.</p>
+    </main>
+  </body>
+</html>
