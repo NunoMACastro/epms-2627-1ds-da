@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Página de treino do laboratório de formulários: a equipa do Clube das
+     Criaturas, como ficou no fim do laboratório de listas e eventos, com o
+     total dos níveis por cima da lista. O formulário acrescentas tu, passo
+     a passo. Conteúdo fictício. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A minha equipa | Clube das Criaturas</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="equipa.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>A minha equipa</h1>
+
+      <!-- O campo de pesquisa. O for do label liga-o ao campo pelo id. -->
+      <p class="pesquisa">
+        <label for="pesquisa">Procurar uma criatura pelo nome</label>
+        <input type="search" id="pesquisa">
+      </p>
+
+      <!-- O total dos níveis das criaturas à vista, que o equipa.js escreve. -->
+      <p id="total"></p>
+
+      <!-- A lista da equipa começa vazia: o equipa.js desenha lá dentro
+           um cartão por criatura. -->
+      <ul id="equipa" class="cartoes"></ul>
+
+      <!-- A mensagem da lista vazia, escondida até não haver criaturas para mostrar. -->
+      <p id="equipa-vazia" class="escondido">Não há nenhuma criatura para mostrar.</p>
+    </main>
+  </body>
+</html>

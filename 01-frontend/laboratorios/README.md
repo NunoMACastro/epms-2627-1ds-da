@@ -15,5 +15,6 @@ Um laboratório não é uma ficha de exercícios. No laboratório, aprendes a fa
 | 05 Acessibilidade e frameworks de CSS | [laboratório](05-acessibilidade-e-frameworks-de-css-laboratorio.md) |
 | 06 JavaScript e DOM | [laboratório](06-javascript-e-dom-laboratorio.md) |
 | 07 Listas e eventos | [laboratório](07-listas-e-eventos-laboratorio.md) |
+| 08 Formulários, validação e módulos | [laboratório](08-formularios-validacao-e-modulos-laboratorio.md) |
 
 ![Rodapé](../../imagens/rodape.png)

@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Página inicial da Estante Digital, o site de exemplo dos guias de
+     Desenvolvimento de Aplicações. Todo o conteúdo é fictício.
+     Nesta versão, a página tem um formulário para sugerir um recurso, que o
+     estante.js valida e acrescenta à lista. Os recursos e as regras da
+     sugestão estão noutro ficheiro, o dados.js, que é um módulo. Por isso,
+     a página abre-se por um servidor local, e não com duplo clique. -->
+<html lang="pt-PT">
+  <head>
+    <!-- A primeira linha do head diz ao browser como ler os acentos. -->
+    <meta charset="utf-8">
+    <!-- Sem esta linha, um telemóvel mostra a página como se fosse um ecrã largo e encolhe-a. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- O título aparece no separador do browser: primeiro a página, depois o site. -->
+    <title>Início | Estante Digital</title>
+    <!-- A folha de estilos: o mesmo ficheiro dá o aspeto às três páginas. -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- O comportamento da página. O type="module" diz que o estante.js é
+         um módulo: pode importar o que outro ficheiro exporta, e corre só
+         depois de o browser ler a página toda, como com o defer. Um módulo
+         só funciona numa página que chega por um servidor. -->
+    <script type="module" src="estante.js"></script>
+  </head>
+  <body>
+    <!-- Cabeçalho do site: repete-se igual em todas as páginas. -->
+    <header>
+      <p>
+        <!-- alt vazio porque o nome do site está escrito logo a seguir:
+             descrever o desenho só repetia a mesma informação. -->
+        <img src="imagens/logotipo.svg" alt="" width="48" height="48">
+        Estante Digital
+      </p>
+      <!-- A navegação principal é uma lista de ligações. -->
+      <nav>
+        <ul>
+          <!-- O aria-current diz ao leitor de ecrã que esta é a página onde se está.
+               O HTML não tem nenhum elemento que o diga. -->
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- O conteúdo principal: só existe um main por página. -->
+    <main>
+      <h1>Recursos de estudo recomendados pela turma</h1>
+      <p>
+        A Estante Digital reúne livros, vídeos e sítios que ajudaram alunos
+        de Desenvolvimento de Aplicações a estudar. Cada recurso tem uma
+        descrição curta. Os que já têm página própria têm uma ligação para ela.
+      </p>
+      <p>
+        Todos os recursos deste site são fictícios: foram inventados para
+        servir de exemplo nos guias da disciplina.
+      </p>
+
+      <!-- Os dois botões da página. São button, e não div nem ligações,
+           porque fazem uma ação na página e não levam a outro sítio.
+           O id de cada um é o nome por onde o estante.js o encontra. -->
+      <div class="opcoes">
+        <button id="botao-modo">Modo escuro</button>
+        <button id="botao-vista">Vista compacta</button>
+      </div>
+
+      <!-- A pesquisa. O label diz o que se escreve no campo, e o for liga-o
+           ao campo pelo id: carregar no texto do label põe o cursor no campo. -->
+      <p class="pesquisa">
+        <label for="pesquisa">Procurar um recurso pelo nome</label>
+        <input type="search" id="pesquisa">
+      </p>
+
+      <!-- A lista dos recursos começa vazia: o estante.js desenha lá dentro
+           um cartão por recurso. A classe "cartoes" dá-lhe a grelha do CSS. -->
+      <ul id="recursos" class="cartoes"></ul>
+
+      <!-- A mensagem da lista vazia, escondida até a pesquisa não encontrar nada. -->
+      <p id="sem-resultados" class="escondido">Nenhum recurso tem esse texto no nome.</p>
+
+      <!-- O formulário da sugestão. O browser faz primeiro as verificações do
+           HTML, o required e o maxlength, e só depois o estante.js recebe o envio. -->
+      <section class="sugestao">
+        <h2>Sugerir um recurso</h2>
+        <form id="formulario-sugestao">
+          <p>
+            <label for="nome">Nome do recurso</label>
+            <!-- required: o browser não deixa enviar o campo vazio.
+                 maxlength: não deixa escrever mais de 60 caracteres.
+                 aria-describedby: o leitor de ecrã lê também a mensagem de erro. -->
+            <input type="text" id="nome" required maxlength="60" aria-describedby="erro-nome">
+            <span id="erro-nome" class="erro"></span>
+          </p>
+          <p>
+            <label for="tipo">Tipo</label>
+            <!-- A primeira opção tem o valor vazio: com o required, o browser
+                 não deixa enviar sem escolher um tipo. -->
+            <select id="tipo" required>
+              <option value="">Escolhe o tipo</option>
+              <option value="livro">livro</option>
+              <option value="vídeo">vídeo</option>
+              <option value="sítio">sítio</option>
+              <option value="aplicação">aplicação</option>
+            </select>
+          </p>
+          <p>
+            <label for="descricao">Descrição curta</label>
+            <textarea id="descricao" rows="3" required maxlength="150" aria-describedby="erro-descricao"></textarea>
+            <span id="erro-descricao" class="erro"></span>
+          </p>
+          <button type="submit">Sugerir</button>
+        </form>
+        <!-- O output mostra o resultado de uma ação. O leitor de ecrã lê-o
+             quando o texto muda, sem ser preciso ARIA. -->
+        <output id="confirmacao"></output>
+      </section>
+    </main>
+
+    <!-- Rodapé do site: também se repete igual em todas as páginas. -->
+    <footer>
+      <p>
+        Estante Digital, site de exemplo dos materiais de Desenvolvimento de
+        Aplicações do 10.º ano. Conteúdo fictício.
+      </p>
+    </footer>
+  </body>
+</html>
