@@ -8,29 +8,7 @@ Pões o teu site a funcionar num telemóvel e num ecrã largo. Nada sai da pági
 
 No fim, a página inicial do exemplo fica assim, a 320 e a 1280 píxeis de largura:
 
-```text
-320 píxeis                              1280 píxeis
-┌──────────────────────────────────┐    ┌────────────────────────────────────────────────────┐
-│ Clube de Xadrez  Início Torneios │    │ Clube de Xadrez                   Início  Torneios │
-├──────────────────────────────────┤    ├────────────────────────────────────────────────────┤
-│ Aprende a jogar                  │    │ Aprende a jogar xadrez connosco                    │
-│ xadrez connosco                  │    │                                                    │
-│ Quando nos encontramos           │    │ Quando nos encontramos   O que precisas de trazer  │
-│ Às quartas-feiras...             │    │ Às quartas-feiras...     - Vontade de aprender.    │
-│ O que precisas de trazer         │    │                                                    │
-│ - Vontade de...                  │    │ As peças e como se movem                           │
-│ As peças e como se               │    │ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ │
-│ movem                            │    │ │ Rei          │ │ Dama         │ │ Torre        │ │
-│ ┌─────────────────────────────┐  │    │ └──────────────┘ └──────────────┘ └──────────────┘ │
-│ │ Rei: anda uma casa, em      │  │    │ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ │
-│ │ qualquer direção.           │  │    │ │ Bispo        │ │ Cavalo       │ │ Peão         │ │
-│ └─────────────────────────────┘  │    │ └──────────────┘ └──────────────┘ └──────────────┘ │
-│ ┌─────────────────────────────┐  │    │ ┌──────────────┐                                   │
-│ │ Dama: anda as casas que...  │  │    │ │ Roque        │                                   │
-│ └─────────────────────────────┘  │    │ └──────────────┘                                   │
-│ ...                              │    └────────────────────────────────────────────────────┘
-└──────────────────────────────────┘
-```
+![A página inicial do clube de xadrez a 320 e a 1280 píxeis de largura.](../../imagens/clube-de-xadrez-responsivo.png)
 
 1. [Fase 1: As ferramentas do programador simulam outros ecrãs](#fase-1-as-ferramentas-do-programador-simulam-outros-ecrãs)
 2. [Fase 2: Uma imagem não pode ser mais larga do que a caixa](#fase-2-uma-imagem-não-pode-ser-mais-larga-do-que-a-caixa)
@@ -44,7 +22,7 @@ No fim, a página inicial do exemplo fica assim, a 320 e a 1280 píxeis de largu
 ## O que precisas
 
 - O VS Code e o Chrome ou o Edge, com as ferramentas do programador.
-- A pasta do teu site, com o CSS do [laboratório do tema 03](03-css-e-flexbox-laboratorio.md), no GitHub, e o `registo.md` ao lado dela. Se o site ainda não está no GitHub, faz primeiro o [laboratório do tema 02 do Git](../../02-git/laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md). Se não acabaste o laboratório 03, copia o `estilos.css` completo da paragem 13 dele e guarda-o num commit.
+- A pasta do teu site, com o CSS do [laboratório do tema 03](03-css-e-flexbox-laboratorio.md), no GitHub, e o `registo.md` ao lado dela. Se o site ainda não está no GitHub, faz primeiro o [laboratório do tema 02 do Git](../../02-git/laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md).
 
 ## Preparar o projeto
 
@@ -52,9 +30,27 @@ No fim, a página inicial do exemplo fica assim, a 320 e a 1280 píxeis de largu
 
 2. Corre o `git status`. O que deves ver, no fim: `nothing to commit, working tree clean`.
 
-3. Abre o `registo.md`, com Open Recent, no menu File, e confirma o caminho, porque o portátil pode mostrar o de outro colega. Escreve no fim o título `## Laboratório da página que se adapta` e guarda.
+3. Se não acabaste o laboratório 03, faz primeiro duas coisas dele: o `link` nas páginas, da fase 1, e os cartões, da fase 9. Depois copia o `estilos.css` da paragem 13 e os ficheiros da [pasta de apoio](03-css-e-flexbox-laboratorio/README.md), a letra para `letras` e o tabuleiro para `imagens`. Guarda tudo num commit.
 
-4. Abre a página inicial do teu site no browser, com duplo clique no `index.html`, no Explorador de Ficheiros. Deixa o browser e o VS Code lado a lado.
+4. Abre o `registo.md`, com Open Recent, no menu File, e confirma o caminho, porque o portátil pode mostrar o de outro colega. Escreve no fim o título `## Laboratório da página que se adapta` e guarda.
+
+5. Abre a página inicial do teu site no browser, com duplo clique no `index.html`, no Explorador de Ficheiros. Deixa o browser e o VS Code lado a lado.
+
+6. Se a segunda página ainda tem a imagem provisória, troca-a por uma imagem do teu tema, com mais de 320 píxeis de largura. No exemplo, entra o diagrama da posição final da partida da final, da [pasta de apoio](04-responsividade-e-grid-laboratorio/README.md). Copia-o para a pasta `imagens` e apaga de lá a `imagem-provisoria.svg`. Em `torneios.html`, troca o parágrafo "A fotografia da final do torneio do ano passado vai entrar aqui.", o comentário e a imagem provisória por:
+
+   ```html
+   <p>A partida da final acabou com mate das brancas, nesta posição.</p>
+   <img src="imagens/posicao-final.svg" alt="Diagrama da posição final da partida da final: a torre branca em a8 dá mate ao rei preto em h8, com o rei branco em g6." width="400" height="400">
+   ```
+
+   O `alt` diz o que a imagem mostra a quem não a vê, e as medidas são as do ficheiro novo. No README, troca a linha da imagem provisória pela da nova. No exemplo, `O diagrama da final vem dos materiais da disciplina.` Guarda a troca num commit:
+
+   ```bash
+   git add torneios.html imagens README.md
+   git commit -m "Troca a imagem provisória pela imagem verdadeira"
+   ```
+
+   O que deves ver: `4 files changed`, com a imagem nova em `create mode` e a provisória em `delete mode`.
 
 ## Fase 1: As ferramentas do programador simulam outros ecrãs
 
@@ -66,7 +62,7 @@ Vês o teu site com a largura de um telemóvel, de um tablet e de um portátil, 
 
 3. Ainda a 320, abre a segunda página pelo menu, `torneios.html` no exemplo, que tem a imagem. O que deves ver: a imagem passa da margem direita, cortada, e a página mexe para o lado quando a arrastas com o rato. É a barra de deslocamento horizontal. Na barra de dispositivos, essa barra é fina e pode desaparecer, e o sinal seguro é a página mexer para o lado. É o primeiro defeito.
 
-4. Encontra o culpado. No separador Elements, passa o rato pelos elementos, de fora para dentro. Abre o `main` e a `section`, com o triângulo de cada um, e passa o rato pelo `img`. O que deves ver: o browser pinta na página cada elemento por onde passas. O `img` passa da margem direita, e a caixa que aparece ao lado diz `img 400 × 300`. A imagem tem 400 píxeis, e o ecrã só 320.
+4. Encontra o culpado. No separador Elements, passa o rato pelos elementos, de fora para dentro. Abre o `main` e a `section`, com o triângulo de cada um, e passa o rato pelo `img`. O que deves ver: o browser pinta na página cada elemento por onde passas. O `img` passa da margem direita, e a caixa que aparece ao lado diz `img 400 × 400`. A imagem tem 400 píxeis, e o ecrã só 320.
 
 5. No VS Code, abre as duas páginas e procura no `head` a linha do `viewport`, do tema 02. O que deves ver: `<meta name="viewport" content="width=device-width, initial-scale=1">` nas duas. Sem ela, o telemóvel desenhava a página com 980 píxeis. Se faltar numa página, copia-a da outra.
 
@@ -89,7 +85,7 @@ Corriges o primeiro defeito com uma regra que vale para todas as imagens do site
    }
    ```
 
-2. Antes de recarregares a página dos torneios, a 320 píxeis, prevê: a imagem fica com que largura, e com que altura? Depois recarrega, com F5. O que deves ver: a página já não mexe para o lado, e a imagem tem 288 píxeis de largura, a do conteúdo do `main`. Mas a altura ficou nos 300 do HTML, e a imagem provisória ganhou espaço vazio por cima e por baixo. Uma fotografia ficava esticada.
+2. Antes de recarregares a página dos torneios, a 320 píxeis, prevê: a imagem fica com que largura, e com que altura? Depois recarrega, com F5. O que deves ver: a página já não mexe para o lado, e a imagem tem 288 píxeis de largura, a do conteúdo do `main`. Mas a altura ficou nos 400 do HTML, e o diagrama ganhou espaço vazio por cima e por baixo. Uma fotografia ficava esticada.
 
 3. Acrescenta à regra a linha que falta e o comentário dela:
 
@@ -102,7 +98,7 @@ Corriges o primeiro defeito com uma regra que vale para todas as imagens do site
    }
    ```
 
-   Guarda e recarrega. O que deves ver: a imagem com 288 por 216 píxeis, sem espaço vazio. A 1280, volta aos 400 por 300, porque cabe na caixa.
+   Guarda e recarrega. O que deves ver: a imagem com 288 por 288 píxeis, sem espaço vazio. A 1280, volta aos 400 por 400, porque cabe na caixa.
 
 4. No `registo.md`, por baixo do título do laboratório, escreve o defeito em quatro linhas, como no exemplo:
 
@@ -139,7 +135,7 @@ Acrescentas um cartão à coleção, vês o problema do Flexbox e passas os cart
    <li>Roque: o rei e uma torre mexem-se na mesma jogada, uma vez por partida.</li>
    ```
 
-   Guarda e recarrega a página inicial a 1280 píxeis. O que deves ver: se o último cartão ficar sozinho na linha dele, ocupa a linha toda e é muito maior do que os outros. No exemplo, com sete cartões, o sétimo tem 928 píxeis, e os outros cerca de 299. Se nenhum cartão ficar sozinho na tua última linha, acrescenta itens até ficar um.
+   Guarda e recarrega a página inicial a 1280 píxeis. O que deves ver: se o último cartão ficar sozinho na linha dele, ocupa a linha toda e é muito maior do que os outros. No exemplo, com sete cartões, o sétimo tem 800 píxeis, e os outros 256. Se nenhum cartão ficar sozinho na tua última linha, acrescenta itens até ficar um.
 
 2. Em `estilos.css`, na regra `.cartoes`, troca as duas linhas do Flexbox, `display: flex;` e `flex-wrap: wrap;`, por estas duas:
 
@@ -150,7 +146,7 @@ Acrescentas um cartão à coleção, vês o problema do Flexbox e passas os cart
 
    Guarda e recarrega, a 1280. O que deves ver: três colunas iguais, e o último cartão na primeira coluna da última linha, com a mesma largura dos outros.
 
-3. Põe a largura em 320. O que deves ver: as três colunas continuam lá, com uns 100 píxeis cada. O texto dos cartões fica com uma ou duas palavras por linha, e a página volta a mexer para o lado. Três colunas fixas não servem num telemóvel, e a fase seguinte resolve isto.
+3. Põe a largura em 320. O que deves ver: as três colunas continuam lá, com uns 110 píxeis cada. O texto dos cartões fica com uma ou duas palavras por linha, e a página volta a mexer para o lado. Três colunas fixas não servem num telemóvel, e a fase seguinte resolve isto.
 
 ### Paragem 3
 
@@ -181,7 +177,7 @@ Trocas as três colunas fixas por tantas colunas quantas couberem, cada uma com 
    | ---: | ---: | ---: |
    | 320 | 1 | 288 píxeis |
    | 768 | 2 | 360 píxeis |
-   | 1280 | 3 | 299 píxeis |
+   | 1280 | 3 | 256 píxeis |
 
    Em nenhuma largura a página mexe para o lado, e o último cartão tem sempre a largura dos outros.
 
@@ -245,7 +241,7 @@ Pões duas partes da página inicial lado a lado nos ecrãs largos, como no teu 
 
 3. Guarda e recarrega a página inicial. Experimenta as larguras `470` e `480`, que é 30 vezes 16. O que deves ver: a 470, as duas secções uma por baixo da outra. A 480, lado a lado, cada uma com 216 píxeis. Se nada mudar, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-4. Ainda a 480, olha para os títulos das duas secções. O que deves ver, no exemplo: os dois partidos em duas linhas, "Quando nos" e "encontramos", "O que precisas de" e "trazer". As colunas são estreitas demais para eles. A largura de 30rem foi um palpite, e a fase seguinte troca-a por uma que vem do conteúdo.
+4. Ainda a 480, olha para os títulos das duas secções. O que deves ver, no exemplo: os dois partidos em duas linhas, "Quando nos" e "encontramos", "O que precisas" e "de trazer". As colunas são estreitas demais para eles. A largura de 30rem foi um palpite, e a fase seguinte troca-a por uma que vem do conteúdo.
 
 ### Paragem 5
 
@@ -259,19 +255,19 @@ Encontras a largura a partir da qual as duas partes cabem lado a lado e mudas o 
 
 1. Escolhe o que tem de caber em cada coluna. No exemplo, cada título numa só linha, porque um título partido custa a ler.
 
-2. Põe a largura em `700` e vai diminuindo, de 10 em 10: `690`, `680`, e assim por diante. Para em cada uma e olha para os títulos. O que deves ver, no exemplo: os dois numa linha até 630, e um deles partido a 620. O ponto de mudança fica entre 620 e 630.
+2. Põe a largura em `800` e vai diminuindo, de 10 em 10: `790`, `780`, e assim por diante. Para em cada uma e olha para os títulos. O que deves ver, no exemplo: os dois numa linha até 740, e um deles partido a 730. O ponto de mudança fica entre 730 e 740.
 
-3. Passa a largura para `rem`: divide-a por 16 e arredonda para cima. No exemplo, 630 a dividir por 16 dá 39,4, que arredonda para 40.
+3. Passa a largura para `rem`: divide-a por 16 e arredonda para cima. No exemplo, 740 a dividir por 16 dá 46,25, que arredonda para 47.
 
 4. Em `estilos.css`, muda a media query e o comentário dela para a tua largura. No exemplo:
 
    ```css
-   /* A partir de 40rem, as duas secções ficam lado a lado,
+   /* A partir de 47rem, as duas secções ficam lado a lado,
       e os dois títulos cabem numa linha cada. */
-   @media (min-width: 40rem) {
+   @media (min-width: 47rem) {
    ```
 
-5. Guarda e recarrega. Experimenta a última largura em que um título se partia e a tua largura em `rem` vezes 16. No exemplo, 620 e 640. O que deves ver: na primeira, as duas secções uma por baixo da outra; na segunda, lado a lado, com os dois títulos numa linha.
+5. Guarda e recarrega. Experimenta a última largura em que um título se partia e a tua largura em `rem` vezes 16. No exemplo, 730 e 752. O que deves ver: na primeira, as duas secções uma por baixo da outra; na segunda, lado a lado, com os dois títulos numa linha.
 
 6. Guarda o passo num commit:
 
@@ -287,7 +283,7 @@ Encontras a largura a partir da qual as duas partes cabem lado a lado e mudas o 
 
 O ponto de mudança é a largura em que o teu conteúdo cabe na arrumação larga, e o comentário da media query diz porquê.
 
-Pensa antes de continuares: porque é que não se usou 768 píxeis, a largura de um tablet? A resposta: a 768, os títulos já cabiam há muito, e entre 640 e 768 a página ficava numa coluna sem precisar. O ponto de mudança vem do conteúdo, e não de uma lista de aparelhos.
+Pensa antes de continuares: o exemplo ficou com 752 píxeis, perto dos 768 de um tablet. Porque é que não se usou logo 768? A resposta: a proximidade é um acaso. Com títulos mais curtos, entre o ponto do conteúdo e 768 a página ficava numa coluna sem precisar. O ponto de mudança vem do conteúdo, e não de uma lista de aparelhos.
 
 ## Fase 7: Um texto comprido não pode sair da caixa
 
@@ -296,14 +292,14 @@ Pões na página um endereço comprido, vês os dois problemas que ele cria e co
 1. Numa das duas secções lado a lado, acrescenta uma frase com um endereço comprido, inventado, acabado em `.example.com`. No exemplo, no parágrafo de "Quando nos encontramos":
 
    ```html
-   <p>Às quartas-feiras à tarde, na sala 12. Sabe mais em www.clubedexadrezdaescola.example.com.</p>
+   <p>Às quartas-feiras à tarde, na sala 12. Sabe mais em www.clubedexadrezdaescolasecundaria.example.com.</p>
    ```
 
    O domínio `example.com` existe só para exemplos, como o email do tema 01 do Git.
 
-2. Guarda e recarrega, a 320. O que deves ver: o endereço passa da margem direita, e a página volta a mexer para o lado. No separador Elements, passa o rato pela `section` do endereço: no exemplo, tem cerca de 315 píxeis e passa da margem direita.
+2. Guarda e recarrega, a 320. O que deves ver: o endereço passa da margem direita, e a página volta a mexer para o lado. No separador Elements, passa o rato pela `section` do endereço: no exemplo, tem cerca de 429 píxeis e passa da margem direita.
 
-3. Põe a largura em 640. O que deves ver, no exemplo: as duas secções lado a lado, mas com larguras diferentes. Passa o rato pelas duas `section`, no separador Elements: a da esquerda tem 315 píxeis, e a da direita 277. A coluna do endereço alargou até ele caber, e apertou a outra.
+3. Põe a largura em 752. O que deves ver, no exemplo: as duas secções lado a lado, mas com larguras diferentes. Passa o rato pelas duas `section`, no separador Elements: a da esquerda tem 429 píxeis, e a da direita 275. A coluna do endereço alargou até ele caber, e apertou a outra.
 
 4. Em `estilos.css`, na regra do `body`, acrescenta no fim:
 
@@ -312,7 +308,7 @@ Pões na página um endereço comprido, vês os dois problemas que ele cria e co
      overflow-wrap: anywhere;
    ```
 
-   Guarda e recarrega. O que deves ver: a 320, o endereço parte-se e a página não mexe para o lado; no exemplo, parte-se depois de `example.`. A 640, as duas secções voltam a ter a mesma largura, no exemplo 296 píxeis cada.
+   Guarda e recarrega. O que deves ver: a 320, o endereço parte-se e a página não mexe para o lado; no exemplo, parte-se a meio, depois de `escolasecund`. A 752, as duas secções voltam a ter a mesma largura, no exemplo 352 píxeis cada.
 
 5. No `registo.md`, escreve o terceiro defeito, com as mesmas quatro linhas. O defeito é o endereço que saía da página, a 320 píxeis.
 
@@ -346,15 +342,15 @@ Fazes a verificação completa nas duas páginas e envias o trabalho para o GitH
 
    ```bash
    git status
-   git log --oneline -4
+   git log --oneline -5
    git push
    ```
 
-   O que deves ver: o `git status` diz `Your branch is ahead of 'origin/main' by 4 commits.`. O `git log` mostra os quatro commits deste laboratório. O `git push` pede a frase-passe e acaba em `main -> main`.
+   O que deves ver: o `git status` diz `Your branch is ahead of 'origin/main' by 5 commits.`, ou `4 commits`, se não trocaste a imagem. O `git log` mostra o commit da imagem e os quatro das fases. O `git push` pede a frase-passe e acaba em `main -> main`.
 
 ### Paragem 8
 
-O teu site funciona de 320 a 1280 píxeis, com o zoom e com o teclado. Está no GitHub, com os quatro commits deste laboratório.
+O teu site funciona de 320 a 1280 píxeis, com o zoom e com o teclado. Está no GitHub, com os commits deste laboratório.
 
 Pensa antes de continuares: porque é que o zoom a 200% pode mudar a arrumação da página? A resposta: com o zoom, cada píxel do CSS ocupa dois do ecrã, e a página fica com metade da largura. As media queries respondem a essa largura, como se o ecrã fosse mais estreito.
 
@@ -390,15 +386,17 @@ A frase-passe é a da tua chave SSH, do tema 02 do Git. Vê o "Se alguma coisa f
 
 1. Na segunda página do teu site, põe o texto e a imagem lado a lado nos ecrãs largos, com uma media query. Escolhe o ponto de mudança pelo conteúdo e escreve no comentário dela porquê. Pista: o texto e a imagem precisam de uma caixa nova, só com os dois, como as duas secções da fase 5.
 2. Encontra a largura em que o menu do teu cabeçalho passa para baixo do nome do site. No `registo.md`, escreve essa largura e se o cabeçalho precisa de uma media query. Pista: o cabeçalho usa o `flex-wrap` do tema 03.
+3. Nos ecrãs largos, o fundo da página aparece dos dois lados da folha. A partir da largura em que isso acontece, dá mais espaço interior à folha e um título maior. Pista: a largura vem do `max-width` do `main`, e uma media query pode ter várias regras.
 
 ## Antes de terminares
 
 - [ ] Nenhuma página do teu site mexe para o lado, de 320 a 1280 píxeis.
+- [ ] A segunda página tem uma imagem do teu tema, e não a provisória, com um `alt` que diz o que ela mostra.
 - [ ] As imagens têm a regra com `max-width: 100%` e `height: auto`.
 - [ ] Os cartões estão numa grelha com `repeat(auto-fill, minmax(15rem, 1fr))`, e o último tem a largura dos outros.
 - [ ] Duas partes da página inicial ficam lado a lado nos ecrãs largos, com uma media query.
 - [ ] O comentário da media query diz porque escolheste o ponto de mudança.
 - [ ] O `registo.md` tem os três defeitos, cada um com o que viste, a largura, a causa e a correção.
-- [ ] O site está no GitHub, com os quatro commits deste laboratório.
+- [ ] O site está no GitHub, com o commit da imagem e os quatro das fases.
 
 ![Rodapé](../../imagens/rodape.png)

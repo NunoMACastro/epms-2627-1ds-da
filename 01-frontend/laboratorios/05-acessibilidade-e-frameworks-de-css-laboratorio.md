@@ -6,23 +6,9 @@
 
 Corriges os erros de acessibilidade de uma página de treino, com o Lighthouse e à mão, e fazes a mesma auditoria ao teu site. Depois, comparas três dos teus cartões com os mesmos feitos com o Bootstrap. Os exemplos são do clube de xadrez, e tu usas os teus textos.
 
-No fim, a página de comparação do exemplo fica assim, a 1280 píxeis de largura:
+Na fase 6, a página de comparação do exemplo fica assim, a 1280 píxeis de largura:
 
-```text
-┌────────────────────────────────────────────────────┐
-│ Clube de Xadrez                   Início  Torneios │
-├────────────────────────────────────────────────────┤
-│ As peças com o meu CSS e com o Bootstrap           │
-│ Com o meu CSS                                      │
-│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ │
-│ │ Rei: anda    │ │ Dama: anda   │ │ Torre: anda  │ │
-│ └──────────────┘ └──────────────┘ └──────────────┘ │
-│ Com o Bootstrap                                    │
-│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ │
-│ │ Rei: anda    │ │ Dama: anda   │ │ Torre: anda  │ │
-│ └──────────────┘ └──────────────┘ └──────────────┘ │
-└────────────────────────────────────────────────────┘
-```
+![A página de comparação do clube de xadrez, com os cartões dos dois lados.](../../imagens/clube-de-xadrez-comparacao-bootstrap.png)
 
 1. [Fase 1: As ferramentas automáticas só ajudam](#fase-1-as-ferramentas-automáticas-só-ajudam)
 2. [Fase 2: A auditoria faz-se à mão, com uma lista](#fase-2-a-auditoria-faz-se-à-mão-com-uma-lista)
@@ -100,7 +86,7 @@ Fazes a lista das oito verificações na página de treino, encontras os dois er
 
 3. Nomes. Em `index.html`, lê o texto de cada ligação como se estivesse sozinho, fora da frase. O que deves ver: "Encontros", "Torneio" e "Regras" dizem para onde levam, mas "clica aqui" não diz nada. O logótipo tem `alt=""`, e a ligação dele fica sem texto: é o erro que o Lighthouse já encontrou.
 
-4. Títulos, contraste e cor. No separador Elements, vê os títulos: a seguir ao `h1` vêm três `h4`. Depois, carrega no parágrafo da frase de destaque, por baixo do `h1`. No separador Styles, carrega no quadrado colorido ao lado de `color: #a8a8a8`. O que deves ver: na linha Contrast ratio da janela de escolher cores, o número 2.11, com um sinal de que não chega. Os títulos e o contraste são erros que o Lighthouse já encontrou. As ligações estão sublinhadas, e a cor passa.
+4. Títulos, contraste e cor. No separador Elements, vê os títulos: a seguir ao `h1` vêm três `h4`. Depois, carrega no parágrafo da frase de destaque, por baixo do `h1`. No separador Styles, carrega no quadrado colorido ao lado de `color: #a8a8a8`. O que deves ver: na linha Contrast ratio da janela de escolher cores, o número 2.13, com um sinal de que não chega. Os títulos e o contraste são erros que o Lighthouse já encontrou. As ligações estão sublinhadas, e a cor passa.
 
 5. Idioma e localização, e zoom. Em `index.html`, confirma que o `html` tem `lang="pt-PT"` e que há um `title`. O menu leva a partes da mesma página, e por isso não tem página atual. Carrega cinco vezes em Ctrl e na tecla +, ou Cmd e + no Mac, até o browser mostrar 200%. Volta com Ctrl e 0, ou Cmd e 0. O que deves ver: estas duas verificações passam.
 
@@ -111,18 +97,18 @@ Fazes a lista das oito verificações na página de treino, encontras os dois er
    À mão: a ligação "clica aqui" não diz para onde leva.
    ```
 
-7. Corrige o foco, com as regras do tema 03. Em `estilos.css`, substitui a regra `a:focus` e o comentário dela por:
+7. Corrige o foco, com as regras do tema 03. A página de treino não tem a cor das casas claras, e por isso a moldura do cabeçalho fica na cor do papel. Em `estilos.css`, substitui a regra `a:focus` e o comentário dela por:
 
    ```css
    /* O foco do teclado bem visível, afastado da ligação. */
    a:focus-visible {
-     outline: 3px solid var(--cor-principal);
+     outline: 3px solid var(--cor-tabuleiro);
      outline-offset: 2px;
    }
 
-   /* No cabeçalho, o fundo é da cor principal: a moldura passa a branca. */
+   /* No cabeçalho, o fundo é o tabuleiro: a moldura passa à cor do papel. */
    header a:focus-visible {
-     outline-color: #ffffff;
+     outline-color: var(--cor-papel);
    }
    ```
 
@@ -131,14 +117,14 @@ Fazes a lista das oito verificações na página de treino, encontras os dois er
 9. Corrige o contraste. Em `estilos.css`, na regra `.destaque`, troca a cor e o comentário:
 
    ```css
-   /* A frase de destaque, em cinzento-escuro: 6,61 de contraste com o fundo. */
+   /* A frase de destaque, em cinzento-escuro: 6,67 de contraste com o fundo. */
    .destaque {
      color: #555555;
      font-size: 1.25rem;
    }
    ```
 
-   Guarda os dois ficheiros e recarrega a página, com F5, ou Cmd+R no Mac. O que deves ver: com o Tab, a moldura branca no logótipo e no menu, e verde no "clica aqui". Os títulos das secções ficam maiores e verdes, e a frase de destaque mais escura. Na janela de escolher cores, o contraste dela passa a 6.61.
+   Guarda os dois ficheiros e recarrega a página, com F5, ou Cmd+R no Mac. O que deves ver: com o Tab, a moldura cor de papel no logótipo e no menu, e verde no "clica aqui". Os títulos das secções ficam maiores e continuam verdes, e a frase de destaque mais escura. Na janela de escolher cores, o contraste dela passa a 6.67.
 
 ### Paragem 2
 
@@ -194,10 +180,10 @@ Fazes a mesma auditoria a todas as páginas do teu site, registas cada problema 
 
    ```text
    Teclado: passou, nas duas páginas.
-   Foco: passou. A moldura é branca no cabeçalho e verde no resto.
+   Foco: passou. A moldura é clara no cabeçalho e verde no resto.
    Nomes: passou. A imagem dos torneios tem alt, e as ligações dizem para onde levam.
    Títulos: passou. Um h1 por página, e as secções com h2.
-   Contraste: passou. O mais baixo são os títulos verdes, com 8,09.
+   Contraste: passou. O mais baixo é o do cabeçalho sobre as casas mais claras do tabuleiro, com 4,78.
    Cor: passou. A ligação de volta, no texto, está sublinhada.
    Idioma e localização: falhou uma parte. O menu não diz em que página estou.
    Zoom: passou.
@@ -335,7 +321,7 @@ Crias no teu site uma página de comparação, com três dos teus cartões feito
    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
    ```
 
-   Guarda e recarrega. O que deves ver: os títulos ficam menos grossos e mudam de tamanho, e alguns espaços entre os elementos mudam. O fundo e as cores continuam os do teu site. Isto quer dizer que o CSS do Bootstrap chegou à página.
+   Guarda e recarrega. O que deves ver: os títulos mudam de tamanho e perdem o espaço por cima, e alguns espaços entre os elementos mudam. A letra, o fundo e as cores continuam os do teu site. Isto quer dizer que o CSS do Bootstrap chegou à página.
 
 3. No `main`, a seguir à secção "Com o meu CSS", acrescenta a secção com os mesmos três cartões, com as classes do Bootstrap:
 
@@ -367,7 +353,7 @@ Crias no teu site uma página de comparação, com três dos teus cartões feito
    </section>
    ```
 
-   Guarda e recarrega. Abre a barra de dispositivos, com Ctrl+Shift+M, ou Cmd+Shift+M no Mac, e põe a largura em 1280. O que deves ver: os cartões do Bootstrap quase iguais aos teus, três lado a lado, com a mesma largura.
+   Guarda e recarrega. Abre a barra de dispositivos, com Ctrl+Shift+M, ou Cmd+Shift+M no Mac, e põe a largura em 1280. O que deves ver: três cartões do Bootstrap lado a lado, com a largura dos teus, mas brancos, de borda fina e cinzenta. É a cara que o Bootstrap dá a todos os sites que o usam.
 
 4. Põe a largura em 320. O que deves ver: nas duas secções, um cartão por linha. Antes de passares para 900, prevê: quantas colunas tem cada grelha? Depois, põe a largura em 900. O que deves ver, no exemplo: os teus cartões em três colunas, e os do Bootstrap em duas. A tua grelha muda quando cabe mais um cartão de 15rem, e a do Bootstrap nos pontos dele, 576 e 992 píxeis.
 
@@ -460,13 +446,13 @@ Pensa antes de continuares: porque é que a secção do Bootstrap usa `ul` e `li
 
 Provocas um conflito de propósito, com o Bootstrap depois da tua folha, e encontras no separador Styles a regra que ganhou. Rever: [A ordem das folhas de estilos decide os conflitos](../05-acessibilidade-e-frameworks-de-css.md#a-ordem-das-folhas-de-estilos-decide-os-conflitos).
 
-1. Provoca o conflito. No `head` de `comparacao-bootstrap.html`, corta a linha do Bootstrap, com o comentário, e cola-a depois da linha do `estilos.css`. Guarda e recarrega. O que deves ver, no exemplo: o fundo da página fica branco, e os títulos perdem a cor do site.
+1. Provoca o conflito. No `head` de `comparacao-bootstrap.html`, corta a linha do Bootstrap, com o comentário, e cola-a depois da linha do `estilos.css`. Guarda e recarrega. O que deves ver, no exemplo: o texto passa à letra do sistema, e os títulos perdem a cor do site e ficam quase pretos.
 
-2. No separador Elements, carrega no `body`. No separador Styles, procura a tua regra `body`. O que deves ver: a tua `background-color` riscada. Mais acima está a regra `body` que ganhou, com `background-color: var(--bs-body-bg)`. À direita dela, está o nome de um ficheiro do Bootstrap, como `_reboot.scss` ou `bootstrap.min.css`. As duas regras têm a mesma especificidade, e ganha a que vem depois.
+2. No separador Elements, carrega no `body`. No separador Styles, procura a tua regra `body`. O que deves ver: a tua `font-family` e a tua `background-color` riscadas. Mais acima está a regra `body` do Bootstrap, que ganhou. À direita dela, está o nome de um ficheiro do Bootstrap, como `_reboot.scss` ou `bootstrap.min.css`. As duas regras têm a mesma especificidade, e ganha a que vem depois. O teu `background-image` não está riscado, porque o Bootstrap não o tem: no exemplo, o tabuleiro fica, e sem a imagem o fundo ficava branco.
 
-3. Carrega no `h1`. O que deves ver: a tua `color` riscada, e por cima uma regra do Bootstrap para os seis níveis de títulos, de `h1` a `h6`.
+3. Carrega no `h1`. O que deves ver: a tua `color` e o teu `font-weight` riscados. Por cima está uma regra do Bootstrap para os seis níveis de títulos, de `h1` a `h6`. A grossura dela não se nota, porque a tua letra só tem a grossura normal.
 
-4. Desfaz o conflito: volta a pôr a linha do Bootstrap, com o comentário, antes da do `estilos.css`. Guarda e recarrega. O que deves ver: o fundo e a cor dos títulos do teu site outra vez.
+4. Desfaz o conflito: volta a pôr a linha do Bootstrap, com o comentário, antes da do `estilos.css`. Guarda e recarrega. O que deves ver: a letra e a cor dos títulos do teu site outra vez.
 
 5. Corre o `git status`. O que deves ver: `nothing to commit, working tree clean`, porque o ficheiro voltou a ser igual ao do último commit. Se aparecer `modified: comparacao-bootstrap.html`, a linha não voltou ao sítio exato. Corre `git restore comparacao-bootstrap.html`, que devolve o ficheiro ao último commit.
 
@@ -474,34 +460,36 @@ Provocas um conflito de propósito, com o Bootstrap depois da tua folha, e encon
 
 A tua folha de estilos vem depois do Bootstrap, e nos conflitos com seletores iguais ganham as tuas regras.
 
-Pensa antes de continuares: com o Bootstrap depois da tua folha, as ligações do cabeçalho continuaram brancas. Porquê? A resposta: a tua regra `header a` tem dois elementos no seletor, e a regra `a` do Bootstrap tem só um. Com especificidades diferentes, ganha a mais específica, venha antes ou depois.
+Pensa antes de continuares: com o Bootstrap depois da tua folha, as ligações do cabeçalho continuaram com a cor do site. Porquê? A resposta: a tua regra `header a` tem dois elementos no seletor, e a regra `a` do Bootstrap tem só um. Com especificidades diferentes, ganha a mais específica, venha antes ou depois.
 
 ## Fase 8: Um framework tem vantagens e custos
 
 Vês o tamanho e a dependência das duas versões, personalizas os cartões do Bootstrap e registas a comparação. Rever: [Um framework tem vantagens e custos](../05-acessibilidade-e-frameworks-de-css.md#um-framework-tem-vantagens-e-custos).
 
-1. Tamanho. Na página de comparação, abre o separador Network, marca a caixa Disable cache, se não estiver marcada, e recarrega. Sem a cache, o browser volta a pedir todos os ficheiros. O que deves ver: uma linha para cada ficheiro, com o tamanho na coluna Size. O `bootstrap.min.css` tem cerca de 23 kB, porque o jsDelivr o envia comprimido, e o teu `estilos.css` poucos kB. Na barra de baixo, o valor de "resources" passa dos 230 kB, quase todo do Bootstrap descomprimido.
+1. Tamanho. Na página de comparação, abre o separador Network, marca a caixa Disable cache, se não estiver marcada, e recarrega. Sem a cache, o browser volta a pedir todos os ficheiros. O que deves ver: uma linha para cada ficheiro, com o tamanho na coluna Size. O `bootstrap.min.css` tem cerca de 23 kB, porque o jsDelivr o envia comprimido, e o teu `estilos.css` poucos kB. Na barra de baixo, o valor de "resources" passa dos 340 kB. No exemplo, uns 230 kB são do Bootstrap descomprimido, e 107 kB do ficheiro da letra.
 
 2. Dependência. Com o Disable cache ainda marcado, escolhe Offline no menu que diz No throttling, e recarrega a página. O que deves ver: a linha do `bootstrap.min.css` a vermelho, com o pedido falhado. Os cartões do Bootstrap ficam uma lista simples, com bolinhas e sem bordas, e os teus não mudam. Volta a pôr No throttling, tira a marca do Disable cache e recarrega.
 
 3. Personalização. Em `estilos.css`, a seguir à regra `.cartoes li`, acrescenta:
 
    ```css
-   /* Na página de comparação, os cartões do Bootstrap com a borda dos meus cartões.
-      A --bs-card-border-color é a variável do Bootstrap para a cor da borda. */
+   /* Na página de comparação, os cartões do Bootstrap com a borda e o fundo dos meus.
+      As variáveis --bs-card- são as que o Bootstrap usa para desenhar o cartão. */
    .card {
-     --bs-card-border-color: var(--cor-borda);
+     --bs-card-border-width: 3px;
+     --bs-card-border-color: var(--cor-tabuleiro);
+     --bs-card-bg: var(--cor-casa-clara);
    }
    ```
 
-   Guarda e recarrega. O que deves ver: a borda dos cartões do Bootstrap com a cor da borda dos teus. No separador Styles, com um `.card` escolhido, a tua regra aparece por cima da do Bootstrap.
+   Guarda e recarrega. Usa as variáveis das tuas cores. O que deves ver: os cartões do Bootstrap com a borda e o fundo dos teus. No separador Styles, com um `.card` escolhido, a tua regra aparece por cima da do Bootstrap. Para o Bootstrap ter a cara do teu site, tiveste de lhe mudar as variáveis uma a uma.
 
 4. No `registo.md`, escreve o título `### O meu CSS e o Bootstrap` e quatro linhas: a dependência, o tamanho, a personalização e quando usarias um framework. No exemplo:
 
    ```text
    Dependência: o Bootstrap vem do jsDelivr. Sem Internet, os cartões dele ficam uma lista simples, e os meus não mudam.
    Tamanho: o Bootstrap tem cerca de 23 kB pela rede e mais de 230 kB descomprimido. O meu estilos.css tem poucos kB.
-   Personalização: mudei a borda dos cartões do Bootstrap com a variável --bs-card-border-color, da documentação do Bootstrap.
+   Personalização: dei aos cartões do Bootstrap a borda e o fundo dos meus, com três variáveis da documentação dele.
    Quando usar: num site grande, feito por uma equipa com pouco tempo. No meu site, o meu CSS chega e funciona sem Internet.
    ```
 
@@ -509,7 +497,7 @@ Vês o tamanho e a dependência das duas versões, personalizas os cartões do B
 
    ```bash
    git add estilos.css
-   git commit -m "Personaliza a borda dos cartões do Bootstrap"
+   git commit -m "Personaliza os cartões do Bootstrap"
    git status
    git log --oneline -4
    git push

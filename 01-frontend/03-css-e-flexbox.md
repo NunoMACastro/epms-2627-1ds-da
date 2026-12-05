@@ -278,6 +278,27 @@ Há mais quatro propriedades de texto que vais usar:
 
 O `line-height` escreve-se muitas vezes sem unidade, como `1.5`, que quer dizer uma vez e meia o tamanho da letra. Num parágrafo comprido, linhas com mais espaço entre elas leem-se melhor. O número decimal escreve-se com ponto, e não com vírgula.
 
+### Uma letra guardada no site
+
+A lista do `font-family` só usa letras que já estão no computador de quem abre a página. Para usares outra, guardas o ficheiro dela na pasta do site e dás-lhe um nome com a regra `@font-face`. É uma regra especial: começa por `@` e não tem seletor.
+
+```css
+@font-face {
+  font-family: "Young Serif";
+  src: url("letras/young-serif.ttf");
+}
+```
+
+O `font-family` desta regra não muda a letra de nenhum elemento: só dá o nome à letra. O `url` diz onde está o ficheiro, com um caminho que conta a partir da folha de estilos. Depois, o nome usa-se como o de qualquer outra letra, no princípio de uma lista:
+
+```css
+h1 {
+  font-family: "Young Serif", Georgia, serif;
+}
+```
+
+Se o browser não encontrar o ficheiro, usa a letra seguinte da lista. As letras das Google Fonts, em `fonts.google.com`, têm uma licença que deixa guardá-las num site, desde que o ficheiro da licença vá com elas. Quando a letra não é tua, o README do site diz de onde veio e que licença tem.
+
 ### As unidades: px e rem
 
 Os tamanhos escrevem-se com um número e uma unidade, sem espaço entre eles: `16px` ou `1rem`. As duas unidades que vais usar mais são estas:
@@ -326,7 +347,7 @@ h1 {
 
 O nome da variável começa por dois hífens, como `--cor-principal`. Para a usar, escreve-se `var(` e o nome, e fecha-se o parêntese. O `:root` é um seletor especial, com dois pontos à frente, que apanha sempre o elemento `html`, o que embrulha a página toda. Como as variáveis se herdam, uma variável escrita no `:root` serve para todos os elementos da página.
 
-Agora, para mudar o azul do site inteiro, muda-se uma só linha. Dá às variáveis nomes em português que digam para que servem, como `--cor-principal` ou `--espaco`, e não a cor que têm hoje.
+Agora, para mudar o azul do site inteiro, muda-se uma só linha. Dá às variáveis nomes em português que digam para que servem, como `--cor-principal` ou `--espaco`, e não a cor que têm hoje. Uma cor também pode ter o nome da coisa de onde vem, no mundo do site, como `--cor-tabuleiro`.
 
 ## Parte 5: Cada elemento é uma caixa
 
@@ -396,6 +417,8 @@ O fundo de uma caixa muda-se com `background-color`, e pinta o conteúdo e o esp
 O `solid` é uma linha contínua, e há outros estilos, como `dashed`, tracejada. O `border-radius` arredonda os cantos: quanto maior o valor, mais redondos. Cada cartão fica uma caixa branca, com uma borda fina azulada e os cantos redondos.
 
 Uma borda só num lado escreve-se com a propriedade desse lado. A dica da página do livro tem uma barra grossa à esquerda, com `border-left: 0.5rem solid #1f4e8c`.
+
+O fundo também pode ser uma imagem, com `background-image` e o caminho dela, como `background-image: url("imagens/tabuleiro.svg")`. Uma imagem mais pequena do que a caixa repete-se, ao lado e por baixo, até a encher. Uma imagem pequena pode fazer um padrão, como as casas de um tabuleiro. Para isso, o lado direito dela continua no esquerdo, e o de baixo no de cima. Junta-lhe sempre uma `background-color` parecida, para o texto se ler enquanto a imagem não chega.
 
 ### Elementos de bloco e elementos em linha
 
@@ -966,8 +989,9 @@ Como se corrige: põe o `display: flex` no elemento que contém diretamente as c
 
 As propriedades deste guia, e o que cada uma faz:
 
-- `color` e `background-color`: a cor do texto e a cor do fundo.
+- `color`, `background-color` e `background-image`: a cor do texto, a cor do fundo e uma imagem de fundo.
 - `font-family`, `font-size`, `font-weight`, `line-height` e `text-align`: o tipo de letra, o tamanho, a grossura, a altura da linha e o alinhamento do texto.
+- `@font-face`: a regra que dá um nome a uma letra guardada num ficheiro do site.
 - `width` e `max-width`: a largura e a largura máxima. `box-sizing`: o que a largura mede.
 - `padding`, `border`, `border-radius` e `margin`: o espaço interior, a borda, os cantos redondos e a margem.
 - `display`: o comportamento da caixa, como `block`, `inline` ou `flex`.

@@ -1,11 +1,11 @@
 /* estilos.css: a folha de estilos da página de treino do laboratório de acessibilidade.
    Tem erros de acessibilidade de propósito, para os encontrares no laboratório. */
 
-/* As cores e o espaço da página, cada um com um nome. */
+/* As cores e o espaço da página. As cores têm os nomes do material do clube. */
 :root {
-  --cor-principal: #2f4f3a;
-  --cor-texto: #222222;
-  --cor-fundo: #f4f1ea;
+  --cor-tabuleiro: #3f6b4a;
+  --cor-papel: #f7f2e4;
+  --cor-tinta: #221c17;
   --espaco: 1rem;
 }
 
@@ -14,13 +14,22 @@
   box-sizing: border-box;
 }
 
-/* O corpo da página: a letra e as cores que os outros elementos herdam. */
+/* O corpo da página: o tabuleiro onde a folha está pousada,
+   e a letra e as cores que os outros elementos herdam. */
 body {
   margin: 0;
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-family: Georgia, serif;
+  font-size: 1.125rem;
   line-height: 1.5;
-  color: var(--cor-texto);
-  background-color: var(--cor-fundo);
+  color: var(--cor-tinta);
+  background-color: var(--cor-tabuleiro);
+}
+
+/* O cabeçalho e o rodapé com a largura da folha, por cima e por baixo dela. */
+header,
+footer {
+  max-width: 52rem;
+  margin: 0 auto;
 }
 
 /* O cabeçalho: o logótipo de um lado e o menu do outro. */
@@ -31,7 +40,6 @@ header {
   align-items: center;
   gap: var(--espaco);
   padding: var(--espaco);
-  background-color: var(--cor-principal);
 }
 
 /* O menu: os itens lado a lado, sem bolinhas nem recuo. */
@@ -44,9 +52,9 @@ nav ul {
   list-style: none;
 }
 
-/* As ligações do cabeçalho ficam brancas, sobre o fundo verde. */
+/* As ligações do cabeçalho na cor do papel, sobre o tabuleiro. */
 header a {
-  color: #ffffff;
+  color: var(--cor-papel);
 }
 
 /* A moldura do foco parecia feia, e por isso tirou-se. */
@@ -54,17 +62,18 @@ a:focus {
   outline: none;
 }
 
-/* O conteúdo ao centro, sem passar de uma largura confortável para ler. */
+/* O conteúdo é a folha de papel, ao centro, sem passar de uma largura confortável. */
 main {
-  max-width: 60rem;
+  max-width: 52rem;
   margin: 0 auto;
   padding: var(--espaco);
+  background-color: var(--cor-papel);
 }
 
-/* Os títulos na cor principal. */
+/* Os títulos na cor do tabuleiro. */
 h1,
 h4 {
-  color: var(--cor-principal);
+  color: var(--cor-tabuleiro);
 }
 
 /* A frase de destaque, em cinzento claro, para se distinguir do resto do texto. */
@@ -73,9 +82,9 @@ h4 {
   font-size: 1.25rem;
 }
 
-/* O rodapé: letra mais pequena, ao centro. */
+/* O rodapé: letra mais pequena, na cor do papel, por baixo da folha. */
 footer {
   padding: var(--espaco);
   font-size: 0.875rem;
-  text-align: center;
+  color: var(--cor-papel);
 }

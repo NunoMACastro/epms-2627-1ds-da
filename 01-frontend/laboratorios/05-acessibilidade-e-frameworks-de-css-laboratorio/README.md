@@ -10,7 +10,7 @@ Esta pasta tem a página inicial de um clube de xadrez inventado. A página tem 
 
 - [`index.html`](index.html): a página, com o cabeçalho, o menu, três secções e o rodapé.
 - [`estilos.css`](estilos.css): a folha de estilos da página.
-- [`logotipo.svg`](logotipo.svg): o logótipo do clube, um peão verde num quadrado branco.
+- [`logotipo.svg`](logotipo.svg): o logótipo do clube, um peão verde num quadrado cor de papel.
 
 ## Como copiar os ficheiros
 
