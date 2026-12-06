@@ -8,21 +8,7 @@ Acrescentas à página da equipa de criaturas um formulário para capturar uma c
 
 No fim da fase 6, com um nome repetido, o formulário fica assim:
 
-```text
-Capturar uma criatura
-
-Nome
-[Gotinha             ]
-Já há uma criatura com esse nome na equipa.
-
-Tipo
-[água                ]
-
-Nível, de 1 a 10
-[4                   ]
-
-[Capturar]
-```
+![A página da equipa com o formulário da captura num cupão e a mensagem de erro por baixo do nome.](../../imagens/clube-das-criaturas-captura.png)
 
 1. [Fase 1: O formulário junta os campos e o botão de enviar](#fase-1-o-formulário-junta-os-campos-e-o-botão-de-enviar)
 2. [Fase 2: O preventDefault impede o envio de recarregar a página](#fase-2-o-preventdefault-impede-o-envio-de-recarregar-a-página)

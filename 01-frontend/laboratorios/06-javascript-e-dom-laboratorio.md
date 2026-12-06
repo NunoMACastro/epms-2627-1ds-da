@@ -8,17 +8,7 @@ Fazes funcionar os três botões do cartão de uma criatura inventada, o Faísc�
 
 No fim da fase 6, o cartão fica assim, depois de evoluir:
 
-```text
-Clube das Criaturas: a equipa de Rita
-
-┌──────────────────────────────────────────────┐
-│ Megafaíscão                                  │
-│ Tipo: elétrico                               │
-│ Nível 5                                      │
-│ Ataque especial: Trovão Faiscante            │
-│ [Esconder ataque]  [Treinar]  [Já evoluiu]   │
-└──────────────────────────────────────────────┘
-```
+![O cartão do Megafaíscão, um cromo numa caderneta amarela, com o ataque e os três botões.](../../imagens/clube-das-criaturas-faiscao.png)
 
 1. [Fase 1: O script liga-se no head, com defer](#fase-1-o-script-liga-se-no-head-com-defer)
 2. [Fase 2: O textContent muda o texto](#fase-2-o-textcontent-muda-o-texto)
@@ -290,7 +280,7 @@ O botão "Evoluir" liga-se quando a criatura chega ao nível 5. Quando a criatur
    botaoEvoluir.addEventListener("click", evoluir);
    ```
 
-5. Guarda, recarrega, treina até ao "Nível 5" e carrega em "Evoluir". O que deves ver: o nome passa a "Megafaíscão", cor de âmbar, e o botão diz "Já evoluiu" e fica outra vez desligado.
+5. Guarda, recarrega, treina até ao "Nível 5" e carrega em "Evoluir". O que deves ver: o nome passa a "Megafaíscão", amarelo-dourado, e o botão diz "Já evoluiu" e fica outra vez desligado.
 
 6. Antes de carregares, prevê: depois de evoluir, o que acontece ao "Evoluir" se treinares mais uma vez? Carrega em "Treinar". O que deves ver: "Nível 6", e o "Já evoluiu" volta a ligar-se. A resposta: com o nível 6, a condição `nivel >= 5` continua a dar `true`, e o `treinar` liga o botão outra vez. A criatura podia evoluir duas vezes.
 
@@ -458,7 +448,7 @@ O teu site ganha um script, com um botão que mostra e esconde uma curiosidade e
    <button id="botao-curiosidade">Mostrar uma curiosidade</button>
    ```
 
-4. No fim do `estilos.css` do site, acrescenta as duas regras de que o script precisa. Escolhe outras cores para o destaque, se quiseres, desde que o texto continue a ler-se bem:
+4. No fim do `estilos.css` do site, acrescenta as duas regras de que o script precisa. No destaque, usa duas variáveis do teu `:root`. A cor do texto vai para uma borda grossa, e a cor clara do fundo vai para o fundo do cartão. No clube de xadrez são a `--cor-tinta` e a `--cor-papel`; na Estante Digital, a `--cor-texto` e a `--cor-fundo`. No guia, o destaque da Estante é dourado, mas no teu site usa as tuas cores:
 
    ```css
    /* Um elemento com esta classe não aparece na página.
@@ -469,14 +459,16 @@ O teu site ganha um script, com um botão que mostra e esconde uma curiosidade e
 
    /* O cartão em destaque: o site.js põe esta classe no primeiro cartão,
       quando o valor dele chega ao limite. O seletor tem duas classes
-      para ganhar à regra .cartoes li, que dá a borda e o fundo a todos os cartões. */
+      para ganhar à regra .cartoes li, que dá a borda e o fundo a todos os cartões.
+      As cores vêm das variáveis do site: a do texto na borda e a do fundo claro
+      no fundo, e o texto e as ligações ficam com as cores de sempre. */
    .cartoes .destaque {
-     border: 3px solid #b8860b;
-     background-color: #fff6d6;
+     border: 5px solid var(--cor-tinta);
+     background-color: var(--cor-papel);
    }
    ```
 
-   Se o destaque não aparecer no passo 6, vê [Nada muda, e a consola está limpa](#nada-muda-e-a-consola-está-limpa).
+   Troca os dois nomes pelos do teu `:root`. Se o destaque não aparecer no passo 6, vê [Nada muda, e a consola está limpa](#nada-muda-e-a-consola-está-limpa).
 
 5. No `site.js`, no fim do ficheiro, acrescenta o botão da curiosidade. É o mesmo caminho do ataque do Faíscão:
 
@@ -520,7 +512,7 @@ O teu site ganha um script, com um botão que mostra e esconde uma curiosidade e
    }
    ```
 
-   Guarda e recarrega. O que deves ver: o primeiro cartão com a borda dourada e o fundo amarelo-claro.
+   Guarda e recarrega. O que deves ver: o primeiro cartão com a borda escura e grossa e o fundo claro. O texto e as ligações ficam como nos outros cartões. Mede o contraste do texto no fundo novo, como no laboratório 03: no clube de xadrez, 15,1.
 
 7. Testa a fronteira. Troca o `8` por `4`, guarda e recarrega: o cartão fica como os outros. Troca por `5`: o cartão fica em destaque, por causa do `>=`. No fim, deixa o valor que o teu primeiro item tem mesmo.
 
@@ -559,7 +551,7 @@ Ficou um ponto de paragem ligado. Carrega no botão Resume, ou em F8, ou Cmd+\ n
 
 ### Nada muda, e a consola está limpa
 
-Confirma, no separador Elements, se a classe muda no elemento quando carregas. Se muda, o problema está no CSS. Ou o nome da classe é diferente, com outras maiúsculas ou outra letra, ou uma regra mais específica ganha à tua. A `.cartoes li`, por exemplo, ganha a uma regra só com `.destaque`. Seleciona o elemento e vê, à direita, no separador Styles, que regra ficou riscada. Se a classe não muda, põe um `console.log` no início da função, para ver se ela corre.
+Confirma, no separador Elements, se a classe muda no elemento quando carregas. Se muda, o problema está no CSS. Ou o nome da classe é diferente, com outras maiúsculas ou outra letra, ou uma regra mais específica ganha à tua. A `.cartoes li`, por exemplo, ganha a uma regra só com `.destaque`. Seleciona o elemento e vê, à direita, no separador Styles, que regra ficou riscada. Se o cartão em destaque fica sem borda nem fundo, os nomes das variáveis não existem no teu `estilos.css`: troca-os pelos do teu `:root`. Se a classe não muda, põe um `console.log` no início da função, para ver se ela corre.
 
 ## Desafios
 

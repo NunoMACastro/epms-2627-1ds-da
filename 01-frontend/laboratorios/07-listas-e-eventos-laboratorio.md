@@ -8,18 +8,7 @@ Constróis a página da tua equipa de criaturas: a equipa vive numa lista, no sc
 
 No fim da fase 9, com "inha" escrito no campo, a página fica assim:
 
-```text
-A minha equipa
-
-Procurar uma criatura pelo nome
-[inha                ]
-
-┌──────────────────────┐ ┌──────────────────────┐
-│ Gotinha              │ │ Brasinha             │
-│ Tipo: água. Nível 3. │ │ Tipo: fogo. Nível 4. │
-│ [Libertar]           │ │ [Libertar]           │
-└──────────────────────┘ └──────────────────────┘
-```
+![A página da equipa com "inha" no campo: os cromos da Gotinha e da Brasinha, com o botão Libertar.](../../imagens/clube-das-criaturas-equipa.png)
 
 1. [Fase 1: Um objeto junta os dados de uma coisa](#fase-1-um-objeto-junta-os-dados-de-uma-coisa)
 2. [Fase 2: Uma lista guarda vários objetos](#fase-2-uma-lista-guarda-vários-objetos)
@@ -127,7 +116,7 @@ Desenhas o primeiro cartão: o da primeira criatura da lista. Rever: [O createEl
    listaDaEquipa.append(cartao);
    ```
 
-2. Guarda e recarrega. O que deves ver: um cartão com o nome "Faíscão", com a borda amarela. No separador Elements, dentro do `<ul id="equipa" class="cartoes">`, aparece um `<li>` com um `<h2>`. No VS Code, o `index.html` continua com a lista vazia: o cartão existe só no DOM.
+2. Guarda e recarrega. O que deves ver: um cromo com o nome "Faíscão", numa faixa azul. No separador Elements, dentro do `<ul id="equipa" class="cartoes">`, aparece um `<li>` com um `<h2>`. No VS Code, o `index.html` continua com a lista vazia: o cartão existe só no DOM.
 
 3. O cartão fica com o tipo e o nível. A seguir à linha `cartao.append(nome);`, e antes da linha `listaDaEquipa.append(cartao);`, acrescenta:
 

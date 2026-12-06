@@ -1,15 +1,79 @@
 /* estilos.css: a folha de estilos da página da equipa do Clube das Criaturas.
-   A classe "escondido" e o atributo aria-invalid só fazem efeito quando o
-   JavaScript os põe num elemento. */
+   A página é uma caderneta de cromos, e cada criatura é um cromo colado nela.
+   A classe "escondido" já vem no HTML, na mensagem da lista vazia, e o
+   JavaScript tira-a e põe-a. O atributo aria-invalid é o JavaScript que o põe. */
 
-/* O corpo da página: a letra, as cores de base e o espaço à volta. */
+/* As cores da caderneta, cada uma com um nome. */
+:root {
+  --cor-caderneta: #f4c542;
+  --cor-pontinhos: #e8b730;
+  --cor-tinta: #1d1b3a;
+  --cor-cromo: #ffffff;
+  --cor-contorno: #b8901c;
+  --cor-faixa: #2b4c9b;
+  --cor-erro: #b00020;
+}
+
+/* A largura de cada caixa inclui o espaço interior e a borda. */
+* {
+  box-sizing: border-box;
+}
+
+/* O corpo da página: a página amarela da caderneta e a letra do texto.
+   O radial-gradient desenha um pontinho, como os da impressão, e o
+   background-size repete-o de 14 em 14 píxeis. */
 body {
   margin: 0;
-  padding: 1rem;
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  padding: 1.5rem 1rem 3rem;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: 1.0625rem;
   line-height: 1.5;
-  color: #222222;
-  background-color: #fef6e4;
+  color: var(--cor-tinta);
+  background-color: var(--cor-caderneta);
+  background-image: radial-gradient(var(--cor-pontinhos) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+/* O conteúdo ao centro, sem passar de uma largura confortável. */
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+/* O título, como a etiqueta impressa de uma página da caderneta:
+   letras brancas numa tira escura. O transform: rotate inclina-a um pouco. */
+h1 {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.25rem 0.75rem;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--cor-cromo);
+  background-color: var(--cor-tinta);
+  transform: rotate(-1.5deg);
+}
+
+/* Os botões: pequenos e escuros, com a letra amarela. O border-radius de
+   999px arredonda as pontas por completo. Sem o font: inherit, o browser
+   dava-lhes uma letra mais pequena do que a do texto. */
+button {
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--cor-tinta);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: bold;
+  color: var(--cor-caderneta);
+  background-color: var(--cor-tinta);
+  cursor: pointer;
+}
+
+/* O foco do teclado bem visível, nos botões, no campo e na lista do tipo. */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
 }
 
 /* O campo de pesquisa: o rótulo por cima e o campo com a letra da página. */
@@ -22,51 +86,56 @@ body {
   width: 100%;
   max-width: 20rem;
   padding: 0.5rem;
-  border: 2px solid #222222;
-  border-radius: 0.5rem;
+  border: 3px solid var(--cor-tinta);
+  border-radius: 0.4rem;
   font: inherit;
+  background-color: var(--cor-cromo);
 }
 
-/* A lista da equipa: uma grelha com tantas colunas quantas couberem,
-   cada uma com pelo menos 12rem, sem as bolinhas nem o recuo da lista. */
+/* A equipa: os cromos lado a lado, nas casas da página, com tantas colunas
+   quantas couberem, cada uma com pelo menos 12rem, sem as bolinhas nem o recuo da lista. */
 .cartoes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
   padding: 0;
   list-style: none;
 }
 
-/* Cada cartão: uma caixa branca com borda amarela e cantos redondos. */
+/* Cada cartão é um cromo: uma borda branca e grossa, como a orla de um cromo.
+   O box-shadow desenha um contorno fino e uma sombra dura por baixo. */
 .cartoes li {
-  padding: 1rem;
-  border: 4px solid #f4c430;
-  border-radius: 1rem;
-  background-color: #ffffff;
+  padding: 0 1rem 1rem;
+  border: 0.6rem solid var(--cor-cromo);
+  border-radius: 0.4rem;
+  background-color: var(--cor-cromo);
+  box-shadow: 0 0 0 1px var(--cor-contorno), 0 3px 0 var(--cor-contorno);
 }
 
-/* O nome da criatura, sem a margem de cima, para ficar junto à borda. */
+/* Os cromos colados à mão: o transform: rotate inclina os ímpares para um lado
+   e os pares para o outro. */
+.cartoes li:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.cartoes li:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+/* O nome da criatura numa faixa azul. A margem negativa dos lados estica
+   a faixa até às bordas do cromo. */
 .cartoes h2 {
-  margin-top: 0;
-}
-
-/* Os botões com a letra da página. Sem o font: inherit, o browser
-   dava-lhes uma letra mais pequena do que a do texto. */
-button {
+  margin: 0 -1rem 0.75rem;
   padding: 0.5rem 1rem;
-  border: 2px solid #222222;
-  border-radius: 0.5rem;
-  font: inherit;
-  background-color: #ffffff;
-  cursor: pointer;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 1.25rem;
+  color: var(--cor-cromo);
+  background-color: var(--cor-faixa);
 }
 
-/* O foco do teclado bem visível, nos botões e no campo. */
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid #1f4e8c;
-  outline-offset: 2px;
+/* Os dados da criatura, com espaço até ao botão. */
+.cartoes p {
+  margin: 0 0 1rem;
 }
 
 /* Um elemento com esta classe não aparece na página.
@@ -75,7 +144,38 @@ select:focus-visible {
   display: none;
 }
 
-/* O formulário da captura: cada rótulo por cima do seu campo. */
+/* A mensagem da lista vazia é a casa vazia da caderneta, com o tracejado
+   onde se cola o cromo. */
+#equipa-vazia {
+  max-width: 16rem;
+  padding: 2rem 1rem;
+  border: 3px dashed var(--cor-tinta);
+  border-radius: 0.4rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* O total dos níveis, a negrito, por cima dos cromos. */
+#total {
+  font-weight: bold;
+}
+
+/* O formulário da captura é um cupão destacável da caderneta:
+   papel branco com o tracejado à volta. */
+.captura {
+  max-width: 26rem;
+  margin-top: 2rem;
+  padding: 0 1.25rem 1.25rem;
+  border: 3px dashed var(--cor-tinta);
+  background-color: var(--cor-cromo);
+}
+
+.captura h2 {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 1.25rem;
+}
+
+/* Cada rótulo por cima do seu campo. */
 .captura label {
   display: block;
   font-weight: bold;
@@ -86,21 +186,22 @@ select:focus-visible {
   width: 100%;
   max-width: 20rem;
   padding: 0.5rem;
-  border: 2px solid #222222;
-  border-radius: 0.5rem;
+  border: 2px solid var(--cor-tinta);
+  border-radius: 0.4rem;
   font: inherit;
-  background-color: #ffffff;
+  background-color: var(--cor-cromo);
 }
 
 /* Um campo com erro fica com a borda vermelha. O seletor de atributo
    escolhe só os campos marcados com aria-invalid="true". */
 .captura [aria-invalid="true"] {
-  border-color: #b00020;
+  border-color: var(--cor-erro);
 }
 
-/* A mensagem de erro, por baixo do campo. A mensagem diz, por palavras,
-   o que está mal, e a informação não depende só da cor. */
+/* A mensagem de erro, por baixo do campo, afastada da moldura do foco.
+   A mensagem diz, por palavras, o que está mal, e a informação não depende só da cor. */
 .erro {
   display: block;
-  color: #b00020;
+  margin-top: 0.5rem;
+  color: var(--cor-erro);
 }

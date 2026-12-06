@@ -1,30 +1,112 @@
 /* estilos.css: a folha de estilos da página de treino do Clube das Criaturas.
-   As classes "escondido" e "evoluido" só fazem efeito quando o JavaScript
-   as põe nos elementos. */
+   A página é uma caderneta de cromos, e o cartão da criatura é um cromo.
+   A classe "escondido" já vem no HTML, no ataque, e o JavaScript tira-a e
+   põe-a. A classe "evoluido" é o JavaScript que a põe, no nome. */
 
-/* O corpo da página: a letra, as cores de base e o espaço à volta. */
+/* As cores da caderneta, cada uma com um nome. */
+:root {
+  --cor-caderneta: #f4c542;
+  --cor-pontinhos: #e8b730;
+  --cor-tinta: #1d1b3a;
+  --cor-cromo: #ffffff;
+  --cor-contorno: #b8901c;
+  --cor-faixa: #2b4c9b;
+  --cor-dourado: #ffc23d;
+}
+
+/* A largura de cada caixa inclui o espaço interior e a borda. */
+* {
+  box-sizing: border-box;
+}
+
+/* O corpo da página: a página amarela da caderneta e a letra do texto.
+   O radial-gradient desenha um pontinho, como os da impressão, e o
+   background-size repete-o de 14 em 14 píxeis. */
 body {
   margin: 0;
-  padding: 1rem;
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  padding: 1.5rem 1rem 3rem;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: 1.0625rem;
   line-height: 1.5;
-  color: #222222;
-  background-color: #fef6e4;
+  color: var(--cor-tinta);
+  background-color: var(--cor-caderneta);
+  background-image: radial-gradient(var(--cor-pontinhos) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
 }
 
-/* O cartão da criatura: uma caixa branca com borda amarela e cantos redondos,
-   que não passa de 22rem de largura. */
+/* O conteúdo ao centro, sem passar de uma largura confortável. */
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+/* O título, como a etiqueta impressa de uma página da caderneta:
+   letras brancas numa tira escura. O transform: rotate inclina-a um pouco. */
+h1 {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.25rem 0.75rem;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--cor-cromo);
+  background-color: var(--cor-tinta);
+  transform: rotate(-1.5deg);
+}
+
+/* Os botões: pequenos e escuros, com a letra amarela. O border-radius de
+   999px arredonda as pontas por completo. Sem o font: inherit, o browser
+   dava-lhes uma letra mais pequena do que a do texto. */
+button {
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--cor-tinta);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: bold;
+  color: var(--cor-caderneta);
+  background-color: var(--cor-tinta);
+  cursor: pointer;
+}
+
+/* Um botão desligado fica mais claro, e o cursor mostra que não se pode carregar. */
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* O foco do teclado bem visível: uma moldura grossa, afastada do botão. */
+button:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+/* O cartão da criatura é um cromo: uma borda branca e grossa, como a orla
+   de um cromo. O box-shadow desenha um contorno fino e uma sombra dura por
+   baixo, e o transform: rotate inclina-o, como se tivesse sido colado à mão. */
 .cartao {
   max-width: 22rem;
-  padding: 1rem;
-  border: 4px solid #f4c430;
-  border-radius: 1rem;
-  background-color: #ffffff;
+  padding: 0 1rem 1rem;
+  border: 0.6rem solid var(--cor-cromo);
+  border-radius: 0.4rem;
+  background-color: var(--cor-cromo);
+  box-shadow: 0 0 0 1px var(--cor-contorno), 0 3px 0 var(--cor-contorno);
+  transform: rotate(-1deg);
 }
 
-/* O nome da criatura, sem a margem de cima, para ficar junto à borda. */
+/* O nome da criatura numa faixa azul. A margem negativa dos lados estica
+   a faixa até às bordas do cromo. */
 .cartao h2 {
-  margin-top: 0;
+  margin: 0 -1rem 0.75rem;
+  padding: 0.5rem 1rem;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 1.5rem;
+  color: var(--cor-cromo);
+  background-color: var(--cor-faixa);
+}
+
+/* Os dados da criatura, mais juntos do que os parágrafos normais. */
+.cartao p {
+  margin: 0.25rem 0;
 }
 
 /* A caixa dos botões: os três lado a lado, e os que não cabem passam para baixo. */
@@ -32,29 +114,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-/* Os botões com a letra da página. Sem o font: inherit, o browser
-   dava-lhes uma letra mais pequena do que a do texto. */
-button {
-  padding: 0.5rem 1rem;
-  border: 2px solid #222222;
-  border-radius: 0.5rem;
-  font: inherit;
-  background-color: #ffffff;
-  cursor: pointer;
-}
-
-/* Um botão desligado fica mais claro, e o cursor mostra que não se pode carregar. */
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* O foco do teclado bem visível: uma moldura grossa, afastada do botão. */
-button:focus-visible {
-  outline: 3px solid #1f4e8c;
-  outline-offset: 2px;
+  margin-top: 1rem;
 }
 
 /* Um elemento com esta classe não aparece na página.
@@ -63,8 +123,9 @@ button:focus-visible {
   display: none;
 }
 
-/* O nome da criatura depois de evoluir: cor de âmbar.
-   O JavaScript põe esta classe no h2 quando a criatura evolui. */
-.evoluido {
-  color: #b45309;
+/* O nome da criatura depois de evoluir: amarelo-dourado, como num cromo brilhante.
+   O JavaScript põe esta classe no h2 quando a criatura evolui. O seletor tem
+   duas classes para ganhar à regra .cartao h2, que dá o branco ao nome. */
+.cartao .evoluido {
+  color: var(--cor-dourado);
 }
