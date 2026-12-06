@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Uma casa da folha quadriculada: uma linha em baixo e outra à direita.
+       O CSS repete-a até encher o fundo da página. As linhas são meio
+       transparentes, e por isso servem no fundo claro e no escuro. -->
+  <path d="M0 23.5 H24 M23.5 0 V24" stroke="#4a7bd0" stroke-opacity="0.16" stroke-width="1" fill="none"/>
+</svg>

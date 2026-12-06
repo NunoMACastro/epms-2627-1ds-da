@@ -13,7 +13,7 @@ O conteúdo é todo inventado: os recursos, o livro e o horário da biblioteca.
 - `index.html`: a página inicial, com os dois botões e a ligação ao `estante.js`. Cada descrição de um recurso está num `span` com a classe `descricao`.
 - `sobre.html`: a página "Sobre", igual à da Estante Digital acessível.
 - `primeiros-passos-na-web.html`: a página de um livro, igual à da Estante Digital acessível.
-- `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital.
+- `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital. Tem também duas imagens pequenas que se repetem: `quadricula.svg`, a casa da folha quadriculada, e `linhas.svg`, a linha das fichas.
 
 ## Como correr
 

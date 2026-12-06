@@ -10,9 +10,9 @@ O conteúdo é todo inventado: os recursos, o livro e o horário da biblioteca.
 
 - `estilos.css`: a folha de estilos das três páginas, com um comentário a explicar cada regra.
 - `index.html`: a página inicial. As três listas de recursos têm a classe `cartoes`, e cada recurso aparece num cartão.
-- `primeiros-passos-na-web.html`: a página de um livro, com a dica numa caixa com uma barra à esquerda.
+- `primeiros-passos-na-web.html`: a página de um livro, com a dica num post-it amarelo.
 - `sobre.html`: a página "Sobre".
-- `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital.
+- `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital. Tem também duas imagens pequenas que se repetem: `quadricula.svg`, a casa da folha quadriculada, e `linhas.svg`, a linha das fichas.
 
 O HTML é o da Estante Digital, com duas diferenças. Cada página tem o `link` para o `estilos.css`, e as listas de recursos da página inicial têm a classe `cartoes`.
 
@@ -20,7 +20,7 @@ O HTML é o da Estante Digital, com duas diferenças. Cada página tem o `link` 
 
 Estas páginas não precisam de servidor nem de instalar nada. Abre o `index.html` no browser, com duplo clique, ou com Ctrl+O (Cmd+O no Mac). Para ler o código, abre a pasta no Visual Studio Code.
 
-O que deves ver: no topo, uma faixa azul, com o logótipo e o nome do site à esquerda. Do lado direito, a branco, estão as ligações Início e Sobre. O fundo da página é cor de papel, e os títulos são azuis. Cada recurso está num cartão branco com cantos redondos, dois cartões lado a lado em cada secção. Se estreitares a janela, os cartões passam a ficar uns por baixo dos outros. Com a tecla Tab, cada ligação ganha uma moldura bem visível.
+O que deves ver: no topo, uma faixa azul, a capa do caderno. O logótipo e o nome do site estão numa etiqueta branca, à esquerda. Do lado direito, a branco, estão as ligações Início e Sobre. O fundo da página é uma folha quadriculada, e os títulos são azuis. Cada recurso está numa ficha de estudo, com uma linha vermelha em cima e linhas azuis por baixo do texto. Há duas fichas lado a lado em cada secção. Se estreitares a janela, os cartões passam a ficar uns por baixo dos outros. Com a tecla Tab, cada ligação ganha uma moldura bem visível.
 
 ## Versões e compatibilidade
 

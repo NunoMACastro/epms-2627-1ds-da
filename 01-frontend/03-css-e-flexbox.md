@@ -409,16 +409,18 @@ O fundo de uma caixa muda-se com `background-color`, e pinta o conteúdo e o esp
 .cartoes li {
   padding: 1rem;
   border: 1px solid #c9d3e0;
-  border-radius: 0.5rem;
+  border-radius: 0.25rem;
   background-color: #ffffff;
 }
 ```
 
 O `solid` é uma linha contínua, e há outros estilos, como `dashed`, tracejada. O `border-radius` arredonda os cantos: quanto maior o valor, mais redondos. Cada cartão fica uma caixa branca, com uma borda fina azulada e os cantos redondos.
 
-Uma borda só num lado escreve-se com a propriedade desse lado. A dica da página do livro tem uma barra grossa à esquerda, com `border-left: 0.5rem solid #1f4e8c`.
+Uma borda só num lado escreve-se com a propriedade desse lado, como `border-left` ou `border-top`. Os cartões da Estante, que parecem fichas de estudo, têm uma linha vermelha em cima, com `border-top: 0.4rem solid #d64545`. O `border` dá a mesma borda aos quatro lados, também ao de cima. Por isso, o `border-top` vem a seguir, na mesma regra: as duas discordam no lado de cima, e ganha a última, como entre duas regras. Ao contrário, a linha vermelha desaparecia.
 
-O fundo também pode ser uma imagem, com `background-image` e o caminho dela, como `background-image: url("imagens/tabuleiro.svg")`. Uma imagem mais pequena do que a caixa repete-se, ao lado e por baixo, até a encher. Uma imagem pequena pode fazer um padrão, como as casas de um tabuleiro. Para isso, o lado direito dela continua no esquerdo, e o de baixo no de cima. Junta-lhe sempre uma `background-color` parecida, para o texto se ler enquanto a imagem não chega.
+O fundo também pode ser uma imagem, com `background-image` e o caminho dela, como `background-image: url("imagens/quadricula.svg")`. Uma imagem mais pequena do que a caixa repete-se, ao lado e por baixo, até a encher, e assim faz um padrão. A casa da folha quadriculada da Estante só desenha a linha de baixo e a da direita: as outras duas vêm das cópias ao lado. Junta-lhe sempre uma `background-color` parecida, para o texto se ler enquanto a imagem não chega.
+
+Duas propriedades acertam a imagem. O `background-position` diz onde ela começa: o primeiro valor é a distância à esquerda, e o segundo ao topo. O `background-size` dá-lhe outro tamanho, como `1.5rem`, e em `rem` a imagem cresce quando alguém aumenta a letra.
 
 ### Elementos de bloco e elementos em linha
 
@@ -703,6 +705,8 @@ Cinzento-claro sobre branco custa a ler a toda a gente, e para quem vê mal fica
 
 O browser mede-o por ti. No separador Styles, carrega no quadrado colorido ao lado da cor do texto. Na janela de escolher cores, a linha `Contrast ratio` mostra o número do contraste com o fundo e uma marca a dizer se chega.
 
+Quando o fundo tem uma imagem, o browser não sabe que cor fica atrás das letras, e a linha não aparece. Desliga por momentos o `background-image`, no separador Styles, e o contraste aparece, medido com a `background-color`.
+
 ### As ligações continuam a parecer ligações
 
 No meio de um parágrafo, uma ligação distingue-se do resto do texto pelo sublinhado e pela cor. Se tirares o sublinhado, só fica a cor, e há pessoas que não distinguem as cores. A informação nunca depende só da cor.
@@ -721,9 +725,11 @@ Tal como o HTML, o CSS não se inventa ao escrever. Antes de abrir o editor, olh
 | --- | --- |
 | Uma faixa no topo, com o nome do site à esquerda e o menu à direita | O `header` com Flexbox, fundo azul e texto branco |
 | O menu numa linha | O `ul` do `nav` com Flexbox, sem bolinhas |
-| Os três grupos de recursos lado a lado | Cada grupo fica por baixo do anterior, e os recursos de cada grupo ficam lado a lado, em cartões |
+| Os três grupos de recursos lado a lado | Cada grupo fica por baixo do anterior, e os recursos de cada grupo ficam lado a lado, em fichas de estudo |
 
-Na última linha, o CSS afasta-se do wireframe. Pôr as três secções lado a lado obrigava a juntá-las numa caixa nova no HTML, porque o `main` tem também o título e os parágrafos. Neste exemplo, o HTML fica como está, e os cartões são os recursos.
+O aspeto do site vem do assunto dele. A Estante reúne recursos de estudo, e por isso a página faz-se como um caderno. Tem a folha quadriculada, os cartões dos recursos com o aspeto de fichas de estudo e a dica num post-it. O cabeçalho é a capa azul do caderno.
+
+Na última linha da tabela, o CSS afasta-se do wireframe. Pôr as três secções lado a lado obrigava a juntá-las numa caixa nova no HTML, porque o `main` tem também o título e os parágrafos. Neste exemplo, o HTML fica como está, e os cartões são os recursos.
 
 ### Passo 2: A folha de estilos e a ligação
 
@@ -738,11 +744,12 @@ Para confirmar que a ligação funciona, a primeira regra é uma que se nota log
 
 ```css
 body {
-  background-color: #f7f5f0;
+  background-color: #fdfcf8;
+  background-image: url("imagens/quadricula.svg");
 }
 ```
 
-Recarregada a página, o fundo fica cor de papel. Se continuar branco, o caminho do `href` ou o nome do ficheiro estão errados.
+A imagem `quadricula.svg`, na pasta `imagens` do exemplo, é uma casa da folha quadriculada, e repete-se até encher a página. Numa cópia da Estante, copia-se também essa imagem e a `linhas.svg`, do passo 7. Recarregada a página, o fundo fica quadriculado, como uma folha de caderno. Se continuar branco, carrega-se no `body`, no separador Elements. Se o Styles mostra a regra do `estilos.css`, a folha está ligada, e falta a imagem ou o caminho do `url` está errado. Se não a mostra, o caminho do `href` ou o nome do ficheiro estão errados.
 
 ### Passo 3: As variáveis e o corpo da página
 
@@ -752,9 +759,11 @@ As cores e o espaço do site ficam com nome, no início do ficheiro. A seguir ve
 :root {
   --cor-principal: #1f4e8c;
   --cor-texto: #222222;
-  --cor-fundo: #f7f5f0;
+  --cor-fundo: #fdfcf8;
   --cor-cartao: #ffffff;
   --cor-borda: #c9d3e0;
+  --cor-linha-ficha: #d64545;
+  --cor-postit: #fff1a1;
   --espaco: 1rem;
 }
 
@@ -769,6 +778,7 @@ body {
   line-height: 1.5;
   color: var(--cor-texto);
   background-color: var(--cor-fundo);
+  background-image: url("imagens/quadricula.svg");
 }
 ```
 
@@ -793,12 +803,16 @@ header p {
   align-items: center;
   gap: 0.5rem;
   margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
   font-size: 1.25rem;
   font-weight: bold;
+  color: var(--cor-principal);
+  background-color: #ffffff;
 }
 ```
 
-O nome do site vai para a esquerda e o menu para a direita, numa faixa azul. O parágrafo do nome também é um contentor flex, para o logótipo e o texto ficarem alinhados pelo meio. O `flex-wrap` deixa o menu passar para baixo do nome numa janela muito estreita.
+O nome do site vai para a esquerda e o menu para a direita, numa faixa azul, a capa do caderno. O nome fica numa etiqueta branca, como a da capa onde se escreve o nome. O parágrafo do nome também é um contentor flex, para o logótipo e o texto ficarem alinhados pelo meio. O `flex-wrap` deixa o menu passar para baixo do nome numa janela muito estreita.
 
 As ligações do menu continuam azuis, agora sobre o fundo azul, e quase não se veem.
 
@@ -864,12 +878,16 @@ E no `estilos.css`:
   flex-grow: 1;
   padding: var(--espaco);
   border: 1px solid var(--cor-borda);
-  border-radius: 0.5rem;
+  border-top: 0.4rem solid var(--cor-linha-ficha);
+  border-radius: 0.25rem;
   background-color: var(--cor-cartao);
+  background-image: url("imagens/linhas.svg");
+  background-position: 0 var(--espaco);
+  background-size: 1.5rem;
 }
 ```
 
-Cada recurso passa a ser uma caixa branca, com borda e cantos redondos, dois lado a lado em cada secção. As listas da página do livro não mudam, porque não têm a classe.
+Cada cartão passa a ser uma ficha de estudo, dois lado a lado em cada secção. A linha vermelha é uma borda só num lado, a de cima, e vem depois do `border`, para lhe ganhar nesse lado. As linhas azuis vêm de outra imagem pequena, `linhas.svg`, que se repete. O texto só começa depois do espaço interior, e o `background-position` desce as linhas o mesmo. O `background-size` dá a cada linha a altura de uma linha de texto, 1.5 vezes o tamanho da letra. Assim, cada linha de texto fica por cima de uma linha azul, também com a letra aumentada. As listas da página do livro não mudam, porque não têm a classe.
 
 ### Passo 8: A dica, as ligações e o rodapé
 
@@ -877,8 +895,8 @@ Cada recurso passa a ser uma caixa branca, com borda e cantos redondos, dois lad
 aside {
   margin-top: var(--espaco);
   padding: var(--espaco);
-  border-left: 0.5rem solid var(--cor-principal);
-  background-color: var(--cor-cartao);
+  max-width: 30rem;
+  background-color: var(--cor-postit);
 }
 
 a:hover {
@@ -902,7 +920,7 @@ footer {
 }
 ```
 
-A dica da página do livro fica numa caixa branca com uma barra azul à esquerda. O rodapé fica com letra mais pequena, ao centro. O ficheiro completo, com um comentário por regra, é o [estilos.css](../exemplos/frontend/estante-digital-com-css/estilos.css) da pasta do exemplo.
+A dica da página do livro fica num post-it amarelo, mais estreito do que a página. O rodapé fica com letra mais pequena, ao centro. O ficheiro completo, com um comentário por regra, é o [estilos.css](../exemplos/frontend/estante-digital-com-css/estilos.css) da pasta do exemplo.
 
 ### Passo 9: Verificar
 
@@ -912,7 +930,7 @@ O foco: com a tecla Tab, o foco passa por "Início", "Sobre" e "Primeiros passos
 
 A largura: estreitando a janela do browser o mais que dá, os cartões ficam uns por baixo dos outros e o menu continua a caber. Com o zoom do browser a 200%, com Ctrl e a tecla +, acontece o mesmo. Em nenhum dos dois casos aparece uma barra de deslocamento horizontal.
 
-O contraste: o texto branco sobre o azul do cabeçalho tem um contraste de cerca de 8. O texto cinzento-escuro sobre o fundo cor de papel tem cerca de 15. Os dois passam bem os 4,5.
+O contraste: o texto branco sobre o azul do cabeçalho tem um contraste de cerca de 8. O texto cinzento-escuro sobre a folha tem cerca de 15,5, medido com o `background-image` desligado. Os dois passam bem os 4,5.
 
 ## Erros frequentes
 
@@ -990,6 +1008,7 @@ Como se corrige: põe o `display: flex` no elemento que contém diretamente as c
 As propriedades deste guia, e o que cada uma faz:
 
 - `color`, `background-color` e `background-image`: a cor do texto, a cor do fundo e uma imagem de fundo.
+- `background-position` e `background-size`: onde começa a imagem de fundo e o tamanho dela.
 - `font-family`, `font-size`, `font-weight`, `line-height` e `text-align`: o tipo de letra, o tamanho, a grossura, a altura da linha e o alinhamento do texto.
 - `@font-face`: a regra que dá um nome a uma letra guardada num ficheiro do site.
 - `width` e `max-width`: a largura e a largura máxima. `box-sizing`: o que a largura mede.

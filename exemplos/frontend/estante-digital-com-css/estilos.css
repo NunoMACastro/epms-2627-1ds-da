@@ -7,9 +7,11 @@
 :root {
   --cor-principal: #1f4e8c;
   --cor-texto: #222222;
-  --cor-fundo: #f7f5f0;
+  --cor-fundo: #fdfcf8;
   --cor-cartao: #ffffff;
   --cor-borda: #c9d3e0;
+  --cor-linha-ficha: #d64545;
+  --cor-postit: #fff1a1;
   --espaco: 1rem;
 }
 
@@ -19,7 +21,8 @@
   box-sizing: border-box;
 }
 
-/* O corpo da página: a letra e as cores de base.
+/* O corpo da página: a letra e as cores de base. O fundo é uma folha
+   quadriculada: uma imagem pequena, com uma casa, que se repete até encher a página.
    A cor e a letra herdam-se, e por isso servem para todos os elementos de dentro. */
 body {
   margin: 0;
@@ -28,9 +31,10 @@ body {
   line-height: 1.5;
   color: var(--cor-texto);
   background-color: var(--cor-fundo);
+  background-image: url("imagens/quadricula.svg");
 }
 
-/* O cabeçalho: o nome do site de um lado e o menu do outro.
+/* O cabeçalho é a capa azul do caderno: o nome do site de um lado e o menu do outro.
    O flex-wrap deixa o menu passar para baixo do nome quando não cabe ao lado. */
 header {
   display: flex;
@@ -43,14 +47,19 @@ header {
   background-color: var(--cor-principal);
 }
 
-/* O parágrafo do logótipo e do nome: o desenho e o texto alinhados ao centro. */
+/* O parágrafo do logótipo e do nome é a etiqueta branca da capa, onde se
+   escreve o nome do caderno: o desenho e o texto alinhados ao centro. */
 header p {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
   font-size: 1.25rem;
   font-weight: bold;
+  color: var(--cor-principal);
+  background-color: #ffffff;
 }
 
 /* O menu: os itens da lista lado a lado, sem as bolinhas nem o recuo da lista. */
@@ -93,23 +102,32 @@ h2 {
   list-style: none;
 }
 
-/* Cada cartão: uma caixa branca com borda e cantos redondos.
+/* Cada cartão é uma ficha de estudo: uma caixa branca, com a linha vermelha em cima,
+   uma borda só nesse lado, e as linhas azuis de uma imagem que se repete. O
+   border-top vem depois do border, que também dá a borda de cima, e ganha-lhe nesse
+   lado. O background-position desce as linhas o mesmo que o espaço interior, e o
+   background-size dá à imagem a altura de uma linha de texto, 1.5rem: cada linha de
+   texto fica por cima de uma linha azul, também com a letra aumentada.
    Parte de 15rem de largura e cresce para ocupar o espaço livre da linha. */
 .cartoes li {
   flex-basis: 15rem;
   flex-grow: 1;
   padding: var(--espaco);
   border: 1px solid var(--cor-borda);
-  border-radius: 0.5rem;
+  border-top: 0.4rem solid var(--cor-linha-ficha);
+  border-radius: 0.25rem;
   background-color: var(--cor-cartao);
+  background-image: url("imagens/linhas.svg");
+  background-position: 0 var(--espaco);
+  background-size: 1.5rem;
 }
 
-/* A dica ao lado da ficha do livro: uma caixa branca com uma barra à esquerda. */
+/* A dica da página do livro é um post-it: uma caixa amarela, mais estreita do que a página. */
 aside {
   margin-top: var(--espaco);
   padding: var(--espaco);
-  border-left: 0.5rem solid var(--cor-principal);
-  background-color: var(--cor-cartao);
+  max-width: 30rem;
+  background-color: var(--cor-postit);
 }
 
 /* Ao passar o rato, o sublinhado da ligação fica mais grosso. */

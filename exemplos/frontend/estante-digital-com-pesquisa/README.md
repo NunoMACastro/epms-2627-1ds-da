@@ -13,7 +13,7 @@ O conteúdo é todo inventado: os recursos, o livro e o horário da biblioteca.
 - `index.html`: a página inicial, com o campo de pesquisa e a lista vazia dos cartões, que o script enche. Tem também a mensagem de quando não há resultados.
 - `sobre.html`: a página "Sobre", igual à da Estante Digital com JavaScript.
 - `primeiros-passos-na-web.html`: a página de um livro, igual à da Estante Digital com JavaScript.
-- `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital.
+- `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital. Tem também duas imagens pequenas que se repetem: `quadricula.svg`, a casa da folha quadriculada, e `linhas.svg`, a linha das fichas.
 
 ## Como correr
 

@@ -462,6 +462,7 @@ O aspeto de cada estado escreve-se primeiro no CSS. No `estilos.css`, antes da m
   --cor-fundo: #161a20;
   --cor-cartao: #222833;
   --cor-borda: #3b4655;
+  --cor-linha-ficha: #ff7a7a;
 }
 
 /* No modo escuro, no conteúdo principal, a cor principal passa a um
@@ -486,11 +487,13 @@ O aspeto de cada estado escreve-se primeiro no CSS. No `estilos.css`, antes da m
 }
 ```
 
+No `.escuro`, a linha vermelha das fichas passa a um vermelho mais claro. O de antes via-se pouco no cartão escuro, com 3,4 de contraste, e o novo tem 5,9.
+
 O ficheiro completo tem também a regra da caixa `.opcoes`, que põe os botões lado a lado, e a dos próprios botões. A moldura do foco dos botões é igual à das ligações.
 
 As regras ainda não fazem nada, porque nenhum elemento tem estas classes. Para as experimentar antes do JavaScript, abre a página e o separador Elements. Carrega com o botão direito no `<body>`, escolhe Add attribute e escreve `class="escuro"`. A página fica escura: o CSS está certo. Recarrega, e volta tudo ao que estava. Rever: [As variáveis de CSS](03-css-e-flexbox.md#as-variáveis-de-css).
 
-O contraste confirma-se como no tema 05. O texto claro no fundo escuro tem 14,3. O azul-claro dos títulos e das ligações tem 9,7 no fundo e 8,2 nos cartões. Passam todos os 4,5 pedidos.
+O contraste confirma-se como no tema 05, com o `background-image` desligado, porque o fundo tem a folha quadriculada. O texto claro no fundo escuro tem 14,3. O azul-claro dos títulos e das ligações tem 9,7 no fundo e 8,2 nos cartões. Passam todos os 4,5 pedidos.
 
 ### Passo 4: O script ligado
 

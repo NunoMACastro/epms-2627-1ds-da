@@ -12,7 +12,7 @@ O conteúdo é todo inventado: os recursos, o livro e o horário da biblioteca.
 - `index.html`: a página inicial. Os três grupos de recursos estão dentro de uma caixa nova, com a classe `grupos`, e os recursos de cada grupo são cartões.
 - `primeiros-passos-na-web.html`: a página de um livro, com a capa, que encolhe nos ecrãs estreitos.
 - `sobre.html`: a página "Sobre".
-- `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital.
+- `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital. Tem também duas imagens pequenas que se repetem: `quadricula.svg`, a casa da folha quadriculada, e `linhas.svg`, a linha das fichas.
 
 O HTML é o da Estante Digital com CSS, com uma diferença. Na página inicial, os três grupos de recursos estão dentro de um `div` com a classe `grupos`, que só serve para o CSS os arrumar.
 

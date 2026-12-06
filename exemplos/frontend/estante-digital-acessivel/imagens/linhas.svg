@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Uma linha da ficha de estudo, em baixo. O CSS repete-a, e cada linha
+       de texto fica por cima de uma destas linhas, como numa ficha a sério. -->
+  <path d="M0 23.5 H24" stroke="#4a7bd0" stroke-opacity="0.3" stroke-width="1" fill="none"/>
+</svg>

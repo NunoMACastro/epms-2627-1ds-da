@@ -12,7 +12,7 @@ Este é o relatório da auditoria feita à mão às três páginas da [Estante D
 | Foco | Passou. A moldura vê-se em todas as ligações, branca no cabeçalho e azul no resto |
 | Nomes | Passou. O logótipo tem `alt=""`, porque o nome do site está ao lado, e a capa tem um `alt` que a descreve. Cada ligação diz para onde leva |
 | Títulos | Passou. Cada página tem um `h1` e as secções têm `h2`, sem saltos |
-| Contraste | Passou. O mais baixo são os títulos azuis no fundo claro, com 7,63 |
+| Contraste | Passou. O mais baixo é o título azul da dica, no post-it amarelo, com 7,26 |
 | Cor | Passou. As ligações do texto estão sublinhadas |
 | Idioma e localização | Falhou uma parte. As páginas têm `lang="pt-PT"` e um `title` diferente cada uma, mas o menu não diz em que página se está |
 | Zoom | Passou. A 200%, os grupos ficam uns por baixo dos outros, e nada se perde |

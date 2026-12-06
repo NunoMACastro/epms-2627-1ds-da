@@ -275,8 +275,12 @@ A regra dos cartões troca o Flexbox pela Grid. A regra de cada cartão perde o 
 .cartoes li {
   padding: var(--espaco);
   border: 1px solid var(--cor-borda);
-  border-radius: 0.5rem;
+  border-top: 0.4rem solid var(--cor-linha-ficha);
+  border-radius: 0.25rem;
   background-color: var(--cor-cartao);
+  background-image: url("imagens/linhas.svg");
+  background-position: 0 var(--espaco);
+  background-size: 1.5rem;
 }
 ```
 
