@@ -268,7 +268,7 @@ Mudas o título da página inicial, vês a mudança com o `git diff` e guarda-la
         <main>
    -      <h1>Aprende a jogar xadrez connosco</h1>
    +      <h1>Aprende xadrez connosco, às quartas-feiras</h1>
-          <p>O clube reúne-se todas as semanas para jogar, aprender aberturas e preparar torneios.</p>
+          <p>Jogamos todas as semanas e preparamos os torneios da escola.</p>
     
           <section>
    ```

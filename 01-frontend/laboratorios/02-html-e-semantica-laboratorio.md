@@ -110,7 +110,7 @@ Escreves as três zonas da página inicial: o cabeçalho com o menu, o conteúdo
    ```html
    <main>
      <h1>Aprende a jogar xadrez connosco</h1>
-     <p>O clube reúne-se todas as semanas para jogar, aprender aberturas e preparar torneios.</p>
+     <p>Jogamos todas as semanas e preparamos os torneios da escola.</p>
    </main>
    ```
 
@@ -120,7 +120,7 @@ Escreves as três zonas da página inicial: o cabeçalho com o menu, o conteúdo
 
    ```html
    <footer>
-     <p>Site do Clube de Xadrez, feito na disciplina de Desenvolvimento de Aplicações. Conteúdo fictício.</p>
+     <p>Clube de Xadrez, site de exemplo do DA. Conteúdo fictício.</p>
    </footer>
    ```
 
@@ -214,7 +214,7 @@ A primeira página está completa. O ficheiro `index.html` do exemplo, com a ind
     </header>
     <main>
       <h1>Aprende a jogar xadrez connosco</h1>
-      <p>O clube reúne-se todas as semanas para jogar, aprender aberturas e preparar torneios.</p>
+      <p>Jogamos todas as semanas e preparamos os torneios da escola.</p>
 
       <section>
         <h2>Quando nos encontramos</h2>
@@ -230,7 +230,7 @@ A primeira página está completa. O ficheiro `index.html` do exemplo, com a ind
       </section>
     </main>
     <footer>
-      <p>Site do Clube de Xadrez, feito na disciplina de Desenvolvimento de Aplicações. Conteúdo fictício.</p>
+      <p>Clube de Xadrez, site de exemplo do DA. Conteúdo fictício.</p>
     </footer>
   </body>
 </html>
@@ -263,7 +263,7 @@ Crias a segunda página a partir da primeira e pões nela uma imagem, com o text
    ```html
    <main>
      <h1>Torneios do clube</h1>
-     <p>Todos os anos o clube organiza torneios abertos a toda a escola.</p>
+     <p>Um torneio por ano, aberto a toda a escola.</p>
 
      <section>
        <h2>O torneio do ano passado</h2>
@@ -324,7 +324,7 @@ Vais de uma página à outra e voltas, pelo menu e pela ligação de volta. O fi
     </header>
     <main>
       <h1>Torneios do clube</h1>
-      <p>Todos os anos o clube organiza torneios abertos a toda a escola.</p>
+      <p>Um torneio por ano, aberto a toda a escola.</p>
 
       <section>
         <h2>O torneio do ano passado</h2>
@@ -336,7 +336,7 @@ Vais de uma página à outra e voltas, pelo menu e pela ligação de volta. O fi
       <p><a href="index.html">Voltar à página inicial</a></p>
     </main>
     <footer>
-      <p>Site do Clube de Xadrez, feito na disciplina de Desenvolvimento de Aplicações. Conteúdo fictício.</p>
+      <p>Clube de Xadrez, site de exemplo do DA. Conteúdo fictício.</p>
     </footer>
   </body>
 </html>

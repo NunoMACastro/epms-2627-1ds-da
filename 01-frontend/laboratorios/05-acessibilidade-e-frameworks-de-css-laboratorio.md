@@ -181,9 +181,9 @@ Fazes a mesma auditoria a todas as páginas do teu site, registas cada problema 
    ```text
    Teclado: passou, nas duas páginas.
    Foco: passou. A moldura é clara no cabeçalho e verde no resto.
-   Nomes: passou. A imagem dos torneios tem alt, e as ligações dizem para onde levam.
+   Nomes: passou. A imagem dos torneios tem alt, e as ligações dizem para onde levam. Os desenhos das peças têm o alt vazio, porque o nome vem a seguir.
    Títulos: passou. Um h1 por página, e as secções com h2.
-   Contraste: passou. O mais baixo é o do cabeçalho sobre as casas mais claras do tabuleiro, com 4,78.
+   Contraste: passou. O mais baixo, 4,78, é o do cabeçalho sobre as casas mais claras do tabuleiro, e o dos nomes das peças nos cartões.
    Cor: passou. A ligação de volta, no texto, está sublinhada.
    Idioma e localização: falhou uma parte. O menu não diz em que página estou.
    Zoom: passou.
@@ -299,14 +299,26 @@ Crias no teu site uma página de comparação, com três dos teus cartões feito
          <section>
            <h2>Com o meu CSS</h2>
            <ul class="cartoes">
-             <li>Rei: anda uma casa, em qualquer direção.</li>
-             <li>Dama: anda as casas que quiser, em qualquer direção.</li>
-             <li>Torre: anda em linha reta, na horizontal ou na vertical.</li>
+             <li>
+               <img src="imagens/rei.svg" alt="" width="64" height="64">
+               <h3>Rei</h3>
+               <p>Uma casa, em qualquer direção.</p>
+             </li>
+             <li>
+               <img src="imagens/dama.svg" alt="" width="64" height="64">
+               <h3>Dama</h3>
+               <p>As casas que quiser, em qualquer direção.</p>
+             </li>
+             <li>
+               <img src="imagens/torre.svg" alt="" width="64" height="64">
+               <h3>Torre</h3>
+               <p>Em linha reta, na horizontal ou na vertical.</p>
+             </li>
            </ul>
          </section>
        </main>
        <footer>
-         <p>Site do Clube de Xadrez, feito na disciplina de Desenvolvimento de Aplicações. Conteúdo fictício.</p>
+         <p>Clube de Xadrez, site de exemplo do DA. Conteúdo fictício.</p>
        </footer>
      </body>
    </html>
@@ -336,24 +348,36 @@ Crias no teu site uma página de comparação, com três dos teus cartões feito
             h-100: o cartão ocupa a altura toda da coluna. -->
        <li class="col-sm-6 col-lg-4">
          <div class="card h-100">
-           <div class="card-body">Rei: anda uma casa, em qualquer direção.</div>
+           <div class="card-body">
+             <img src="imagens/rei.svg" alt="" width="64" height="64">
+             <h3>Rei</h3>
+             <p>Uma casa, em qualquer direção.</p>
+           </div>
          </div>
        </li>
        <li class="col-sm-6 col-lg-4">
          <div class="card h-100">
-           <div class="card-body">Dama: anda as casas que quiser, em qualquer direção.</div>
+           <div class="card-body">
+             <img src="imagens/dama.svg" alt="" width="64" height="64">
+             <h3>Dama</h3>
+             <p>As casas que quiser, em qualquer direção.</p>
+           </div>
          </div>
        </li>
        <li class="col-sm-6 col-lg-4">
          <div class="card h-100">
-           <div class="card-body">Torre: anda em linha reta, na horizontal ou na vertical.</div>
+           <div class="card-body">
+             <img src="imagens/torre.svg" alt="" width="64" height="64">
+             <h3>Torre</h3>
+             <p>Em linha reta, na horizontal ou na vertical.</p>
+           </div>
          </div>
        </li>
      </ul>
    </section>
    ```
 
-   Guarda e recarrega. Abre a barra de dispositivos, com Ctrl+Shift+M, ou Cmd+Shift+M no Mac, e põe a largura em 1280. O que deves ver: três cartões do Bootstrap lado a lado, com a largura dos teus, mas brancos, de borda fina e cinzenta. É a cara que o Bootstrap dá a todos os sites que o usam.
+   Guarda e recarrega. Abre a barra de dispositivos, com Ctrl+Shift+M, ou Cmd+Shift+M no Mac, e põe a largura em 1280. O que deves ver: três cartões do Bootstrap lado a lado, com a largura dos teus. São brancos, de borda fina e cinzenta, e o nome é maior e não tem a letra dos títulos. É a cara que o Bootstrap dá a todos os sites que o usam.
 
 4. Põe a largura em 320. O que deves ver: nas duas secções, um cartão por linha. Antes de passares para 900, prevê: quantas colunas tem cada grelha? Depois, põe a largura em 900. O que deves ver, no exemplo: os teus cartões em três colunas, e os do Bootstrap em duas. A tua grelha muda quando cabe mais um cartão de 15rem, e a do Bootstrap nos pontos dele, 576 e 992 píxeis.
 
@@ -399,9 +423,21 @@ A página de comparação mostra três cartões com o teu CSS e os mesmos três 
       <section>
         <h2>Com o meu CSS</h2>
         <ul class="cartoes">
-          <li>Rei: anda uma casa, em qualquer direção.</li>
-          <li>Dama: anda as casas que quiser, em qualquer direção.</li>
-          <li>Torre: anda em linha reta, na horizontal ou na vertical.</li>
+          <li>
+            <img src="imagens/rei.svg" alt="" width="64" height="64">
+            <h3>Rei</h3>
+            <p>Uma casa, em qualquer direção.</p>
+          </li>
+          <li>
+            <img src="imagens/dama.svg" alt="" width="64" height="64">
+            <h3>Dama</h3>
+            <p>As casas que quiser, em qualquer direção.</p>
+          </li>
+          <li>
+            <img src="imagens/torre.svg" alt="" width="64" height="64">
+            <h3>Torre</h3>
+            <p>Em linha reta, na horizontal ou na vertical.</p>
+          </li>
         </ul>
       </section>
 
@@ -415,24 +451,36 @@ A página de comparação mostra três cartões com o teu CSS e os mesmos três 
                h-100: o cartão ocupa a altura toda da coluna. -->
           <li class="col-sm-6 col-lg-4">
             <div class="card h-100">
-              <div class="card-body">Rei: anda uma casa, em qualquer direção.</div>
+              <div class="card-body">
+                <img src="imagens/rei.svg" alt="" width="64" height="64">
+                <h3>Rei</h3>
+                <p>Uma casa, em qualquer direção.</p>
+              </div>
             </div>
           </li>
           <li class="col-sm-6 col-lg-4">
             <div class="card h-100">
-              <div class="card-body">Dama: anda as casas que quiser, em qualquer direção.</div>
+              <div class="card-body">
+                <img src="imagens/dama.svg" alt="" width="64" height="64">
+                <h3>Dama</h3>
+                <p>As casas que quiser, em qualquer direção.</p>
+              </div>
             </div>
           </li>
           <li class="col-sm-6 col-lg-4">
             <div class="card h-100">
-              <div class="card-body">Torre: anda em linha reta, na horizontal ou na vertical.</div>
+              <div class="card-body">
+                <img src="imagens/torre.svg" alt="" width="64" height="64">
+                <h3>Torre</h3>
+                <p>Em linha reta, na horizontal ou na vertical.</p>
+              </div>
             </div>
           </li>
         </ul>
       </section>
     </main>
     <footer>
-      <p>Site do Clube de Xadrez, feito na disciplina de Desenvolvimento de Aplicações. Conteúdo fictício.</p>
+      <p>Clube de Xadrez, site de exemplo do DA. Conteúdo fictício.</p>
     </footer>
   </body>
 </html>

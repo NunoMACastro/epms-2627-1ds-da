@@ -460,22 +460,49 @@ Pensa antes de continuares: no `header`, o que faria o `justify-content: center`
 
 Acrescentas à página inicial a lista dos itens do teu site, que vão ser cartões, e dás-lhe uma classe. Rever: [O seletor de classe](../03-css-e-flexbox.md#o-seletor-de-classe).
 
-1. Em `index.html`, dentro do `main`, a seguir à última secção, acrescenta uma secção com os itens da coleção do teu site. Põe pelo menos quatro, numa lista com a classe `cartoes`. No exemplo, são as peças do xadrez:
+1. Em `index.html`, dentro do `main`, a seguir à última secção, acrescenta uma secção com os itens da coleção do teu site. Põe pelo menos quatro, numa lista com a classe `cartoes`. Cada item tem um desenho, um nome e uma frase curta. No exemplo, são as peças do xadrez, com os desenhos da [pasta de apoio](03-css-e-flexbox-laboratorio/README.md), que copias para a pasta `imagens`:
 
    ```html
    <section>
      <h2>As peças e como se movem</h2>
-     <!-- A classe "cartoes" diz ao CSS que cada peça aparece num cartão. -->
+     <!-- A classe "cartoes" diz ao CSS que cada peça aparece num cartão.
+          O alt dos desenhos fica vazio, porque o nome da peça vem logo a seguir. -->
      <ul class="cartoes">
-       <li>Rei: anda uma casa, em qualquer direção.</li>
-       <li>Dama: anda as casas que quiser, em qualquer direção.</li>
-       <li>Torre: anda em linha reta, na horizontal ou na vertical.</li>
-       <li>Bispo: anda as casas que quiser, na diagonal.</li>
-       <li>Cavalo: anda em L e é a única peça que salta por cima das outras.</li>
-       <li>Peão: anda uma casa para a frente e come na diagonal.</li>
+       <li>
+         <img src="imagens/rei.svg" alt="" width="64" height="64">
+         <h3>Rei</h3>
+         <p>Uma casa, em qualquer direção.</p>
+       </li>
+       <li>
+         <img src="imagens/dama.svg" alt="" width="64" height="64">
+         <h3>Dama</h3>
+         <p>As casas que quiser, em qualquer direção.</p>
+       </li>
+       <li>
+         <img src="imagens/torre.svg" alt="" width="64" height="64">
+         <h3>Torre</h3>
+         <p>Em linha reta, na horizontal ou na vertical.</p>
+       </li>
+       <li>
+         <img src="imagens/bispo.svg" alt="" width="64" height="64">
+         <h3>Bispo</h3>
+         <p>As casas que quiser, na diagonal.</p>
+       </li>
+       <li>
+         <img src="imagens/cavalo.svg" alt="" width="64" height="64">
+         <h3>Cavalo</h3>
+         <p>Em L, e salta por cima das outras peças.</p>
+       </li>
+       <li>
+         <img src="imagens/peao.svg" alt="" width="64" height="64">
+         <h3>Peão</h3>
+         <p>Uma casa em frente; come na diagonal.</p>
+       </li>
      </ul>
    </section>
    ```
+
+   Se ainda não tens imagens dos teus itens, deixa só o nome e a frase.
 
 2. Em `estilos.css`, no fim, acrescenta:
 
@@ -487,7 +514,7 @@ Acrescentas à página inicial a lista dos itens do teu site, que vão ser cart�
    }
    ```
 
-3. Guarda os dois ficheiros e recarrega. O que deves ver: a lista nova sem bolinhas e encostada à esquerda. A lista "O que precisas de trazer" continua com bolinhas, porque não tem a classe.
+3. Guarda os dois ficheiros e recarrega. O que deves ver: a lista nova sem bolinhas e encostada à esquerda, com os desenhos. A lista "O que precisas de trazer" continua com bolinhas, porque não tem a classe.
 
 ### Paragem 9
 
@@ -514,9 +541,30 @@ Transformas cada item da lista num cartão, com espaço interior, borda, cantos 
 
 2. Guarda e recarrega. O que deves ver: cada item numa caixa da cor das casas claras, com uma borda grossa e os cantos pouco redondos. Os cartões ficam uns por baixo dos outros, separados por um espaço.
 
-3. No separador Elements, carrega num dos `li` dos cartões e abre o separador Computed. O que deves ver: no topo, o desenho da caixa, com a margem, a borda, o espaço interior e o conteúdo. Os tamanhos são `16` na margem de baixo, `3` na borda e `16` no espaço interior.
+3. No separador Elements, carrega num dos `li` dos cartões e abre o separador Computed. O que deves ver: no topo, o desenho da caixa, com a margem, a borda, o espaço interior e o conteúdo. Os tamanhos são `16` na margem de baixo, `3` na borda e `16` no espaço interior. O espaço interior é `1rem`, e dá 16, e não 18, porque o `rem` conta a partir do `html`, e não do `body`.
 
-4. A seguir à regra do `main a`, acrescenta a regra do rodapé:
+4. Dentro de cada cartão, o nome e a frase trazem as margens do browser. A seguir à regra `.cartoes li`, acrescenta:
+
+   ```css
+   /* O nome do item, na letra dos títulos, com pouco espaço à volta. */
+   .cartoes h3 {
+     margin-top: 0.5rem;
+     margin-bottom: 0.25rem;
+     font-family: "Young Serif", Georgia, serif;
+     font-size: 1.375rem;
+     font-weight: normal;
+     color: var(--cor-tabuleiro);
+   }
+
+   /* A frase do item, sem a margem dos parágrafos. */
+   .cartoes p {
+     margin: 0;
+   }
+   ```
+
+   Guarda e recarrega. O que deves ver: o nome de cada peça na letra dos títulos, junto da frase.
+
+5. A seguir à regra do `main a`, acrescenta a regra do rodapé:
 
    ```css
    /* O rodapé: letra mais pequena, com espaço à volta. */
@@ -821,6 +869,21 @@ footer {
   background-color: var(--cor-casa-clara);
 }
 
+/* O nome do item, na letra dos títulos, com pouco espaço à volta. */
+.cartoes h3 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: normal;
+  color: var(--cor-tabuleiro);
+}
+
+/* A frase do item, sem a margem dos parágrafos. */
+.cartoes p {
+  margin: 0;
+}
+
 /* O foco do teclado bem visível, afastado da ligação. */
 a:focus-visible {
   outline: 3px solid var(--cor-tabuleiro);
@@ -873,6 +936,10 @@ O browser não encontrou a imagem do fundo, e só pintou a cor. Confirma que o `
 
 O `* { box-sizing: border-box; }` não está a ser aplicado. Confirma que a regra tem o asterisco e as chavetas. Se continuar, passa o rato pelas caixas no separador Elements e procura outra que saia pelo lado direito.
 
+### Os desenhos não aparecem na fase 9
+
+O browser não encontrou os ficheiros, e mostra só o espaço deles. Confirma que os desenhos estão na pasta `imagens` e que o `src` de cada um diz o nome certo, como `imagens/rei.svg`.
+
 ### Os cartões não ficam lado a lado na fase 12
 
 O `display: flex` foi para a regra `.cartoes li`, e não para a `.cartoes`. O contentor é a lista, e os itens são os `li`.
@@ -883,9 +950,9 @@ O `registo.md` fica ao lado da pasta do site, e por isso o `git status` não o d
 
 ## Desafios
 
-1. Dá à segunda página do teu site um aspeto próprio para a imagem: uma borda e cantos redondos, sem mudar o HTML. Pista: o seletor pode escolher o `img` só dentro do `main`.
+1. Dá à imagem da segunda página do teu site uma borda e cantos redondos, sem mudar o HTML. Depois vê a página inicial: os desenhos dos cartões também mudaram? Escreve no `registo.md` porquê. Pista: o seletor pode escolher o `img` só dentro do `main`, para não apanhar um logótipo no cabeçalho.
 2. Quando o rato passa por cima de um cartão, a borda muda para a cor da tinta. Pista: há uma pseudo-classe para o rato por cima, e ela pode juntar-se ao seletor do cartão.
-3. Faz os cartões alternarem como as casas de um tabuleiro. Um fica com o fundo claro, e o seguinte com o fundo da cor forte e o texto claro. Mede o contraste dos dois e escreve-os no `registo.md`. Pista: a pseudo-classe `:nth-child(even)` escolhe os filhos pares, o segundo, o quarto, e assim por diante.
+3. Faz os cartões alternarem como as casas de um tabuleiro. Um fica com o fundo claro, e o seguinte com o fundo da cor forte e o texto claro. Mede o contraste dos dois e escreve-os no `registo.md`. Vê também se o nome e o desenho de cada peça se veem nos cartões escuros. Pista: a pseudo-classe `:nth-child(even)` escolhe os filhos pares, o segundo, o quarto, e assim por diante. Um desenho num `img` não muda de cor com o CSS, mas pode ter um fundo.
 
 ## Antes de terminares
 

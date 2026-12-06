@@ -129,10 +129,14 @@ Pensa antes de continuares: porque é que a regra tem `max-width` e não `width`
 
 Acrescentas um cartão à coleção, vês o problema do Flexbox e passas os cartões para uma grelha de três colunas. Rever: [A Grid arruma em linhas e colunas](../04-responsividade-e-grid.md#a-grid-arruma-em-linhas-e-colunas).
 
-1. Em `index.html`, acrescenta um item à lista com a classe `cartoes`, a seguir ao último. No exemplo:
+1. Em `index.html`, acrescenta um item à lista com a classe `cartoes`, a seguir ao último. No exemplo, o roque, com o desenho da [pasta de apoio](04-responsividade-e-grid-laboratorio/README.md), que copias para a pasta `imagens`:
 
    ```html
-   <li>Roque: o rei e uma torre mexem-se na mesma jogada, uma vez por partida.</li>
+   <li>
+     <img src="imagens/roque.svg" alt="" width="64" height="64">
+     <h3>Roque</h3>
+     <p>O rei e uma torre mexem-se na mesma jogada.</p>
+   </li>
    ```
 
    Guarda e recarrega a página inicial a 1280 píxeis. O que deves ver: se o último cartão ficar sozinho na linha dele, ocupa a linha toda e é muito maior do que os outros. No exemplo, com sete cartões, o sétimo tem 800 píxeis, e os outros 256. Se nenhum cartão ficar sozinho na tua última linha, acrescenta itens até ficar um.
