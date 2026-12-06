@@ -6,10 +6,10 @@
 // A equipa: uma lista de objetos, um por criatura. É let, e não const,
 // porque libertar uma criatura põe neste nome uma lista nova, sem ela.
 let equipa = [
-  { nome: "Faíscão", tipo: "elétrico", nivel: 5 },
-  { nome: "Gotinha", tipo: "água", nivel: 3 },
-  { nome: "Brasinha", tipo: "fogo", nivel: 4 },
-  { nome: "Rebento", tipo: "planta", nivel: 2 }
+  { nome: "Faíscão", tipo: "elétrico", nivel: 5, imagem: "imagens/faiscao.svg" },
+  { nome: "Gotinha", tipo: "água", nivel: 3, imagem: "imagens/gotinha.svg" },
+  { nome: "Brasinha", tipo: "fogo", nivel: 4, imagem: "imagens/brasinha.svg" },
+  { nome: "Rebento", tipo: "planta", nivel: 2, imagem: "imagens/rebento.svg" }
 ];
 
 // Os elementos da página de que o script precisa.
@@ -19,13 +19,26 @@ const campoPesquisa = document.querySelector("#pesquisa");
 const totalDosNiveis = document.querySelector("#total");
 
 /**
- * Cria o cartão de uma criatura, com o nome, o tipo, o nível e o botão
- * "Libertar". Não põe o cartão na página: devolve-o.
+ * Cria o cartão de uma criatura, com o retrato, o nome, o tipo, o nível
+ * e o botão "Libertar". Não põe o cartão na página: devolve-o.
  * @param {object} criatura um dos objetos da lista equipa
  * @returns {HTMLElement} o li do cartão
  */
 function criarCartao(criatura) {
   const cartao = document.createElement("li");
+  // O tipo fica no atributo data-tipo, e o CSS dá a cada tipo a sua cor e o seu emblema.
+  cartao.dataset.tipo = criatura.tipo;
+
+  // O retrato. Uma criatura capturada no formulário não tem a propriedade
+  // imagem, e fica com a silhueta das criaturas por descobrir.
+  const retrato = document.createElement("img");
+  if (criatura.imagem !== undefined) {
+    retrato.src = criatura.imagem;
+  } else {
+    retrato.src = "imagens/por-descobrir.svg";
+  }
+  retrato.alt = "";
+  cartao.append(retrato);
 
   const nome = document.createElement("h2");
   nome.textContent = criatura.nome;

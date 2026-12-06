@@ -8,7 +8,7 @@ Fazes funcionar os três botões do cartão de uma criatura inventada, o Faísc�
 
 No fim da fase 6, o cartão fica assim, depois de evoluir:
 
-![O cartão do Megafaíscão, um cromo numa caderneta amarela, com o ataque e os três botões.](../../imagens/clube-das-criaturas-faiscao.png)
+![O cartão do Megafaíscão, um cromo com o retrato, a faixa violeta e o emblema do raio, com o ataque e os três botões.](../../imagens/clube-das-criaturas-faiscao.png)
 
 1. [Fase 1: O script liga-se no head, com defer](#fase-1-o-script-liga-se-no-head-com-defer)
 2. [Fase 2: O textContent muda o texto](#fase-2-o-textcontent-muda-o-texto)
@@ -23,16 +23,16 @@ No fim da fase 6, o cartão fica assim, depois de evoluir:
 ## O que precisas
 
 - O VS Code, e o Chrome ou o Edge com as ferramentas do programador, que abrem com F12, ou Cmd+Option+I no Mac.
-- Os dois ficheiros do [código de partida](06-javascript-e-dom-laboratorio/README.md): `index.html` e `estilos.css`.
+- Os dois ficheiros e a pasta `imagens` do [código de partida](06-javascript-e-dom-laboratorio/README.md): `index.html` e `estilos.css`.
 - Na fase 9, a pasta do teu site, com o `index.html`, o `estilos.css` e a lista da classe `cartoes`. Se não a tiveres, copia a pasta da [Estante Digital acessível](../../exemplos/frontend/estante-digital-acessivel/README.md) dos exemplos e faz a fase 9 nessa cópia.
 
 ## Preparar o projeto
 
-1. Ao lado da pasta do teu site, e não dentro dela, cria a pasta `clube-das-criaturas`. Copia para lá os dois ficheiros do código de partida, como diz o README dele.
+1. Ao lado da pasta do teu site, e não dentro dela, cria a pasta `clube-das-criaturas`. Copia para lá os dois ficheiros e a pasta `imagens` do código de partida, como diz o README dele.
 
-2. No VS Code, no menu File, escolhe Open Folder e abre a pasta `clube-das-criaturas`. O que deves ver: no painel Explorer, os ficheiros `estilos.css` e `index.html`.
+2. No VS Code, no menu File, escolhe Open Folder e abre a pasta `clube-das-criaturas`. O que deves ver: no painel Explorer, a pasta `imagens`, com três ficheiros, e os ficheiros `estilos.css` e `index.html`.
 
-3. Abre o `index.html` no browser, com duplo clique no ficheiro. O que deves ver: o título "Clube das Criaturas" e o cartão do Faíscão, com o tipo, o "Nível 1" e três botões. O "Evoluir" está mais claro, porque começa desligado. Os outros dois ainda não fazem nada.
+3. Abre o `index.html` no browser, com duplo clique no Explorador de Ficheiros, ou no Finder do Mac. No VS Code, o duplo clique abria-o no editor. O que deves ver: o título "Clube das Criaturas" e o cartão do Faíscão, com o retrato, o tipo, o "Nível 1" e três botões. Ao lado, fica a casa vazia da caderneta. O "Evoluir" está mais claro, porque começa desligado. Os outros dois ainda não fazem nada.
 
 4. Abre as ferramentas do programador, com F12, ou Cmd+Option+I no Mac, e escolhe o separador Console. Deixa-o aberto até ao fim do laboratório: é lá que vês o que o script diz.
 

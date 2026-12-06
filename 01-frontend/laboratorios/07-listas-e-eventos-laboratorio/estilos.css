@@ -5,12 +5,13 @@
 
 /* As cores da caderneta, cada uma com um nome. */
 :root {
-  --cor-caderneta: #f4c542;
-  --cor-pontinhos: #e8b730;
+  --cor-caderneta: #fbefc5;
+  --cor-pontinhos: #f0dc9a;
   --cor-tinta: #1d1b3a;
   --cor-cromo: #ffffff;
-  --cor-contorno: #b8901c;
+  --cor-contorno: #c9a94f;
   --cor-faixa: #2b4c9b;
+  --cor-janela: #e6ebf5;
 }
 
 /* A largura de cada caixa inclui o espaço interior e a borda. */
@@ -18,7 +19,7 @@
   box-sizing: border-box;
 }
 
-/* O corpo da página: a página amarela da caderneta e a letra do texto.
+/* O corpo da página: a página amarelo-clara da caderneta e a letra do texto.
    O radial-gradient desenha um pontinho, como os da impressão, e o
    background-size repete-o de 14 em 14 píxeis. */
 body {
@@ -53,7 +54,7 @@ h1 {
   transform: rotate(-1.5deg);
 }
 
-/* Os botões: pequenos e escuros, com a letra amarela. O border-radius de
+/* Os botões: pequenos e escuros, com a letra da cor da página. O border-radius de
    999px arredonda as pontas por completo. Sem o font: inherit, o browser
    dava-lhes uma letra mais pequena do que a do texto. */
 button {
@@ -108,6 +109,7 @@ input:focus-visible {
   border-radius: 0.4rem;
   background-color: var(--cor-cromo);
   box-shadow: 0 0 0 1px var(--cor-contorno), 0 3px 0 var(--cor-contorno);
+  position: relative;
 }
 
 /* Os cromos colados à mão: o transform: rotate inclina os ímpares para um lado
@@ -120,7 +122,7 @@ input:focus-visible {
   transform: rotate(1.2deg);
 }
 
-/* O nome da criatura numa faixa azul. A margem negativa dos lados estica
+/* O nome da criatura numa faixa da cor do tipo. A margem negativa dos lados estica
    a faixa até às bordas do cromo. */
 .cartoes h2 {
   margin: 0 -1rem 0.75rem;
@@ -129,6 +131,86 @@ input:focus-visible {
   font-size: 1.25rem;
   color: var(--cor-cromo);
   background-color: var(--cor-faixa);
+}
+
+/* O retrato, numa janela da cor clara do tipo, de uma borda à outra do cromo.
+   O brilho branco do meio é um radial-gradient por cima da cor. */
+.cartoes img {
+  display: block;
+  width: calc(100% + 2rem);
+  height: auto;
+  margin: 0 -1rem;
+  border-radius: 0.2rem 0.2rem 0 0;
+  background-color: var(--cor-janela);
+  background-image: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.8), transparent 60%);
+}
+
+/* O emblema do tipo, no canto de cima do retrato. Os quatro emblemas estão
+   lado a lado no emblemas.svg, e o background-position mostra o de cada tipo. */
+.cartoes [data-tipo]::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  background-image: url("imagens/emblemas.svg");
+  background-size: 400% 100%;
+}
+
+/* Cada tipo tem a sua cor de faixa, a cor clara da janela e o seu emblema.
+   Sem o atributo data-tipo, o cromo fica com a faixa azul e sem emblema. */
+.cartoes [data-tipo="elétrico"] {
+  --cor-faixa: #4b2a8c;
+  --cor-janela: #fff1b8;
+}
+
+.cartoes [data-tipo="elétrico"]::before {
+  background-position: 0% 0;
+}
+
+.cartoes [data-tipo="água"] {
+  --cor-faixa: #1f5fbf;
+  --cor-janela: #d9ebff;
+}
+
+.cartoes [data-tipo="água"]::before {
+  background-position: 33.333% 0;
+}
+
+.cartoes [data-tipo="fogo"] {
+  --cor-faixa: #c2341a;
+  --cor-janela: #ffe0cc;
+}
+
+.cartoes [data-tipo="fogo"]::before {
+  background-position: 66.667% 0;
+}
+
+.cartoes [data-tipo="planta"] {
+  --cor-faixa: #2c7a30;
+  --cor-janela: #dcf1cf;
+}
+
+.cartoes [data-tipo="planta"]::before {
+  background-position: 100% 0;
+}
+
+/* A casa vazia da caderneta, a seguir ao último cromo, à espera do próximo:
+   o tracejado e a sombra de uma criatura por descobrir. Com a lista vazia,
+   a casa não aparece, porque a mensagem da lista vazia já é uma casa vazia. */
+.cartoes::after {
+  content: "";
+  min-height: 20rem;
+  border: 3px dashed var(--cor-tinta);
+  border-radius: 0.4rem;
+  background: url("imagens/espaco-vazio.svg") center / 60% no-repeat;
+  opacity: 0.5;
+  transform: rotate(-0.8deg);
+}
+
+.cartoes:empty::after {
+  display: none;
 }
 
 /* Os dados da criatura, com espaço até ao botão. */

@@ -14,8 +14,11 @@
       <h1>Clube das Criaturas</h1>
 
       <!-- O cartão da criatura. Cada elemento que o JavaScript vai mudar
-           tem um id, que é o nome por onde o script o encontra. -->
-      <article class="cartao">
+           tem um id, que é o nome por onde o script o encontra. O data-tipo
+           diz ao CSS o tipo da criatura, que dá a cor e o emblema ao cromo. -->
+      <article class="cartao" data-tipo="elétrico">
+        <!-- O retrato. O alt fica vazio, porque o nome vem logo a seguir. -->
+        <img src="imagens/faiscao.svg" alt="" width="160" height="120">
         <h2 id="nome">Faíscão</h2>
         <p>Tipo: elétrico</p>
         <p id="nivel">Nível 1</p>

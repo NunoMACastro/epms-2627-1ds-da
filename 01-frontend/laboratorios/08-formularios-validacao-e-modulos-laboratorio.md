@@ -29,9 +29,9 @@ No fim da fase 6, com um nome repetido, o formulário fica assim:
 
 ## Preparar o projeto
 
-1. Ao lado da pasta do teu site, e não dentro dela, cria a pasta `captura-de-criaturas`. Copia para lá o `index.html`, o `estilos.css` e o `equipa.js` do código de partida, como o README dele explica.
+1. Ao lado da pasta do teu site, e não dentro dela, cria a pasta `captura-de-criaturas`. Copia para lá o `index.html`, o `estilos.css`, o `equipa.js` e a pasta `imagens` do código de partida, como o README dele explica.
 
-2. No VS Code, abre a pasta `captura-de-criaturas`. Abre o `index.html` no browser, com duplo clique no explorador de ficheiros. O que deves ver: a equipa das quatro criaturas, como no fim do laboratório 07. Por cima da lista, aparece a linha "Níveis das criaturas à vista, somados: 14.".
+2. No VS Code, abre a pasta `captura-de-criaturas`. No painel Explorer, deves ver a pasta `imagens`, com sete ficheiros, e os três ficheiros do código de partida. Abre o `index.html` no browser como no laboratório 07, com duplo clique no Explorador de Ficheiros, ou no Finder do Mac. O que deves ver: a equipa das quatro criaturas, como no fim do laboratório 07. Por cima da lista, aparece a linha "Níveis das criaturas à vista, somados: 14.".
 
 3. Abre as ferramentas do programador, no separador Console, e deixa-as abertas até ao fim do laboratório.
 
@@ -164,7 +164,7 @@ A criatura nova entra na equipa, e a página desenha-se outra vez. Pelo caminho,
    }
    ```
 
-3. Antes de experimentares, prevê: a equipa soma 14 níveis, e o Pedrito tem 7. Quanto diz o total depois da captura? Guarda, recarrega e captura o Pedrito, do tipo "planta", com o nível 7. O que deves ver: o cartão do Pedrito no fim da lista, a frase "Pedrito juntou-se à equipa." e os campos vazios. Mas o total diz "Níveis das criaturas à vista, somados: 147.". A resposta à previsão: o `campoNivel.value` é o texto `"7"`, e o `14 + "7"` junta os dois, em vez de somar.
+3. Antes de experimentares, prevê: a equipa soma 14 níveis, e o Pedrito tem 7. Quanto diz o total depois da captura? Guarda, recarrega e captura o Pedrito, do tipo "planta", com o nível 7. O que deves ver: o cartão do Pedrito no fim da lista, a frase "Pedrito juntou-se à equipa." e os campos vazios. O objeto do Pedrito não tem a propriedade `imagem`, e o `criarCartao` do `equipa.js` dá-lhe a silhueta das criaturas por descobrir. Mas o total diz "Níveis das criaturas à vista, somados: 147.". A resposta à previsão: o `campoNivel.value` é o texto `"7"`, e o `14 + "7"` junta os dois, em vez de somar.
 
 4. Confirma na consola. Escreve `equipa`, carrega em Enter e abre a lista no triângulo. O que deves ver: o nível do Pedrito entre aspas, porque é um texto, e o das outras criaturas sem aspas.
 

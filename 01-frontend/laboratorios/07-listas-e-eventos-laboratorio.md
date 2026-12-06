@@ -24,14 +24,14 @@ No fim da fase 9, com "inha" escrito no campo, a página fica assim:
 ## O que precisas
 
 - O VS Code e um browser, o Chrome ou o Edge, com as ferramentas do programador.
-- O [código de partida](07-listas-e-eventos-laboratorio/README.md), com o `index.html` e o `estilos.css` da página da equipa.
+- O [código de partida](07-listas-e-eventos-laboratorio/README.md), com o `index.html`, o `estilos.css` e a pasta `imagens` da página da equipa.
 - Na fase 10, a pasta do teu site, com o `site.js` da fase 9 do [laboratório 06](06-javascript-e-dom-laboratorio.md#fase-9-uma-condição-decide-se-a-página-muda). Se não a tiveres, faz primeiro essa fase.
 
 ## Preparar o projeto
 
-1. Ao lado da pasta do teu site, e não dentro dela, cria a pasta `equipa-de-criaturas`. Copia para lá o `index.html` e o `estilos.css` do código de partida, como o README dele explica.
+1. Ao lado da pasta do teu site, e não dentro dela, cria a pasta `equipa-de-criaturas`. Copia para lá o `index.html`, o `estilos.css` e a pasta `imagens` do código de partida, como o README dele explica.
 
-2. No VS Code, no menu File, escolhe Open Folder e abre a pasta `equipa-de-criaturas`. No explorador de ficheiros, faz duplo clique no `index.html`, para o abrir no browser. O que deves ver: o título "A minha equipa" e o campo "Procurar uma criatura pelo nome", e mais nada. A lista da equipa está vazia, e a mensagem está escondida.
+2. No VS Code, no menu File, escolhe Open Folder e abre a pasta `equipa-de-criaturas`. No painel Explorer, deves ver a pasta `imagens`, com seis ficheiros, e o `estilos.css` e o `index.html`. Faz duplo clique no `index.html` no Explorador de Ficheiros, ou no Finder do Mac, e não no VS Code, para o abrires no browser. O que deves ver: o título "A minha equipa" e o campo "Procurar uma criatura pelo nome", e mais nada. A lista da equipa está vazia, e a mensagem está escondida.
 
 3. Abre as ferramentas do programador e o separador Console. Deixa-o aberto até ao fim do laboratório.
 
@@ -74,15 +74,17 @@ A equipa tem quatro criaturas, e passa a viver numa lista de objetos. Rever: [Um
    ```js
    // A equipa: uma lista de objetos, um por criatura.
    const equipa = [
-     { nome: "Faíscão", tipo: "elétrico", nivel: 5 },
-     { nome: "Gotinha", tipo: "água", nivel: 3 },
-     { nome: "Brasinha", tipo: "fogo", nivel: 4 },
-     { nome: "Rebento", tipo: "planta", nivel: 2 }
+     { nome: "Faíscão", tipo: "elétrico", nivel: 5, imagem: "imagens/faiscao.svg" },
+     { nome: "Gotinha", tipo: "água", nivel: 3, imagem: "imagens/gotinha.svg" },
+     { nome: "Brasinha", tipo: "fogo", nivel: 4, imagem: "imagens/brasinha.svg" },
+     { nome: "Rebento", tipo: "planta", nivel: 2, imagem: "imagens/rebento.svg" }
    ];
 
    console.log(equipa.length);
    console.log(equipa[1].nome);
    ```
+
+   Cada objeto guarda também a `imagem`, o caminho do retrato da criatura, na pasta `imagens`.
 
 2. Guarda e recarrega. O que deves ver: `4` e depois `Gotinha`. O índice 1 é o segundo objeto da lista, porque o índice começa em 0, como em Python.
 
@@ -98,7 +100,7 @@ Pensa antes de continuares: o que mostrava `equipa[4]`? A resposta: `undefined`,
 
 Desenhas o primeiro cartão: o da primeira criatura da lista. Rever: [O createElement cria um elemento novo](../07-listas-e-eventos.md#o-createelement-cria-um-elemento-novo).
 
-1. Em `equipa.js`, apaga as duas linhas do `console.log`. No fim do ficheiro, acrescenta:
+1. O cartão começa pelo retrato, um `img`. O `src` e o `alt` são os atributos do `img` que já conheces do HTML, e o script escreve-os como o `href` do guia. Em `equipa.js`, apaga as duas linhas do `console.log`. No fim do ficheiro, acrescenta:
 
    ```js
 
@@ -109,6 +111,11 @@ Desenhas o primeiro cartão: o da primeira criatura da lista. Rever: [O createEl
    const primeira = equipa[0];
    const cartao = document.createElement("li");
 
+   const retrato = document.createElement("img");
+   retrato.src = primeira.imagem;
+   retrato.alt = "";
+   cartao.append(retrato);
+
    const nome = document.createElement("h2");
    nome.textContent = primeira.nome;
    cartao.append(nome);
@@ -116,7 +123,7 @@ Desenhas o primeiro cartão: o da primeira criatura da lista. Rever: [O createEl
    listaDaEquipa.append(cartao);
    ```
 
-2. Guarda e recarrega. O que deves ver: um cromo com o nome "Faíscão", numa faixa azul. No separador Elements, dentro do `<ul id="equipa" class="cartoes">`, aparece um `<li>` com um `<h2>`. No VS Code, o `index.html` continua com a lista vazia: o cartão existe só no DOM.
+2. Guarda e recarrega. O que deves ver: um cromo com o retrato do Faíscão e o nome, numa faixa azul, e a seguir a casa vazia da caderneta. No separador Elements, dentro do `<ul id="equipa" class="cartoes">`, aparece um `<li>` com um `<img>` e um `<h2>`. O `alt` fica vazio, porque o nome vem logo a seguir. No VS Code, o `index.html` continua com a lista vazia: o cartão existe só no DOM.
 
 3. O cartão fica com o tipo e o nível. A seguir à linha `cartao.append(nome);`, e antes da linha `listaDaEquipa.append(cartao);`, acrescenta:
 
@@ -145,13 +152,18 @@ Duas funções passam a desenhar os quatro cartões. Uma cria o cartão de uma c
 
    ```js
    /**
-    * Cria o cartão de uma criatura, com o nome, o tipo e o nível.
+    * Cria o cartão de uma criatura, com o retrato, o nome, o tipo e o nível.
     * Não põe o cartão na página: devolve-o.
     * @param {object} criatura um dos objetos da lista equipa
     * @returns {HTMLElement} o li do cartão
     */
    function criarCartao(criatura) {
      const cartao = document.createElement("li");
+
+     const retrato = document.createElement("img");
+     retrato.src = criatura.imagem;
+     retrato.alt = "";
+     cartao.append(retrato);
 
      const nome = document.createElement("h2");
      nome.textContent = criatura.nome;
@@ -181,9 +193,9 @@ Duas funções passam a desenhar os quatro cartões. Uma cria o cartão de uma c
    desenharEquipa(equipa);
    ```
 
-3. Guarda e recarrega. O que deves ver: os quatro cartões, pela ordem da lista: Faíscão, Gotinha, Brasinha e Rebento, cada um com o tipo e o nível.
+3. Guarda e recarrega. O que deves ver: os quatro cartões, pela ordem da lista: Faíscão, Gotinha, Brasinha e Rebento, cada um com o retrato, o tipo e o nível.
 
-4. Experimenta a função com outra lista. Na consola, escreve `desenharEquipa([equipa[2]])` e carrega em Enter. O que deves ver: só o cartão da Brasinha. A função apagou os quatro cartões e desenhou a lista que recebeu, que só tinha um objeto. Recarrega a página, para voltares aos quatro.
+4. Experimenta a função com outra lista. A função recebe uma lista, e os parênteses retos de fora fazem uma lista nova, só com o `equipa[2]`, a Brasinha. Sem eles, a função recebia um objeto, e o `for...of` dava um erro, porque um objeto não é uma lista. Na consola, escreve `desenharEquipa([equipa[2]])` e carrega em Enter. O que deves ver: só o cartão da Brasinha. A função apagou os quatro cartões e desenhou a lista que recebeu, que só tinha um objeto. Recarrega a página, para voltares aos quatro.
 
 ### Paragem 4
 
@@ -199,23 +211,28 @@ O ficheiro `equipa.js` completo, como deve estar agora:
 
 // A equipa: uma lista de objetos, um por criatura.
 const equipa = [
-  { nome: "Faíscão", tipo: "elétrico", nivel: 5 },
-  { nome: "Gotinha", tipo: "água", nivel: 3 },
-  { nome: "Brasinha", tipo: "fogo", nivel: 4 },
-  { nome: "Rebento", tipo: "planta", nivel: 2 }
+  { nome: "Faíscão", tipo: "elétrico", nivel: 5, imagem: "imagens/faiscao.svg" },
+  { nome: "Gotinha", tipo: "água", nivel: 3, imagem: "imagens/gotinha.svg" },
+  { nome: "Brasinha", tipo: "fogo", nivel: 4, imagem: "imagens/brasinha.svg" },
+  { nome: "Rebento", tipo: "planta", nivel: 2, imagem: "imagens/rebento.svg" }
 ];
 
 // Os elementos da página de que o script precisa.
 const listaDaEquipa = document.querySelector("#equipa");
 
 /**
- * Cria o cartão de uma criatura, com o nome, o tipo e o nível.
+ * Cria o cartão de uma criatura, com o retrato, o nome, o tipo e o nível.
  * Não põe o cartão na página: devolve-o.
  * @param {object} criatura um dos objetos da lista equipa
  * @returns {HTMLElement} o li do cartão
  */
 function criarCartao(criatura) {
   const cartao = document.createElement("li");
+
+  const retrato = document.createElement("img");
+  retrato.src = criatura.imagem;
+  retrato.alt = "";
+  cartao.append(retrato);
 
   const nome = document.createElement("h2");
   nome.textContent = criatura.nome;
@@ -388,8 +405,8 @@ Cada cartão ganha um botão "Libertar". Todos os botões chamam a mesma funçã
    No comentário de cima da função, troca as duas primeiras linhas, as que dizem o que a função cria, por estas:
 
    ```js
-    * Cria o cartão de uma criatura, com o nome, o tipo, o nível e o botão
-    * "Libertar". Não põe o cartão na página: devolve-o.
+    * Cria o cartão de uma criatura, com o retrato, o nome, o tipo, o nível
+    * e o botão "Libertar". Não põe o cartão na página: devolve-o.
    ```
 
 2. A seguir à função `filtrar`, e antes do comentário `// Quando a página abre, desenha-se a equipa toda.`, acrescenta a primeira versão da função `libertar`. Por agora, só mostra o nome que o botão guarda:
@@ -407,9 +424,18 @@ Cada cartão ganha um botão "Libertar". Todos os botões chamam a mesma funçã
 
 3. Guarda e recarrega. Carrega no "Libertar" da Gotinha e depois no do Rebento. O que deves ver: `Gotinha` e `Rebento` na consola. No separador Elements, abre um `<li>`: o botão aparece como `<button data-nome="Gotinha">Libertar</button>`.
 
+4. O cartão também pode guardar um dado. Na função `criarCartao`, a seguir à linha `const cartao = document.createElement("li");`, acrescenta:
+
+   ```js
+     // O tipo fica no atributo data-tipo, e o CSS dá a cada tipo a sua cor e o seu emblema.
+     cartao.dataset.tipo = criatura.tipo;
+   ```
+
+   Guarda e recarrega. O que deves ver: cada cromo com o emblema do seu tipo e a janela do retrato na cor clara do tipo. A faixa passa a violeta no Faíscão, a vermelha na Brasinha e a verde no Rebento. A da Gotinha já era azul, e confirma-se pelo emblema da gota. No separador Elements, cada `<li>` aparece com o `data-tipo`. O script não pinta nada. O `estilos.css` de partida já tem uma regra para cada tipo, como a `.cartoes [data-tipo="água"]`, que só apanha os cartões com o atributo. Rever: [O seletor de atributo escolhe pelo valor de um atributo](../05-acessibilidade-e-frameworks-de-css.md#o-seletor-de-atributo-escolhe-pelo-valor-de-um-atributo).
+
 ### Paragem 8
 
-Cada botão guarda o nome da sua criatura, e a função `libertar` lê-o no clique.
+Cada botão guarda o nome da sua criatura, e a função `libertar` lê-o no clique. Cada cartão guarda o tipo, que lhe dá a cor e o emblema.
 
 Pensa antes de continuares: porque é que o botão guarda o nome da criatura, e não a posição dela na lista? A resposta: a posição muda. Com um filtro escrito, o cartão da Gotinha pode ser o primeiro da página e o segundo da equipa. O nome é o mesmo nos dois sítios.
 
@@ -500,10 +526,10 @@ O ficheiro `equipa.js` completo, para conferires o teu:
 // A equipa: uma lista de objetos, um por criatura. É let, e não const,
 // porque libertar uma criatura põe neste nome uma lista nova, sem ela.
 let equipa = [
-  { nome: "Faíscão", tipo: "elétrico", nivel: 5 },
-  { nome: "Gotinha", tipo: "água", nivel: 3 },
-  { nome: "Brasinha", tipo: "fogo", nivel: 4 },
-  { nome: "Rebento", tipo: "planta", nivel: 2 }
+  { nome: "Faíscão", tipo: "elétrico", nivel: 5, imagem: "imagens/faiscao.svg" },
+  { nome: "Gotinha", tipo: "água", nivel: 3, imagem: "imagens/gotinha.svg" },
+  { nome: "Brasinha", tipo: "fogo", nivel: 4, imagem: "imagens/brasinha.svg" },
+  { nome: "Rebento", tipo: "planta", nivel: 2, imagem: "imagens/rebento.svg" }
 ];
 
 // Os elementos da página de que o script precisa.
@@ -512,13 +538,20 @@ const equipaVazia = document.querySelector("#equipa-vazia");
 const campoPesquisa = document.querySelector("#pesquisa");
 
 /**
- * Cria o cartão de uma criatura, com o nome, o tipo, o nível e o botão
- * "Libertar". Não põe o cartão na página: devolve-o.
+ * Cria o cartão de uma criatura, com o retrato, o nome, o tipo, o nível
+ * e o botão "Libertar". Não põe o cartão na página: devolve-o.
  * @param {object} criatura um dos objetos da lista equipa
  * @returns {HTMLElement} o li do cartão
  */
 function criarCartao(criatura) {
   const cartao = document.createElement("li");
+  // O tipo fica no atributo data-tipo, e o CSS dá a cada tipo a sua cor e o seu emblema.
+  cartao.dataset.tipo = criatura.tipo;
+
+  const retrato = document.createElement("img");
+  retrato.src = criatura.imagem;
+  retrato.alt = "";
+  cartao.append(retrato);
 
   const nome = document.createElement("h2");
   nome.textContent = criatura.nome;
