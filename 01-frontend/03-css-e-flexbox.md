@@ -304,7 +304,7 @@ Se o browser não encontrar o ficheiro, usa a letra seguinte da lista. As letras
 Os tamanhos escrevem-se com um número e uma unidade, sem espaço entre eles: `16px` ou `1rem`. As duas unidades que vais usar mais são estas:
 
 - `px`, o píxel, um tamanho fixo;
-- `rem`, um tamanho que depende do tamanho da letra da página: `1rem` é esse tamanho, que nos browsers vem com 16 píxeis.
+- `rem`, um tamanho que depende da letra do `html`, a raiz da página: `1rem` é esse tamanho, que nos browsers vem com 16 píxeis. Mudar o `font-size` do `body` não muda o `rem`.
 
 Uma pessoa que vê mal pode aumentar o tamanho da letra nas definições do browser. Uma página feita em `rem` cresce com ela, e uma página feita em `px` fica igual.
 
@@ -556,7 +556,7 @@ No HTML, a etiqueta entra no início do cartão:
 <li>
   <strong class="etiqueta">Novo</strong>
   <a href="primeiros-passos-na-web.html">Primeiros passos na Web</a>:
-  livro para quem nunca escreveu uma página, disponível na biblioteca da escola.
+  para quem nunca fez uma página.
 </li>
 ```
 
@@ -715,7 +715,7 @@ Por isso, as ligações dentro do texto ficam sublinhadas. No menu, onde está c
 
 ## Exemplo guiado: a Estante Digital com CSS
 
-Neste exemplo, as três páginas da Estante Digital ganham uma folha de estilos, construída regra a regra. O HTML só ganha o `link` para a folha e a classe das listas de cartões. Os ficheiros completos estão na pasta [estante-digital-com-css](../exemplos/frontend/estante-digital-com-css/README.md) dos exemplos, para os abrires no browser e no editor.
+Neste exemplo, as três páginas da Estante Digital ganham uma folha de estilos, construída regra a regra. O HTML só ganha o `link` para a folha e as classes das secções e das listas de cartões. Os ficheiros completos estão na pasta [estante-digital-com-css](../exemplos/frontend/estante-digital-com-css/README.md) dos exemplos, para os abrires no browser e no editor.
 
 ### Passo 1: Partir do wireframe
 
@@ -727,9 +727,9 @@ Tal como o HTML, o CSS não se inventa ao escrever. Antes de abrir o editor, olh
 | O menu numa linha | O `ul` do `nav` com Flexbox, sem bolinhas |
 | Os três grupos de recursos lado a lado | Cada grupo fica por baixo do anterior, e os recursos de cada grupo ficam lado a lado, em fichas de estudo |
 
-O aspeto do site vem do assunto dele. A Estante reúne recursos de estudo, e por isso a página faz-se como um caderno. Tem a folha quadriculada, os cartões dos recursos com o aspeto de fichas de estudo e a dica num post-it. O cabeçalho é a capa azul do caderno.
+O aspeto do site vem do assunto dele. A Estante reúne recursos de estudo, e por isso a página faz-se como um caderno. Tem a folha quadriculada, uma ficha de estudo por recurso, com uma cor por tipo, e a dica num post-it. Os títulos, as fichas e a dica vão em letra de mão. O cabeçalho é a capa azul do caderno.
 
-Na última linha da tabela, o CSS afasta-se do wireframe. Pôr as três secções lado a lado obrigava a juntá-las numa caixa nova no HTML, porque o `main` tem também o título e os parágrafos. Neste exemplo, o HTML fica como está, e os cartões são os recursos.
+Na última linha da tabela, o CSS afasta-se do wireframe. O Flexbox só arruma os filhos diretos, e as três secções são filhas do `main`, ao lado do título e do parágrafo. Para as pôr lado a lado, era preciso juntá-las numa caixa nova no HTML. Neste exemplo, o HTML fica como está, e o que fica lado a lado são as fichas de cada secção. Rever: [O Flexbox põe os filhos lado a lado](#o-flexbox-põe-os-filhos-lado-a-lado).
 
 ### Passo 2: A folha de estilos e a ligação
 
@@ -749,11 +749,11 @@ body {
 }
 ```
 
-A imagem `quadricula.svg`, na pasta `imagens` do exemplo, é uma casa da folha quadriculada, e repete-se até encher a página. Numa cópia da Estante, copia-se também essa imagem e a `linhas.svg`, do passo 7. Recarregada a página, o fundo fica quadriculado, como uma folha de caderno. Se continuar branco, carrega-se no `body`, no separador Elements. Se o Styles mostra a regra do `estilos.css`, a folha está ligada, e falta a imagem ou o caminho do `url` está errado. Se não a mostra, o caminho do `href` ou o nome do ficheiro estão errados.
+A imagem `quadricula.svg`, na pasta `imagens` do exemplo, é uma casa da folha quadriculada, e repete-se até encher a página. Para seguires o exemplo numa pasta tua, copia essa imagem para a pasta `imagens` dela. Recarregada a página, o fundo fica quadriculado, como uma folha de caderno. Se continuar branco, carrega-se no `body`, no separador Elements. Se o Styles mostra a regra do `estilos.css`, a folha está ligada, e falta a imagem ou o caminho do `url` está errado. Se não a mostra, o caminho do `href` ou o nome do ficheiro estão errados.
 
 ### Passo 3: As variáveis e o corpo da página
 
-As cores e o espaço do site ficam com nome, no início do ficheiro. A seguir vem o `box-sizing` para todos. A regra do `body` passa a usar as variáveis e substitui a do passo 2:
+As cores e o espaço do site ficam com nome, no início do ficheiro. A seguir vem a letra de mão, com o `@font-face`, e o `box-sizing` para todos. A regra do `body` passa a usar as variáveis e substitui a do passo 2:
 
 ```css
 :root {
@@ -764,7 +764,15 @@ As cores e o espaço do site ficam com nome, no início do ficheiro. A seguir ve
   --cor-borda: #c9d3e0;
   --cor-linha-ficha: #d64545;
   --cor-postit: #fff1a1;
+  --cor-ficha-livro: #fff3b8;
+  --cor-ficha-video: #dcebff;
+  --cor-ficha-sitio: #def2dc;
   --espaco: 1rem;
+}
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("letras/patrick-hand.ttf");
 }
 
 * {
@@ -782,7 +790,7 @@ body {
 }
 ```
 
-A letra passa à do sistema, as linhas afastam-se e o conteúdo encosta aos lados da janela.
+A letra passa à do sistema, as linhas afastam-se e o conteúdo encosta aos lados da janela. A letra de mão, a Patrick Hand, está na pasta `letras` do exemplo, com o ficheiro da licença. Para seguires o exemplo numa pasta tua, copia a pasta `letras` inteira. Ainda não aparece: o `@font-face` só lhe dá um nome, e são as regras dos passos seguintes que a usam. Rever: [Uma letra guardada no site](#uma-letra-guardada-no-site).
 
 ### Passo 4: O cabeçalho
 
@@ -805,14 +813,14 @@ header p {
   margin: 0;
   padding: 0.25rem 0.75rem;
   border-radius: 0.25rem;
-  font-size: 1.25rem;
-  font-weight: bold;
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-size: 1.5rem;
   color: var(--cor-principal);
   background-color: #ffffff;
 }
 ```
 
-O nome do site vai para a esquerda e o menu para a direita, numa faixa azul, a capa do caderno. O nome fica numa etiqueta branca, como a da capa onde se escreve o nome. O parágrafo do nome também é um contentor flex, para o logótipo e o texto ficarem alinhados pelo meio. O `flex-wrap` deixa o menu passar para baixo do nome numa janela muito estreita.
+O nome do site vai para a esquerda e o menu para a direita, numa faixa azul, a capa do caderno. O nome fica escrito à mão numa etiqueta branca. O parágrafo do nome também é um contentor flex, para o logótipo e o texto ficarem alinhados pelo meio. O `flex-wrap` deixa o menu passar para baixo do nome numa janela muito estreita.
 
 As ligações do menu continuam azuis, agora sobre o fundo azul, e quase não se veem.
 
@@ -847,6 +855,8 @@ main {
 
 h1,
 h2 {
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-weight: normal;
   color: var(--cor-principal);
   line-height: 1.2;
 }
@@ -854,15 +864,19 @@ h2 {
 
 O `max-width` impede o texto de se estender por um ecrã largo inteiro, onde as linhas ficavam compridas demais para ler. A margem `0 auto` tem dois valores. O `0` vale para cima e para baixo, e o `auto` dá margens iguais à esquerda e à direita, que põem o `main` ao centro.
 
+Os títulos passam à letra de mão. Esta letra só tem a grossura normal. Os títulos são grossos nos estilos do browser, e sem o `font-weight: normal` o browser engrossava a letra à força, e ela ficava borrada.
+
 ### Passo 7: Os cartões
 
-Na página inicial, cada uma das três listas de recursos ganha a classe `cartoes`:
+Na página inicial, cada uma das três listas de recursos ganha a classe `cartoes`, e cada secção a classe do seu tipo:
 
 ```html
-<ul class="cartoes">
+<section class="livros">
+  <h2>Livros</h2>
+  <ul class="cartoes">
 ```
 
-E no `estilos.css`:
+As outras duas secções ficam com as classes `videos` e `sitios`. E no `estilos.css`:
 
 ```css
 .cartoes {
@@ -880,14 +894,33 @@ E no `estilos.css`:
   border: 1px solid var(--cor-borda);
   border-top: 0.4rem solid var(--cor-linha-ficha);
   border-radius: 0.25rem;
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
   background-color: var(--cor-cartao);
   background-image: url("imagens/linhas.svg");
   background-position: 0 var(--espaco);
   background-size: 1.5rem;
 }
+
+.livros li {
+  background-color: var(--cor-ficha-livro);
+}
+
+.videos li {
+  background-color: var(--cor-ficha-video);
+}
+
+.sitios li {
+  background-color: var(--cor-ficha-sitio);
+}
 ```
 
-Cada cartão passa a ser uma ficha de estudo, dois lado a lado em cada secção. A linha vermelha é uma borda só num lado, a de cima, e vem depois do `border`, para lhe ganhar nesse lado. As linhas azuis vêm de outra imagem pequena, `linhas.svg`, que se repete. O texto só começa depois do espaço interior, e o `background-position` desce as linhas o mesmo. O `background-size` dá a cada linha a altura de uma linha de texto, 1.5 vezes o tamanho da letra. Assim, cada linha de texto fica por cima de uma linha azul, também com a letra aumentada. As listas da página do livro não mudam, porque não têm a classe.
+Cada cartão passa a ser uma ficha de estudo escrita à mão, dois lado a lado em cada secção. A linha vermelha é uma borda só num lado, a de cima, e vem depois do `border`, para lhe ganhar nesse lado. As linhas azuis vêm de outra imagem pequena que se repete, a `linhas.svg`, da mesma pasta `imagens` do exemplo. O texto só começa depois do espaço interior, e o `background-position` desce as linhas o mesmo, 1rem.
+
+Cada linha de texto tem 1.25rem vezes 1.2, ou seja 1.5rem, e o `background-size` dá a mesma altura a cada linha azul. Assim, cada linha de texto fica por cima de uma linha azul, mesmo quando se aumenta a letra no browser. As listas da página do livro não mudam, porque não têm a classe.
+
+As três últimas regras dão a cada tipo a sua cor de ficha: amarela nos livros, azul nos vídeos e verde nos sítios. Têm a mesma especificidade da `.cartoes li`, uma classe e um elemento, e vêm depois dela. Por isso ganham-lhe, e o fundo branco passa à cor do tipo. Rever: [A especificidade: o seletor mais preciso ganha](#a-especificidade-o-seletor-mais-preciso-ganha).
 
 ### Passo 8: A dica, as ligações e o rodapé
 
@@ -896,6 +929,8 @@ aside {
   margin-top: var(--espaco);
   padding: var(--espaco);
   max-width: 30rem;
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-size: 1.25rem;
   background-color: var(--cor-postit);
 }
 
@@ -920,7 +955,7 @@ footer {
 }
 ```
 
-A dica da página do livro fica num post-it amarelo, mais estreito do que a página. O rodapé fica com letra mais pequena, ao centro. O ficheiro completo, com um comentário por regra, é o [estilos.css](../exemplos/frontend/estante-digital-com-css/estilos.css) da pasta do exemplo.
+A dica da página do livro fica num post-it amarelo, escrita à mão e mais estreita do que a página. O rodapé fica com letra mais pequena, ao centro. O ficheiro completo, com um comentário por regra, é o [estilos.css](../exemplos/frontend/estante-digital-com-css/estilos.css) da pasta do exemplo.
 
 ### Passo 9: Verificar
 

@@ -225,7 +225,7 @@ Por isso, o framework vem primeiro, e a tua folha de estilos depois:
 <link rel="stylesheet" href="estilos.css">
 ```
 
-Nos conflitos com seletores igualmente específicos, ganham as tuas regras. Uma regra do Bootstrap com um seletor mais específico continua a ganhar, venha antes ou depois. E ficam as regras do Bootstrap para o que tu não estilizaste. Os títulos ficam menos grossos, e o `h1` muda de tamanho: num ecrã largo, passa de 32 para 40 píxeis. Um framework muda a página toda, e não só os elementos com as classes dele.
+Nos conflitos com seletores igualmente específicos, ganham as tuas regras. Uma regra do Bootstrap com um seletor mais específico continua a ganhar, venha antes ou depois. E ficam as regras do Bootstrap para o que tu não estilizaste. Na Estante, os títulos não têm tamanho escrito, e o `h1` muda: num ecrã largo, passa de 32 para 40 píxeis. Um framework muda a página toda, e não só os elementos com as classes dele.
 
 ### Um framework tem vantagens e custos
 
@@ -234,7 +234,7 @@ Na Estante Digital, o cartão do Bootstrap é uma caixa branca simples, e a fich
 | | O teu CSS | O Bootstrap |
 | --- | --- | --- |
 | Dependência | Vai com o site, na mesma pasta | Vem do jsDelivr. Sem Internet, os cartões ficam uma lista simples |
-| Tamanho | O `estilos.css` da Estante tem cerca de 7 kB, com os comentários | Cerca de 230 kB, ou uns 23 kB comprimidos pela rede, para usar meia dúzia de classes |
+| Tamanho | O `estilos.css` da Estante tem cerca de 8 kB, com os comentários | Cerca de 230 kB, ou uns 23 kB comprimidos pela rede, para usar meia dúzia de classes |
 | Personalização | Mudas a tua regra | Mudas as variáveis do Bootstrap, com os nomes que estão na documentação |
 | Arrumação | O ponto de mudança vem do teu conteúdo, em `rem` | Os pontos de mudança são os do Bootstrap, como 576 e 992 píxeis |
 | HTML | Uma classe por lista | Várias classes em cada elemento |
@@ -302,7 +302,7 @@ Para confirmar, seleciona-se a ligação "Início" no separador Elements e abre-
 
 A página `comparacao-bootstrap.html` tem o mesmo cabeçalho e o mesmo rodapé das outras páginas, e não está no menu. O `head` tem um `title` próprio e a linha do Bootstrap antes da do `estilos.css`, como na Parte 3. No `main`, tem o título, um parágrafo que diz para que serve a página e duas secções.
 
-A primeira secção, "Com o CSS da Estante", tem os dois cartões dos livros, iguais aos da página inicial, com a classe `cartoes`. A segunda, "Com o Bootstrap", tem os mesmos dois livros, com as classes do Bootstrap:
+A primeira secção, "Com o CSS da Estante", tem os dois cartões dos livros, com a classe `cartoes`. A segunda, "Com o Bootstrap", tem os mesmos dois livros, com as classes do Bootstrap:
 
 ```html
 <section>
@@ -312,15 +312,14 @@ A primeira secção, "Com o CSS da Estante", tem os dois cartões dos livros, ig
       <div class="card h-100">
         <div class="card-body">
           <a href="primeiros-passos-na-web.html">Primeiros passos na Web</a>:
-          livro para quem nunca escreveu uma página, disponível na biblioteca da escola.
+          para quem nunca fez uma página.
         </div>
       </div>
     </li>
     <li class="col-sm-6 col-lg-4">
       <div class="card h-100">
         <div class="card-body">
-          Pequeno dicionário de HTML: consulta rápida das etiquetas mais usadas,
-          com um exemplo curto para cada uma.
+          Pequeno dicionário de HTML: as etiquetas mais usadas, com exemplos.
         </div>
       </div>
     </li>
@@ -332,16 +331,16 @@ A 1280 píxeis, os quatro cartões têm todos 299 píxeis de largura. A 320, fic
 
 ### Passo 5: A ordem das folhas
 
-Com a linha do Bootstrap depois da do `estilos.css`, os títulos da página de comparação perdem o azul e a grossura da Estante. O fundo passa a branco, mas quase não se nota, porque a folha quadriculada fica: o Bootstrap só muda a `background-color`. Com a ordem certa, voltam os títulos azuis.
+Com a linha do Bootstrap depois da do `estilos.css`, os títulos da página de comparação perdem o azul da Estante. O fundo passa a branco, mas quase não se nota, porque a folha quadriculada fica: o Bootstrap só muda a `background-color`. Com a ordem certa, voltam os títulos azuis.
 
-Os títulos continuam menos grossos do que nas outras páginas, e o `h1` passa de 32 para 40 píxeis, a 1280. A folha da Estante não diz nada sobre a grossura nem sobre o tamanho dos títulos, e valem as regras do Bootstrap.
+O `h1` continua maior do que nas outras páginas: passa de 32 para 40 píxeis, a 1280. A folha da Estante não diz nada sobre o tamanho dos títulos, e vale a regra do Bootstrap.
 
 ### Passo 6: A comparação
 
 A comparação faz-se nas três primeiras linhas da tabela da Parte 3, as que se veem no browser. A página abre-se com duplo clique, como as outras:
 
 1. Dependência: no separador Network, com o Disable cache marcado, escolhe-se Offline no menu que diz No throttling, e recarrega-se a página. O pedido do Bootstrap falha, e os cartões dele ficam uma lista simples, com bolinhas. A caixa dos cartões da Estante não muda.
-2. Tamanho: sem o Offline, na coluna Size do separador Network, o `bootstrap.min.css` tem cerca de 23 kB, o que veio pela rede. Descomprimido, tem 232 kB. O `estilos.css` tem cerca de 7 kB.
+2. Tamanho: sem o Offline, na coluna Size do separador Network, o `bootstrap.min.css` tem cerca de 23 kB, o que veio pela rede. Descomprimido, tem 232 kB. O `estilos.css` tem cerca de 8 kB.
 3. Personalização: no `estilos.css`, antes da media query, a regra `.card` dá às variáveis do Bootstrap a borda e o canto dos cartões da Estante:
 
    ```css
@@ -351,7 +350,7 @@ A comparação faz-se nas três primeiras linhas da tabela da Parte 3, as que se
    }
    ```
 
-   Os cartões do Bootstrap ficam com a borda da mesma cor e os cantos de 4 píxeis, como as fichas. A linha vermelha e as linhas não vêm: para as ter, escrevias mais regras por cima do framework.
+   Os cartões do Bootstrap ficam com a borda da mesma cor e os cantos de 4 píxeis, como as fichas. A linha vermelha, as linhas, a cor e a letra de mão não vêm: para as ter, escrevias mais regras por cima do framework.
 
 Nas larguras pelo meio, as duas grelhas não se comportam da mesma maneira. A 900 píxeis, a grelha da Estante já tem três colunas de 279 píxeis, e, com dois livros, a terceira fica vazia. A do Bootstrap tem duas, de 426, porque só passa a três aos 992 píxeis. Para a Estante, um site pequeno, o CSS próprio chega, e o Bootstrap fica só nesta página de comparação.
 

@@ -29,6 +29,8 @@ const confirmacao = document.querySelector("#confirmacao");
  */
 function criarCartao(recurso) {
   const cartao = document.createElement("li");
+  // O tipo fica no atributo data-tipo, e o CSS dá a cada tipo a sua cor de ficha.
+  cartao.dataset.tipo = recurso.tipo;
 
   // O nome é uma ligação quando o recurso tem página própria, e texto quando não tem.
   if (recurso.pagina !== "") {

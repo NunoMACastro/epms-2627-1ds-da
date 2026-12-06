@@ -14,6 +14,7 @@ O conteúdo é todo inventado: os recursos, o livro e o horário da biblioteca.
 - `sobre.html`: a página "Sobre", igual à da Estante Digital acessível.
 - `primeiros-passos-na-web.html`: a página de um livro, igual à da Estante Digital acessível.
 - `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital. Tem também duas imagens pequenas que se repetem: `quadricula.svg`, a casa da folha quadriculada, e `linhas.svg`, a linha das fichas.
+- `letras/`: a letra de mão dos títulos, das fichas e da dica, a Patrick Hand, das Google Fonts. O `ofl.txt` é a licença dela, a SIL Open Font License, em inglês.
 
 ## Como correr
 
@@ -21,7 +22,7 @@ As páginas não precisam de servidor nem de instalar nada. Abre o `index.html` 
 
 O que deves ver:
 
-- por baixo dos dois parágrafos do início, os botões "Modo escuro" e "Vista compacta";
+- por baixo do parágrafo do início, os botões "Modo escuro" e "Vista compacta";
 - depois de um clique em "Modo escuro", o fundo escuro, o texto claro, os títulos a azul-claro e o botão a dizer "Modo claro";
 - depois de um clique em "Vista compacta", os seis cartões só com o nome do recurso e o botão a dizer "Vista completa";
 - com outro clique, cada botão volta ao que estava;

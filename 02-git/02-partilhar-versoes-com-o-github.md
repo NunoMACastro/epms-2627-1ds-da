@@ -495,7 +495,7 @@ A resposta é a da secção do `git pull`: `Fast-forward` e `sobre.html | 1 +`. 
 
 ### Passo 6: Um envio recusado
 
-Na escola, a Ana muda o `h1` do `index.html`, de "Recursos de estudo recomendados pela turma" para "Recursos de estudo escolhidos pela turma". Faz o commit, sem enviar:
+Na escola, a Ana muda o `h1` do `index.html`, de "Recomendados pela turma" para "Escolhidos pela turma". Faz o commit, sem enviar:
 
 ```bash
 git add index.html

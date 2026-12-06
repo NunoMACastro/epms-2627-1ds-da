@@ -215,7 +215,7 @@ console.log(titulo.textContent);
 titulo.textContent = "A Estante da turma";
 ```
 
-A consola mostra o texto antigo, `Recursos de estudo recomendados pela turma`, e a página passa a mostrar o novo. O ficheiro `index.html` não mudou: mudou o DOM. Quando recarregas a página, o título volta ao que está no ficheiro.
+A consola mostra o texto antigo, `Recomendados pela turma`, e a página passa a mostrar o novo. O ficheiro `index.html` não mudou: mudou o DOM. Quando recarregas a página, o título volta ao que está no ficheiro.
 
 Antes de leres a resposta, prevê: o que aparece no título com `titulo.textContent = "<b>Olá</b>";`? Aparece `<b>Olá</b>`, com os sinais `<` e `>`, e não a palavra a negrito. O `textContent` põe o texto na página tal como está, sem o ler como HTML.
 
@@ -431,7 +431,7 @@ A classe `compacta` fica na caixa de fora, e não em cada cartão. Assim, uma s�
 
 ### Passo 2: Os botões e as descrições no HTML
 
-Em `index.html`, por baixo dos dois parágrafos do início, entram os dois botões. Ficam numa caixa, para o CSS os pôr lado a lado. São `button`, porque fazem uma ação na página e não levam a outro sítio. O `id` de cada um é o nome por onde o script o vai encontrar:
+Em `index.html`, por baixo do parágrafo do início, entram os dois botões. Ficam numa caixa, para o CSS os pôr lado a lado. São `button`, porque fazem uma ação na página e não levam a outro sítio. O `id` de cada um é o nome por onde o script o vai encontrar:
 
 ```html
 <div class="opcoes">
@@ -444,8 +444,7 @@ Para o CSS poder esconder as descrições sem esconder os nomes, cada descriçã
 
 ```html
 <li>
-  Pequeno dicionário de HTML<span class="descricao">: consulta rápida das etiquetas mais usadas,
-  com um exemplo curto para cada uma.</span>
+  Pequeno dicionário de HTML<span class="descricao">: as etiquetas mais usadas, com exemplos.</span>
 </li>
 ```
 
@@ -463,6 +462,9 @@ O aspeto de cada estado escreve-se primeiro no CSS. No `estilos.css`, antes da m
   --cor-cartao: #222833;
   --cor-borda: #3b4655;
   --cor-linha-ficha: #ff7a7a;
+  --cor-ficha-livro: #3a3522;
+  --cor-ficha-video: #1f2c42;
+  --cor-ficha-sitio: #203526;
 }
 
 /* No modo escuro, no conteúdo principal, a cor principal passa a um
@@ -487,13 +489,13 @@ O aspeto de cada estado escreve-se primeiro no CSS. No `estilos.css`, antes da m
 }
 ```
 
-No `.escuro`, a linha vermelha das fichas passa a um vermelho mais claro. O de antes via-se pouco no cartão escuro, com 3,4 de contraste, e o novo tem 5,9.
+No `.escuro`, as fichas passam a amarelo, azul e verde escuros, e a linha vermelha a um vermelho mais claro. O de antes via-se pouco nas fichas escuras, com 2,8 a 3,2 de contraste, e o novo tem 4,9 a 5,6.
 
 O ficheiro completo tem também a regra da caixa `.opcoes`, que põe os botões lado a lado, e a dos próprios botões. A moldura do foco dos botões é igual à das ligações.
 
 As regras ainda não fazem nada, porque nenhum elemento tem estas classes. Para as experimentar antes do JavaScript, abre a página e o separador Elements. Carrega com o botão direito no `<body>`, escolhe Add attribute e escreve `class="escuro"`. A página fica escura: o CSS está certo. Recarrega, e volta tudo ao que estava. Rever: [As variáveis de CSS](03-css-e-flexbox.md#as-variáveis-de-css).
 
-O contraste confirma-se como no tema 05, com o `background-image` desligado, porque o fundo tem a folha quadriculada. O texto claro no fundo escuro tem 14,3. O azul-claro dos títulos e das ligações tem 9,7 no fundo e 8,2 nos cartões. Passam todos os 4,5 pedidos.
+O contraste confirma-se como no tema 05, com o `background-image` desligado, porque o fundo tem a folha quadriculada. O texto claro tem 14,3 no fundo e pelo menos 10 nas fichas. O azul-claro dos títulos e das ligações tem 9,7 no fundo e pelo menos 6,8 nas fichas. Passam todos os 4,5 pedidos.
 
 ### Passo 4: O script ligado
 

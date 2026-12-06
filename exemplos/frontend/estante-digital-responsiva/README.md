@@ -13,6 +13,7 @@ O conteúdo é todo inventado: os recursos, o livro e o horário da biblioteca.
 - `primeiros-passos-na-web.html`: a página de um livro, com a capa, que encolhe nos ecrãs estreitos.
 - `sobre.html`: a página "Sobre".
 - `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital. Tem também duas imagens pequenas que se repetem: `quadricula.svg`, a casa da folha quadriculada, e `linhas.svg`, a linha das fichas.
+- `letras/`: a letra de mão dos títulos, das fichas e da dica, a Patrick Hand, das Google Fonts. O `ofl.txt` é a licença dela, a SIL Open Font License, em inglês.
 
 O HTML é o da Estante Digital com CSS, com uma diferença. Na página inicial, os três grupos de recursos estão dentro de um `div` com a classe `grupos`, que só serve para o CSS os arrumar.
 

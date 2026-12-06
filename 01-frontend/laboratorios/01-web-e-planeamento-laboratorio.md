@@ -38,7 +38,7 @@ Neste laboratório não escreves código: vês as páginas por dentro, com as fe
 
 Abres a Estante Digital a partir do teu disco e vês, pelo endereço, que nenhum servidor a enviou. Rever: [Uma página do teu disco não vem de um servidor](../01-web-e-planeamento.md#uma-página-do-teu-disco-não-vem-de-um-servidor).
 
-1. Abre a página inicial da Estante Digital. No browser, carrega em Ctrl+O (Cmd+O no Mac), vai à pasta do repositório e abre `exemplos/frontend/estante-digital/index.html`. O que deves ver: uma página com o título "Recursos de estudo recomendados pela turma" e listas de livros, vídeos e sítios. É texto preto sobre fundo branco, sem estilos. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+1. Abre a página inicial da Estante Digital. No browser, carrega em Ctrl+O (Cmd+O no Mac), vai à pasta do repositório e abre `exemplos/frontend/estante-digital/index.html`. O que deves ver: uma página com o título "Recomendados pela turma" e listas de livros, vídeos e sítios. É texto preto sobre fundo branco, sem estilos. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 2. Antes de olhares para a barra de endereço, prevê: o endereço desta página começa por `https://` ou por outra coisa? Depois, carrega uma vez na barra de endereço, porque o Chrome esconde o início até carregares lá. O que deves ver: o endereço começa por `file:///`, seguido do caminho do ficheiro no teu disco, com `index.html` no fim. Isto quer dizer que o browser leu o ficheiro diretamente do disco, sem servidor nenhum.
 
@@ -78,9 +78,9 @@ Mudas o título da página no DOM e confirmas que o ficheiro fica igual. Rever: 
 
 2. Apaga o texto, escreve `Olá, sou o DOM` e carrega em Enter. O que deves ver: na página, o título passou a dizer "Olá, sou o DOM".
 
-3. Antes do passo seguinte, prevê: no código-fonte da página, que é o texto do ficheiro, o que diz agora o título? Depois carrega em Ctrl+U (Cmd+Option+U no Mac), que abre o código-fonte num separador novo do browser. O que deves ver: o `h1` continua a dizer "Recursos de estudo recomendados pela turma", porque o ficheiro não mudou. Fecha esse separador. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+3. Antes do passo seguinte, prevê: no código-fonte da página, que é o texto do ficheiro, o que diz agora o título? Depois carrega em Ctrl+U (Cmd+Option+U no Mac), que abre o código-fonte num separador novo do browser. O que deves ver: o `h1` continua a dizer "Recomendados pela turma", porque o ficheiro não mudou. Fecha esse separador. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-4. Volta à página e recarrega-a com F5 (Cmd+R no Mac). O que deves ver: o título volta a ser "Recursos de estudo recomendados pela turma". Isto quer dizer que o browser construiu um DOM novo a partir do ficheiro, e a tua mudança desapareceu.
+4. Volta à página e recarrega-a com F5 (Cmd+R no Mac). O que deves ver: o título volta a ser "Recomendados pela turma". Isto quer dizer que o browser construiu um DOM novo a partir do ficheiro, e a tua mudança desapareceu.
 
 5. Escreve no `registo.md`, como observação 3, por palavras tuas e com as palavras "ficheiro" e "DOM", o que esta experiência mostrou. Uma resposta completa diz o que mudou, o que ficou igual e porque é que a mudança desapareceu. Por exemplo: "Mudei o DOM, e por isso a página mudou. O ficheiro no disco não mudou. Quando recarreguei, o browser construiu um DOM novo a partir do ficheiro, e a mudança desapareceu."
 

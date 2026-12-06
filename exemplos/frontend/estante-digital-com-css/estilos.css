@@ -12,7 +12,17 @@
   --cor-borda: #c9d3e0;
   --cor-linha-ficha: #d64545;
   --cor-postit: #fff1a1;
+  --cor-ficha-livro: #fff3b8;
+  --cor-ficha-video: #dcebff;
+  --cor-ficha-sitio: #def2dc;
   --espaco: 1rem;
+}
+
+/* A letra de mão, guardada na pasta letras do site. Vai nos títulos,
+   nas fichas e na dica, como se a turma os tivesse escrito à mão. */
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("letras/patrick-hand.ttf");
 }
 
 /* Em todos os elementos, a largura passa a incluir o padding e a borda.
@@ -56,8 +66,8 @@ header p {
   margin: 0;
   padding: 0.25rem 0.75rem;
   border-radius: 0.25rem;
-  font-size: 1.25rem;
-  font-weight: bold;
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-size: 1.5rem;
   color: var(--cor-principal);
   background-color: #ffffff;
 }
@@ -85,9 +95,12 @@ main {
   padding: var(--espaco);
 }
 
-/* Os títulos na cor principal, com as linhas mais juntas do que no texto. */
+/* Os títulos na letra de mão e na cor principal, com as linhas mais juntas
+   do que no texto. A letra de mão só tem a grossura normal. */
 h1,
 h2 {
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-weight: normal;
   color: var(--cor-principal);
   line-height: 1.2;
 }
@@ -102,13 +115,13 @@ h2 {
   list-style: none;
 }
 
-/* Cada cartão é uma ficha de estudo: uma caixa branca, com a linha vermelha em cima,
-   uma borda só nesse lado, e as linhas azuis de uma imagem que se repete. O
+/* Cada cartão é uma ficha de estudo, escrita à mão: uma caixa com a linha vermelha
+   em cima, uma borda só nesse lado, e as linhas azuis de uma imagem que se repete. O
    border-top vem depois do border, que também dá a borda de cima, e ganha-lhe nesse
-   lado. O background-position desce as linhas o mesmo que o espaço interior, e o
-   background-size dá à imagem a altura de uma linha de texto, 1.5rem: cada linha de
-   texto fica por cima de uma linha azul, também com a letra aumentada.
-   Parte de 15rem de largura e cresce para ocupar o espaço livre da linha. */
+   lado. Cada linha de texto tem 1.25rem vezes 1.2, ou seja 1.5rem, a altura que o
+   background-size dá à imagem, e o background-position desce as linhas o mesmo que o
+   espaço interior. Assim, cada linha de texto fica por cima de uma linha azul, também
+   com a letra aumentada. Parte de 15rem de largura e cresce para ocupar o espaço livre. */
 .cartoes li {
   flex-basis: 15rem;
   flex-grow: 1;
@@ -116,10 +129,28 @@ h2 {
   border: 1px solid var(--cor-borda);
   border-top: 0.4rem solid var(--cor-linha-ficha);
   border-radius: 0.25rem;
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
   background-color: var(--cor-cartao);
   background-image: url("imagens/linhas.svg");
   background-position: 0 var(--espaco);
   background-size: 1.5rem;
+}
+
+/* As fichas de cada tipo têm a sua cor, como as fichas de cartão. Cada secção
+   tem a classe do seu tipo, e estas regras vêm depois da .cartoes li, que dá o
+   fundo branco: têm a mesma especificidade, e ganha a última. */
+.livros li {
+  background-color: var(--cor-ficha-livro);
+}
+
+.videos li {
+  background-color: var(--cor-ficha-video);
+}
+
+.sitios li {
+  background-color: var(--cor-ficha-sitio);
 }
 
 /* A dica da página do livro é um post-it: uma caixa amarela, mais estreita do que a página. */
@@ -127,6 +158,8 @@ aside {
   margin-top: var(--espaco);
   padding: var(--espaco);
   max-width: 30rem;
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-size: 1.25rem;
   background-color: var(--cor-postit);
 }
 

@@ -23,7 +23,7 @@ Usa o que viste no guia 01. Rever: [O browser constrói uma árvore, o DOM](01-w
 Olha para estas quatro linhas. Percebes logo que a primeira é o título de uma página e que "Livros" é o título de uma parte. E percebes que as duas últimas linhas são uma lista:
 
 ```text
-Recursos de estudo recomendados pela turma
+Recomendados pela turma
 Livros
 Primeiros passos na Web
 Pequeno dicionário de HTML
@@ -34,7 +34,7 @@ Percebes porque és uma pessoa e adivinhas pela experiência. O browser não adi
 Não aparece. O browser junta tudo seguido, como se fosse uma só frase, com um espaço no sítio de cada mudança de linha:
 
 ```text
-Recursos de estudo recomendados pela turma Livros Primeiros passos na Web Pequeno dicionário de HTML
+Recomendados pela turma Livros Primeiros passos na Web Pequeno dicionário de HTML
 ```
 
 Ninguém lhe disse que eram coisas diferentes. Para isso serve o HTML, a *HyperText Markup Language*, linguagem de marcação de hipertexto. As duas palavras difíceis dizem o que ele faz.
@@ -44,7 +44,7 @@ Ninguém lhe disse que eram coisas diferentes. Para isso serve o HTML, a *HyperT
 **Marcação** é pôr marcas num texto para dizer o que cada pedaço é. É como pintar com marcadores os títulos e as listas de um texto impresso. As palavras não mudam, mas fica-se a saber o papel de cada pedaço. O HTML faz o mesmo com marcas escritas no próprio texto:
 
 ```html
-<h1>Recursos de estudo recomendados pela turma</h1>
+<h1>Recomendados pela turma</h1>
 <h2>Livros</h2>
 <ul>
   <li>Primeiros passos na Web</li>
@@ -63,13 +63,13 @@ Cada marca do HTML é uma **etiqueta** (em inglês, *tag*): uma palavra entre os
 Já sabes que cada ramo do DOM é um elemento. No ficheiro, um elemento escreve-se com a etiqueta de abertura, o conteúdo e a etiqueta de fecho, juntos:
 
 ```html
-<h1>Recursos de estudo recomendados pela turma</h1>
+<h1>Recomendados pela turma</h1>
 ```
 
 | Parte | Neste exemplo | O que é |
 | --- | --- | --- |
 | Etiqueta de abertura | `<h1>` | Marca o início do elemento |
-| Conteúdo | `Recursos de estudo recomendados pela turma` | O texto que o elemento marca |
+| Conteúdo | `Recomendados pela turma` | O texto que o elemento marca |
 | Etiqueta de fecho | `</h1>` | Marca o fim do elemento, com a barra antes do nome |
 | Elemento | Tudo junto, do `<h1>` ao `</h1>` | Um título de primeiro nível |
 
@@ -296,8 +296,8 @@ Os passos de uma receita e a lista dos ingredientes são listas diferentes: nos 
 
 ```html
 <ul>
-  <li>O que fazem o browser e o servidor quando abres uma página.</li>
-  <li>Como se escreve a estrutura de uma página com HTML.</li>
+  <li>O que fazem o browser e o servidor.</li>
+  <li>Como se escreve uma página com HTML.</li>
 </ul>
 
 <ol>
@@ -458,8 +458,7 @@ Para testar uma página inteira, lê-a de cima a baixo trocando cada imagem pelo
        alt="Capa azul com o título Primeiros passos na Web em letras brancas e o desenho de um globo terrestre."
        width="240" height="320">
   <figcaption>
-    Capa da edição que está na biblioteca da escola.
-    Livro fictício, criado para este exemplo.
+    A capa da edição da biblioteca. Livro fictício.
   </figcaption>
 </figure>
 ```
@@ -744,31 +743,22 @@ A navegação é uma lista de ligações dentro de um `nav`. É uma lista porque
 
 ### Passo 5: O conteúdo principal
 
-A seguir ao `header` vem o `main`, com o `h1`, dois parágrafos de introdução e as três secções:
+A seguir ao `header` vem o `main`, com o `h1`, um parágrafo de introdução e as três secções:
 
 ```html
 <main>
-  <h1>Recursos de estudo recomendados pela turma</h1>
-  <p>
-    A Estante Digital reúne livros, vídeos e sítios que ajudaram alunos
-    de Desenvolvimento de Aplicações a estudar. Cada recurso tem uma
-    descrição curta. Os que já têm página própria têm uma ligação para ela.
-  </p>
-  <p>
-    Todos os recursos deste site são fictícios: foram inventados para
-    servir de exemplo nos guias da disciplina.
-  </p>
+  <h1>Recomendados pela turma</h1>
+  <p>Livros, vídeos e sítios que ajudaram a turma a estudar.</p>
 
   <section>
     <h2>Livros</h2>
     <ul>
       <li>
         <a href="primeiros-passos-na-web.html">Primeiros passos na Web</a>:
-        livro para quem nunca escreveu uma página, disponível na biblioteca da escola.
+        para quem nunca fez uma página.
       </li>
       <li>
-        Pequeno dicionário de HTML: consulta rápida das etiquetas mais usadas,
-        com um exemplo curto para cada uma.
+        Pequeno dicionário de HTML: as etiquetas mais usadas, com exemplos.
       </li>
     </ul>
   </section>
@@ -788,8 +778,7 @@ Depois do `main` vem o `footer`, com a nota final:
 ```html
 <footer>
   <p>
-    Estante Digital, site de exemplo dos materiais de Desenvolvimento de
-    Aplicações do 10.º ano. Conteúdo fictício.
+    Estante Digital, site de exemplo do DA. Conteúdo fictício.
   </p>
 </footer>
 ```
@@ -803,7 +792,7 @@ No browser aparecem o logótipo e o nome do site, a lista do menu com as bolinha
 A ordem do HTML é a ordem em que uma pessoa precisa das coisas. Primeiro o nome do site e o menu, depois o assunto da página e as três partes, e no fim a nota. O índice dos títulos é este:
 
 ```text
-h1  Recursos de estudo recomendados pela turma
+h1  Recomendados pela turma
     h2  Livros
     h2  Vídeos
     h2  Sítios e aplicações
@@ -829,8 +818,7 @@ O conteúdo principal desta página é a ficha de um livro. Se copiasses a ficha
   <article>
     <h1>Primeiros passos na Web</h1>
     <p>
-      Um livro curto, com capítulos de poucas páginas, para quem quer
-      perceber como se faz uma página web sem saber nada de programação.
+      Um livro curto, para quem nunca fez uma página web.
     </p>
 
     <figure>
@@ -838,8 +826,7 @@ O conteúdo principal desta página é a ficha de um livro. Se copiasses a ficha
            alt="Capa azul com o título Primeiros passos na Web em letras brancas e o desenho de um globo terrestre."
            width="240" height="320">
       <figcaption>
-        Capa da edição que está na biblioteca da escola.
-        Livro fictício, criado para este exemplo.
+        A capa da edição da biblioteca. Livro fictício.
       </figcaption>
     </figure>
     <!-- As secções do livro vêm a seguir. -->
@@ -857,19 +844,19 @@ A ficha tem uma secção "O que vais aprender" e uma secção "Como o usar", e a
 <section>
   <h2>O que vais aprender</h2>
   <ul>
-    <li>O que fazem o browser e o servidor quando abres uma página.</li>
-    <li>Como se escreve a estrutura de uma página com HTML.</li>
-    <li>Como se ligam várias páginas umas às outras.</li>
-    <li>Como se descreve uma imagem a quem não a pode ver.</li>
+    <li>O que fazem o browser e o servidor.</li>
+    <li>Como se escreve uma página com HTML.</li>
+    <li>Como se ligam as páginas.</li>
+    <li>Como se descreve uma imagem.</li>
   </ul>
 </section>
 
 <section>
   <h2>Como o usar</h2>
   <ol>
-    <li>Lê os capítulos pela ordem, porque cada um usa o anterior.</li>
-    <li>No fim de cada capítulo, faz o exercício no computador antes de avançar.</li>
-    <li>Anota as dúvidas e leva-as à aula seguinte.</li>
+    <li>Lê os capítulos pela ordem.</li>
+    <li>Faz o exercício de cada capítulo.</li>
+    <li>Leva as dúvidas à aula.</li>
   </ol>
 </section>
 ```
@@ -888,8 +875,7 @@ Depois do `article`, ainda dentro do `main`, há uma caixa com uma dica e uma li
 <aside>
   <h2>Dica de quem já o leu</h2>
   <p>
-    Não saltes o capítulo sobre ligações: é o que mais vais usar
-    quando fizeres o teu próprio site.
+    Não saltes o capítulo das ligações: é o que mais vais usar.
   </p>
 </aside>
 
@@ -906,7 +892,7 @@ A terceira página, [sobre.html](../exemplos/frontend/estante-digital/sobre.html
 
 ```html
 <p>
-  Para consultares o significado de cada etiqueta, usa também a
+  O significado de cada etiqueta está na
   <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements">lista de elementos HTML da MDN</a>,
   em português do Brasil.
 </p>

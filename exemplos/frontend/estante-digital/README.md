@@ -20,7 +20,7 @@ O cabeçalho, a navegação e o rodapé repetem-se iguais nas três páginas. S�
 
 Estas páginas não precisam de servidor nem de instalar nada. Se ainda não tens a pasta, no GitHub carrega no botão verde Code, escolhe Download ZIP e descompacta o ficheiro. Depois abre o `index.html` no browser, com duplo clique, ou com Ctrl+O (Cmd+O no Mac). Para ler o código, abre a pasta no Visual Studio Code.
 
-O que deves ver: a página com o aspeto que o browser dá quando não há CSS. O texto é preto em fundo branco, e as ligações são azuis e sublinhadas (roxas, depois de as visitares). No topo, o logótipo, o nome do site e as ligações Início e Sobre. Por baixo, o título "Recursos de estudo recomendados pela turma" e as três secções. A ligação "Primeiros passos na Web" abre a página do livro, com a capa azul e o horário da biblioteca.
+O que deves ver: a página com o aspeto que o browser dá quando não há CSS. O texto é preto em fundo branco, e as ligações são azuis e sublinhadas (roxas, depois de as visitares). No topo, o logótipo, o nome do site e as ligações Início e Sobre. Por baixo, o título "Recomendados pela turma" e as três secções. A ligação "Primeiros passos na Web" abre a página do livro, com a capa azul e o horário da biblioteca.
 
 ## Versões com que foi testado
 

@@ -15,6 +15,7 @@ O conteúdo é todo inventado: os recursos, o livro e o horário da biblioteca.
 - `sobre.html`: a página "Sobre", igual à da Estante Digital com pesquisa.
 - `primeiros-passos-na-web.html`: a página de um livro, igual à da Estante Digital com pesquisa.
 - `imagens/`: o logótipo e a capa do livro, iguais aos da Estante Digital. Tem também duas imagens pequenas que se repetem: `quadricula.svg`, a casa da folha quadriculada, e `linhas.svg`, a linha das fichas.
+- `letras/`: a letra de mão dos títulos, das fichas e da dica, a Patrick Hand, das Google Fonts. O `ofl.txt` é a licença dela, a SIL Open Font License, em inglês.
 
 ## Como correr
 

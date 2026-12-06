@@ -447,7 +447,7 @@ Antes do código, decide-se o que cada objeto guarda. Os cartões mostram o nome
 | --- | --- | --- |
 | `nome` | O nome do recurso | `"Laboratório de Etiquetas"` |
 | `tipo` | Livro, vídeo, sítio ou aplicação | `"sítio"` |
-| `descricao` | A descrição curta | `"sítio onde se escreve HTML de um lado e se vê o resultado do outro."` |
+| `descricao` | A descrição curta | `"escreves HTML e vês logo o resultado."` |
 | `pagina` | O ficheiro da página própria, ou `""` quando não há | `""` |
 
 Os três grupos da página, um por tipo, passam a uma só lista de cartões, com o tipo escrito em cada um. Assim, a pesquisa procura em todos os recursos de uma vez.
@@ -467,7 +467,40 @@ No `index.html`, a caixa dos três grupos sai toda, com os seis cartões. No lug
 <p id="sem-resultados" class="escondido">Nenhum recurso tem esse texto no nome.</p>
 ```
 
-No `estilos.css`, as regras dos grupos e a media query saem, porque já não há grupos. A grelha da classe `cartoes` continua a adaptar-se à largura do ecrã. Entram as regras do campo de pesquisa e a classe `escondido`.
+No `estilos.css`, as regras dos grupos e a media query saem, porque já não há grupos. As das cores das fichas, como a `.livros li`, deixam de apanhar alguma coisa, porque as secções saíram, e o passo 4 troca-as. A grelha da classe `cartoes` continua a adaptar-se à largura do ecrã. Entram as regras do campo de pesquisa e a classe `escondido`, do tema 06:
+
+```css
+.pesquisa label {
+  display: block;
+  font-weight: bold;
+}
+
+.pesquisa input {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem;
+  border: 2px solid var(--cor-principal);
+  border-radius: 0.5rem;
+  font: inherit;
+  color: var(--cor-texto);
+  background-color: var(--cor-cartao);
+}
+
+.escondido {
+  display: none;
+}
+```
+
+O rótulo fica por cima do campo, e o campo nunca passa de 24rem. O `font: inherit` dá ao campo a letra da página: sem ele, o browser usava a sua, mais pequena. A moldura do foco, que era das ligações e dos botões, passa a valer também para o campo:
+
+```css
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--cor-principal);
+  outline-offset: 2px;
+}
+```
 
 ### Passo 3: A lista dos recursos
 
@@ -478,13 +511,13 @@ const recursos = [
   {
     nome: "Primeiros passos na Web",
     tipo: "livro",
-    descricao: "livro para quem nunca escreveu uma página, disponível na biblioteca da escola.",
+    descricao: "para quem nunca fez uma página.",
     pagina: "primeiros-passos-na-web.html"
   },
   {
     nome: "Pequeno dicionário de HTML",
     tipo: "livro",
-    descricao: "consulta rápida das etiquetas mais usadas, com um exemplo curto para cada uma.",
+    descricao: "as etiquetas mais usadas, com exemplos.",
     pagina: ""
   },
 ```
@@ -514,6 +547,8 @@ A função `criarCartao` junta o que a Parte 2 mostrou. Tem o nome, com ou sem l
  */
 function criarCartao(recurso) {
   const cartao = document.createElement("li");
+  // O tipo fica no atributo data-tipo, e o CSS dá a cada tipo a sua cor de ficha.
+  cartao.dataset.tipo = recurso.tipo;
 
   // O nome é uma ligação quando o recurso tem página própria, e texto quando não tem.
   if (recurso.pagina !== "") {
@@ -536,6 +571,27 @@ function criarCartao(recurso) {
   return cartao;
 }
 ```
+
+A linha do `cartao.dataset.tipo` guarda o tipo do recurso num atributo de dados, o `data-tipo`, como o nome nos botões das Criaturas. Sozinho, o atributo não muda nada na página. Mas o CSS pode escolher os elementos pelo valor dele, como fez com o `aria-current` no tema 05. Assim, o tipo fica tal como está nos dados, sem ser preciso inventar uma classe para cada um. Rever: [O botão de cada cartão sabe qual é o seu](#o-botão-de-cada-cartão-sabe-qual-é-o-seu).
+
+No `estilos.css`, as três regras das cores passam a escolher as fichas por esse atributo, com o seletor de atributo do tema 05:
+
+```css
+.cartoes [data-tipo="livro"] {
+  background-color: var(--cor-ficha-livro);
+}
+
+.cartoes [data-tipo="vídeo"] {
+  background-color: var(--cor-ficha-video);
+}
+
+.cartoes [data-tipo="sítio"],
+.cartoes [data-tipo="aplicação"] {
+  background-color: var(--cor-ficha-sitio);
+}
+```
+
+O espaço entre o `.cartoes` e o atributo é o do seletor descendente. A regra escolhe os elementos com esse atributo dentro da lista de cartões. Um seletor de atributo conta como uma classe. Sozinho, o `[data-tipo="livro"]` perdia para a `.cartoes li`, que tem uma classe e um elemento e dá o fundo branco. Com o `.cartoes` à frente, fica com duas classes e ganha. Rever: [A especificidade: o seletor mais preciso ganha](03-css-e-flexbox.md#a-especificidade-o-seletor-mais-preciso-ganha) e [O seletor de atributo escolhe pelo valor de um atributo](05-acessibilidade-e-frameworks-de-css.md#o-seletor-de-atributo-escolhe-pelo-valor-de-um-atributo).
 
 ### Passo 5: Desenhar a lista
 

@@ -10,37 +10,37 @@ const recursos = [
   {
     nome: "Primeiros passos na Web",
     tipo: "livro",
-    descricao: "livro para quem nunca escreveu uma página, disponível na biblioteca da escola.",
+    descricao: "para quem nunca fez uma página.",
     pagina: "primeiros-passos-na-web.html"
   },
   {
     nome: "Pequeno dicionário de HTML",
     tipo: "livro",
-    descricao: "consulta rápida das etiquetas mais usadas, com um exemplo curto para cada uma.",
+    descricao: "as etiquetas mais usadas, com exemplos.",
     pagina: ""
   },
   {
     nome: "Como uma página chega ao teu ecrã",
     tipo: "vídeo",
-    descricao: "vídeo de 12 minutos sobre o que acontece entre escreveres um endereço e veres a página.",
+    descricao: "12 minutos, do endereço à página.",
     pagina: ""
   },
   {
     nome: "Títulos, listas e ligações em 10 minutos",
     tipo: "vídeo",
-    descricao: "demonstração passo a passo, boa para rever antes de um teste.",
+    descricao: "para rever antes do teste.",
     pagina: ""
   },
   {
     nome: "Laboratório de Etiquetas",
     tipo: "sítio",
-    descricao: "sítio onde se escreve HTML de um lado e se vê o resultado do outro.",
+    descricao: "escreves HTML e vês logo o resultado.",
     pagina: ""
   },
   {
     nome: "Cartões de estudo da Web",
     tipo: "aplicação",
-    descricao: "aplicação de perguntas e respostas para treinar o vocabulário da disciplina.",
+    descricao: "perguntas e respostas sobre a matéria.",
     pagina: ""
   }
 ];
@@ -60,6 +60,8 @@ const botaoVista = document.querySelector("#botao-vista");
  */
 function criarCartao(recurso) {
   const cartao = document.createElement("li");
+  // O tipo fica no atributo data-tipo, e o CSS dá a cada tipo a sua cor de ficha.
+  cartao.dataset.tipo = recurso.tipo;
 
   // O nome é uma ligação quando o recurso tem página própria, e texto quando não tem.
   if (recurso.pagina !== "") {

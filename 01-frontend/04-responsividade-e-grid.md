@@ -277,6 +277,9 @@ A regra dos cartões troca o Flexbox pela Grid. A regra de cada cartão perde o 
   border: 1px solid var(--cor-borda);
   border-top: 0.4rem solid var(--cor-linha-ficha);
   border-radius: 0.25rem;
+  font-family: "Patrick Hand", system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
   background-color: var(--cor-cartao);
   background-image: url("imagens/linhas.svg");
   background-position: 0 var(--espaco);
@@ -288,12 +291,11 @@ A 768 píxeis, os dois cartões de cada grupo ficam lado a lado, com 360 píxeis
 
 ### Passo 5: A caixa dos três grupos
 
-Para pôr os três grupos lado a lado, eles têm de ser os filhos do mesmo contentor de grelha. O `main` não serve, porque tem também o título e os dois parágrafos. Por isso, as três `section` passam para dentro de uma caixa nova, e a árvore da página inicial fica assim:
+Para pôr os três grupos lado a lado, eles têm de ser os filhos do mesmo contentor de grelha. O `main` não serve, porque tem também o título e o parágrafo do início. Por isso, as três `section` passam para dentro de uma caixa nova, e a árvore da página inicial fica assim:
 
 ```text
 main
 ├── h1
-├── p
 ├── p
 └── div.grupos          a grelha dos grupos
     ├── section         Livros
@@ -307,15 +309,15 @@ Em `index.html`:
 
 ```html
 <div class="grupos">
-  <section>
+  <section class="livros">
     <h2>Livros</h2>
     ...
   </section>
-  <section>
+  <section class="videos">
     <h2>Vídeos</h2>
     ...
   </section>
-  <section>
+  <section class="sitios">
     <h2>Sítios e aplicações</h2>
     ...
   </section>

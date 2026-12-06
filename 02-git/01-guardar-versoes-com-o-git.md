@@ -275,13 +275,13 @@ Depois do primeiro commit, acrescentas um critério à lista da página Sobre. O
 
 ```text
 diff --git a/sobre.html b/sobre.html
-index 644825b..941aa9c 100644
+index b07bb82..f764e56 100644
 --- a/sobre.html
 +++ b/sobre.html
-@@ -40,6 +40,7 @@
-           <li>Estão escritos ou falados em português.</li>
-           <li>Explicam as coisas desde o início, sem saltar passos.</li>
-           <li>Foram usados por pelo menos um aluno da turma, que os recomenda.</li>
+@@ -37,6 +37,7 @@
+           <li>Estão em português.</li>
+           <li>Começam do início, sem saltar passos.</li>
+           <li>Um aluno da turma usou-os e recomenda-os.</li>
 +          <li>São gratuitos, ou estão na biblioteca da escola.</li>
          </ul>
        </section>
@@ -514,21 +514,20 @@ Três commits, do mais recente para o mais antigo, e cada mensagem diz o que mud
 
 ### Passo 9: Um engano desfeito
 
-Em `index.html`, apaga-se por engano o rodapé inteiro, do `<footer>` ao `</footer>`, e guarda-se. O `git status` mostra o `index.html` em `Changes not staged for commit`, e o `git diff` mostra as seis linhas do rodapé com `-` à frente:
+Em `index.html`, apaga-se por engano o rodapé inteiro, do `<footer>` ao `</footer>`, e guarda-se. O `git status` mostra o `index.html` em `Changes not staged for commit`, e o `git diff` mostra as cinco linhas do rodapé com `-` à frente:
 
 ```text
 diff --git a/index.html b/index.html
-index 3750e88..81be7b5 100644
+index cbb40b3..2f32274 100644
 --- a/index.html
 +++ b/index.html
-@@ -88,11 +88,5 @@
+@@ -75,10 +75,5 @@
      </main>
  
      <!-- Rodapé do site: também se repete igual em todas as páginas. -->
 -    <footer>
 -      <p>
--        Estante Digital, site de exemplo dos materiais de Desenvolvimento de
--        Aplicações do 10.º ano. Conteúdo fictício.
+-        Estante Digital, site de exemplo do DA. Conteúdo fictício.
 -      </p>
 -    </footer>
    </body>
