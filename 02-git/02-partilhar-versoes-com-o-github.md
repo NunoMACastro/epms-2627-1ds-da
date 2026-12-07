@@ -331,14 +331,15 @@ Entras com a **GitHub CLI**, o programa `gh`, a ferramenta oficial do GitHub par
 gh auth login
 ```
 
-O `gh auth login` faz algumas perguntas, em inglês. Respondes por esta ordem:
+O `gh auth login` faz três perguntas, em inglês:
 
-1. GitHub.com, porque é aí que tens a conta.
-2. HTTPS, a forma de o Git falar com o GitHub, a mesma do endereço do repositório.
-3. Sim, para o Git enviar os commits com a tua conta do GitHub.
-4. Entrar pelo browser, a resposta com a palavra *browser*.
+1. Onde tens a conta: GitHub.com.
+2. Como o Git fala com o GitHub: HTTPS, como no endereço do repositório.
+3. Como entras: pelo browser, a resposta com a palavra *browser*.
 
-A seguir, o `gh` mostra um **código de uso único**, que só serve desta vez. Abre `github.com/login/device` numa janela privada do browser, ou no telemóvel, entra na tua conta, escreve lá o código e confirma. Se o `gh` abrir o browser numa janela normal, fecha-a sem entrar na conta: na janela normal, a conta ficava aberta para o colega seguinte.
+Em cada uma, a resposta certa já vem escolhida, e basta carregar em Enter. Se aparecer mais uma pergunta, sobre o Git, o portátil não está preparado: não respondas e chama o professor.
+
+A seguir, o `gh` mostra um **código de uso único**, que só serve desta vez, e espera que carregues em Enter para abrir o browser. O browser abre-se numa janela normal: fecha-a sem entrar na conta, porque na janela normal a conta ficava aberta para o colega seguinte. Abre `github.com/login/device` numa janela privada, ou no telemóvel, entra na tua conta, escreve lá o código e confirma.
 
 Depois, confirma que a sessão é a tua:
 
@@ -348,7 +349,7 @@ gh auth status
 
 O `gh auth status` mostra a conta com que o portátil está ligado ao GitHub, e tem de aparecer o teu nome de utilizador. Daí em diante, o `git push` e o painel Source Control do VS Code enviam com a tua conta, sem te pedirem mais nada.
 
-Em casa, num computador só teu, a GitHub CLI instala-se a partir da página oficial, `cli.github.com`, e entras da mesma maneira.
+Em casa, num computador só teu, a GitHub CLI instala-se a partir da página oficial, `cli.github.com`, e entras da mesma maneira. Aí aparece também a pergunta sobre o Git, e carregas em Enter, como nas outras.
 
 ### Sair do GitHub no fim da aula
 
@@ -552,7 +553,15 @@ O que se vê: em vez de enviar, o `git push` pede-te um nome de utilizador ou um
 
 Porque acontece: não entraste no GitHub com o `gh auth login`, ou já saíste.
 
-Como se corrige: não escrevas nada, e carrega em Ctrl+C para cancelar. Corre o `gh auth status` e, se o teu nome de utilizador não aparecer, entra com `gh auth login`. Depois repete o envio.
+Como se corrige: não escrevas nada, e carrega em Ctrl+C para cancelar. Corre o `gh auth status` e, se o teu nome de utilizador não aparecer, entra com `gh auth login`. Depois repete o envio. Se o teu nome aparecer e o Git pedir na mesma, o portátil não está preparado: chama o professor.
+
+### O gh auth login pergunta sobre o Git
+
+O que se vê: depois da pergunta do HTTPS, o `gh auth login` faz mais uma, sobre o Git.
+
+Porque acontece: o portátil ainda não foi preparado para a GitHub CLI. Mesmo que respondas, o envio ia pedir-te depois o nome de utilizador.
+
+Como se corrige: não respondas. Cancela com Ctrl+C e chama o professor, que prepara o portátil.
 
 ### O gh auth status mostra a conta de outra pessoa
 

@@ -434,9 +434,9 @@ Entras no GitHub no terminal do portátil, com a GitHub CLI, e confirmas que a s
    gh auth login
    ```
 
-   Responde às perguntas por esta ordem: GitHub.com; HTTPS; sim, para o Git enviar com a tua conta; e entrar pelo browser, a resposta com a palavra *browser*. O que deves ver: um código de uso único, no terminal. Não feches o terminal.
+   O `gh` faz três perguntas: GitHub.com, HTTPS e entrar pelo browser. Em cada uma, a resposta certa já vem escolhida: carrega em Enter. Se aparecer mais uma pergunta, sobre o Git, não respondas e vê [Se alguma coisa falhar](#se-alguma-coisa-falhar). O que deves ver: um código de uso único, no terminal, que espera por um Enter. Não feches o terminal.
 
-4. Na janela privada do browser, onde tens o GitHub aberto, vai a `github.com/login/device`, ou abre esse endereço no telemóvel. Escreve o código, letra a letra, e confirma. Se o `gh` abrir o browser numa janela normal, fecha-a sem entrar na conta. O que deves ver: no terminal, o `gh auth login` acaba e volta a linha do terminal.
+4. Carrega em Enter. O browser abre-se numa janela normal: fecha-a sem entrar na conta. Na janela privada, onde tens o GitHub aberto, vai a `github.com/login/device`, ou abre esse endereço no telemóvel. Escreve o código, letra a letra, e confirma. O que deves ver: no terminal, o `gh auth login` acaba e volta a linha do terminal.
 
 5. Confirma que a sessão é a tua:
 
@@ -614,15 +614,19 @@ O endereço do remoto tem um erro. Compara o do `git remote -v` com o da página
 
 ### O git push pede um nome de utilizador ou uma palavra-passe
 
-Não entraste no GitHub, ou já saíste. Não escrevas nada, e carrega em Ctrl+C para cancelar. Entra como na fase 11 e repete o envio.
+Não entraste no GitHub, ou já saíste. Não escrevas nada, e carrega em Ctrl+C para cancelar. Entra como na fase 11 e repete o envio. Se o `gh auth status` mostrar a tua conta e o Git pedir na mesma, chama o professor: o portátil não está preparado.
+
+### O gh auth login pergunta sobre o Git
+
+O portátil ainda não foi preparado para a GitHub CLI, e a resposta não resolve: o envio ia pedir o nome de utilizador. Não respondas. Carrega em Ctrl+C e chama o professor.
 
 ### O GitHub não aceita o código do gh auth login
 
 O código só serve uma vez, e por pouco tempo. No terminal, carrega em Ctrl+C e repete o passo 3 da fase 11. Escreve logo o código novo, letra a letra.
 
-### O gh auth login abriu o browser numa janela normal
+### Entraste na conta na janela que o gh abriu
 
-Fecha essa janela sem entrar na conta. Na janela privada, ou no telemóvel, abre `github.com/login/device` e escreve lá o código que o terminal mostra.
+Essa janela é normal, e a conta ficava aberta para o colega seguinte. Sai da conta nessa janela, no menu da tua imagem, com Sign out, e fecha-a. Depois, na janela privada, ou no telemóvel, abre `github.com/login/device` e escreve lá o código que o terminal mostra.
 
 ### fatal: pathspec '...' did not match any files
 
