@@ -2,7 +2,7 @@
 
 # Partilhar versões com o GitHub
 
-Neste guia aprendes a guardar uma cópia do histórico do teu site no GitHub. Envias para lá os commits novos e recebes os que fizeste noutro computador. Vês também como corrigir o último commit antes de o enviar, e como ligar o portátil ao GitHub com uma chave que só tu desbloqueias. O exemplo é a Estante Digital.
+Neste guia aprendes a guardar uma cópia do histórico do teu site no GitHub. Envias para lá os commits novos e recebes os que fizeste noutro computador. Vês também como corrigir o último commit antes de o enviar, e como entrar no GitHub no início da aula e sair no fim. O exemplo é a Estante Digital.
 
 Usa os commits e o histórico do tema 01 do Git. Rever: [Um commit guarda uma alteração com sentido](01-guardar-versoes-com-o-git.md#um-commit-guarda-uma-alteração-com-sentido), [O comando git log mostra o histórico](01-guardar-versoes-com-o-git.md#o-comando-git-log-mostra-o-histórico) e [A identidade do autor](01-guardar-versoes-com-o-git.md#a-identidade-do-autor). Para praticar: [laboratório](laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md) e [ficha de exercícios](exercicios/02-partilhar-versoes-com-o-github-exercicios.md).
 
@@ -61,7 +61,7 @@ O repositório local precisa de saber onde está o remoto. Dás-lhe um nome e um
 git remote add origin ../github-de-treino.git
 ```
 
-O nome é `origin`, que quer dizer origem, e é o nome que toda a gente usa para o remoto principal. O endereço, no treino, é o caminho para a pasta. No GitHub vai ser um endereço como `git@github.com:ana-exemplo/estante-digital.git`. Os comandos que vêm a seguir são os mesmos nos dois casos.
+O nome é `origin`, que quer dizer origem, e é o nome que toda a gente usa para o remoto principal. O endereço, no treino, é o caminho para a pasta. No GitHub vai ser um endereço como `https://github.com/ana-exemplo/estante-digital.git`. Os comandos que vêm a seguir são os mesmos nos dois casos.
 
 Para veres os remotos de um repositório, usa `git remote -v`, com `-v` de *verbose*, que quer dizer com pormenor:
 
@@ -315,79 +315,68 @@ O repositório é público, Public: qualquer pessoa pode ver o código e o hist�
 
 O GitHub oferece-se para criar um README, um `.gitignore` e uma licença. Deixa estas três opções desligadas, porque o teu site já tem o README e o `.gitignore`. Com elas, o GitHub fazia um primeiro commit que o teu repositório local não tem, e o teu primeiro `git push` era recusado.
 
-Depois de criado, o repositório vazio mostra a página Quick setup, com o endereço dele. Carrega em SSH, ao lado de HTTPS, e o endereço passa a ter esta forma:
+Depois de criado, o repositório vazio mostra a página Quick setup, com o endereço dele. Deixa escolhido HTTPS, ao lado de SSH, e o endereço tem esta forma:
 
 ```text
-git@github.com:ana-exemplo/estante-digital.git
+https://github.com/ana-exemplo/estante-digital.git
 ```
 
-### A chave SSH prova que és tu
+### Entrar no GitHub no início da aula
 
-Quando envias commits, o GitHub tem de saber que és mesmo tu. Num computador só teu, o Git podia guardar o início de sessão no GitHub. Nos portáteis da escola, todos os alunos usam a mesma conta do Windows. Um início de sessão guardado ficava para o colega seguinte, que podia enviar commits para o teu repositório.
+Quando envias commits, o GitHub tem de saber que és mesmo tu. Nos portáteis da escola, todos os alunos usam a mesma conta do Windows. Uma conta do GitHub que fica aberta no portátil serve a quem o usar a seguir. Por isso, na escola, entras no GitHub no início da aula e sais no fim, como no email.
 
-Por isso, na escola, ligas-te ao GitHub pelo SSH, uma forma segura de ligar dois computadores, com uma chave SSH. A chave SSH são dois ficheiros que se criam juntos. A **chave pública** vai para o GitHub, na tua conta. A **chave privada** fica no portátil e nunca sai de lá.
-
-Pensa num cadeado e na sua chave. A chave pública é o cadeado que deixas no GitHub, e só a tua chave privada o abre. Quando envias commits, o GitHub confirma que a chave do portátil abre o cadeado da tua conta.
-
-### A chave cria-se uma vez, com uma frase-passe
-
-A chave privada fica guardada fechada com uma **frase-passe**, uma frase que só tu sabes, e o Git pede-ta em cada ligação ao GitHub. Assim, mesmo que outro aluno use o portátil, não envia nada para o teu repositório sem a tua frase-passe.
-
-A frase-passe deve ser comprida, com quatro palavras ou mais, como "cavalo azul salta tabuleiro". Não a escrevas em nenhum ficheiro, não a digas a ninguém e não a esqueças. Uma frase-passe esquecida não se recupera: cria-se uma chave nova.
-
-A chave cria-se uma vez em cada computador. Na escola, cria-se no portátil onde trabalhas sempre. No terminal do VS Code, no Windows, os comandos são estes. No lugar de `UTILIZADOR`, escreve o teu nome de utilizador do GitHub:
+Entras com a **GitHub CLI**, o programa `gh`, a ferramenta oficial do GitHub para o terminal. O professor já a instalou nos portáteis. No terminal do VS Code, o comando é este:
 
 ```powershell
-New-Item -ItemType Directory -Force $HOME\.ssh
-ssh-keygen -t ed25519 -f $HOME\.ssh\gh-UTILIZADOR -C "UTILIZADOR"
-Get-Content $HOME\.ssh\gh-UTILIZADOR.pub
+gh auth login
 ```
 
-O primeiro comando cria a pasta `.ssh`, onde ficam as chaves, na tua pasta de utilizador. O segundo cria as duas chaves. O `-t ed25519` é o tipo de chave, o `-f` é o nome do ficheiro, e o `-C` é um comentário que fica na chave pública. A chave privada chama-se `gh-UTILIZADOR`, e a pública tem o mesmo nome com `.pub` no fim. Cada aluno tem o seu nome, e por isso as chaves de colegas no mesmo portátil não se misturam.
+O `gh auth login` faz algumas perguntas, em inglês. Respondes por esta ordem:
 
-O `ssh-keygen` pede a frase-passe duas vezes, com `Enter passphrase` e `Enter same passphrase again`. Enquanto a escreves, não aparece nada no ecrã, nem asteriscos. Escreve-a e carrega em Enter, e não a deixes vazia. No fim, diz onde guardou as duas chaves e desenha um quadrado de símbolos, que não precisas de ler.
+1. GitHub.com, porque é aí que tens a conta.
+2. HTTPS, a forma de o Git falar com o GitHub, a mesma do endereço do repositório.
+3. Sim, para o Git enviar os commits com a tua conta do GitHub.
+4. Entrar pelo browser, a resposta com a palavra *browser*.
 
-O terceiro comando mostra a chave pública, uma só linha como esta:
+A seguir, o `gh` mostra um **código de uso único**, que só serve desta vez. Abre `github.com/login/device` numa janela privada do browser, ou no telemóvel, entra na tua conta, escreve lá o código e confirma. Se o `gh` abrir o browser numa janela normal, fecha-a sem entrar na conta: na janela normal, a conta ficava aberta para o colega seguinte.
 
-```text
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJduWhb/xfYpf/hdRf1acXgfcj96rKa67l+Te56n9iBP ana-exemplo
+Depois, confirma que a sessão é a tua:
+
+```powershell
+gh auth status
 ```
 
-Essa linha copia-se para o GitHub, nas definições da conta, em Settings, SSH and GPG keys e New SSH key. A chave pública pode ser vista por quem quiser, porque só serve de cadeado. O ficheiro sem `.pub`, a chave privada, nunca se copia, nunca se envia e nunca entra num commit.
+O `gh auth status` mostra a conta com que o portátil está ligado ao GitHub, e tem de aparecer o teu nome de utilizador. Daí em diante, o `git push` e o painel Source Control do VS Code enviam com a tua conta, sem te pedirem mais nada.
 
-No Mac, os comandos são `mkdir -p ~/.ssh`, o mesmo `ssh-keygen` com `~/.ssh/gh-UTILIZADOR` no lugar de `$HOME\.ssh\gh-UTILIZADOR`, e `cat ~/.ssh/gh-UTILIZADOR.pub`.
+Em casa, num computador só teu, a GitHub CLI instala-se a partir da página oficial, `cli.github.com`, e entras da mesma maneira.
 
-### O repositório escolhe a chave
+### Sair do GitHub no fim da aula
 
-No portátil pode haver chaves de vários alunos, na mesma pasta `.ssh`. Por isso, em cada repositório, dizes ao Git que chave usar, só nessa pasta, como a identidade:
+No fim da aula, sais do GitHub e confirmas que não ficou nenhuma sessão aberta:
+
+```powershell
+gh auth logout
+gh auth status
+```
+
+Se houver mais de uma conta ligada no portátil, o `gh auth logout` pergunta de qual sais: escolhe a tua. Depois, o `gh auth status` já não mostra o teu nome de utilizador.
+
+Sair é responsabilidade tua, como no email. Quem se esquece deixa a conta aberta a quem usar o portátil a seguir, que pode enviar commits para os teus repositórios e mudá-los. Na escola, a rotina da parte 2 fica entre a entrada e a saída: `gh auth login`, `git pull`, os commits, `git push` e `gh auth logout`.
+
+O nome e o email dos commits, que configuraste na pasta do site, são outra coisa. Ficam escritos em cada commit, mas não têm palavra-passe nem dão acesso ao GitHub. Entrar e sair não lhes mexe.
+
+### O primeiro envio para o GitHub
+
+Com a sessão aberta, ligas o repositório do site ao GitHub, com o endereço que copiaste da página Quick setup, e envias, como no treino:
 
 ```bash
-git config core.sshCommand "ssh -i ~/.ssh/gh-UTILIZADOR -o IdentitiesOnly=yes"
-```
-
-O `-i` diz o ficheiro da chave privada. O `-o IdentitiesOnly=yes` obriga o SSH a usar só esta chave, e não outras que estejam no portátil. Depois, ligas o repositório ao GitHub, com o endereço SSH que copiaste da página Quick setup, e envias, como no treino:
-
-```bash
-git remote add origin git@github.com:UTILIZADOR/REPOSITORIO.git
+git remote add origin https://github.com/UTILIZADOR/REPOSITORIO.git
 git push -u origin main
 ```
 
-### A primeira ligação ao GitHub
+No lugar de `UTILIZADOR` e de `REPOSITORIO` ficam o teu nome de utilizador e o nome do repositório, como no endereço da página Quick setup. O envio usa a conta com que entraste e acaba com `main -> main`, como no treino. No GitHub, ao recarregar a página do repositório, aparecem os teus ficheiros e os teus commits.
 
-Na primeira ligação, o SSH ainda não conhece o GitHub e pergunta se confias nele:
-
-```text
-The authenticity of host 'github.com (4.163.8.144)' can't be established.
-ED25519 key fingerprint is: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
-This key is not known by any other names.
-Are you sure you want to continue connecting (yes/no/[fingerprint])?
-```
-
-A impressão digital, `fingerprint`, identifica o servidor do GitHub. Se for `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`, a que o GitHub publica, escreve `yes` e carrega em Enter. O número entre parênteses, depois de `github.com`, pode ser outro. O SSH guarda o GitHub na lista dos servidores conhecidos e não volta a perguntar.
-
-A seguir, o Git pede a frase-passe da tua chave, com uma linha que começa por `Enter passphrase for key`. Escreve-a, sem ver nada no ecrã. O envio continua como no treino e acaba com `main -> main`. No GitHub, ao recarregar a página do repositório, aparecem os teus ficheiros e os teus commits.
-
-Das outras vezes, basta `git push`, e o Git pede a frase-passe em cada ligação ao GitHub: no `git push`, no `git pull` e no `git fetch`.
+Das outras vezes, com a sessão aberta, basta `git push`.
 
 ## Parte 5: O GitHub no VS Code
 
@@ -399,13 +388,13 @@ Na barra do fundo da janela, à esquerda, aparece o nome do histórico, `main`, 
 
 Sincronizar faz um `git pull` e depois um `git push`. Na primeira vez, o VS Code pergunta `This action will pull and push commits from and to "origin/main".`, com os botões OK e OK, Don't Show Again. Carrega em OK. O outro botão grava a escolha no VS Code da conta dos alunos, para todos os colegas que usam o portátil.
 
-Com o GitHub, o VS Code pede a frase-passe numa caixa no topo da janela, com a palavra `Passphrase` e o nome da chave.
+Com o GitHub, o VS Code envia com a conta com que entraste no `gh auth login`, sem pedir nada.
 
-O VS Code pode perguntar também `Would you like Visual Studio Code to periodically run "git fetch"?`. Carrega em No. Com o GitHub, o VS Code pedia-te a frase-passe de poucos em poucos minutos.
+O VS Code pode perguntar também `Would you like Visual Studio Code to periodically run "git fetch"?`. Carrega em No. O `git fetch` fazes tu, quando quiseres ver o que há de novo no remoto.
 
 A secção Graph, no painel Source Control, mostra o histórico desenhado, com etiquetas como `main` e `origin/main` ao lado dos commits, como o `git log --oneline`.
 
-Num repositório sem remoto, o painel mostra um botão Publish Branch, que começa o início de sessão no GitHub dentro do VS Code. Não carregues nele. Na escola, a ligação ao GitHub faz-se pela chave SSH, e um início de sessão no VS Code ficava guardado para o colega seguinte.
+Num repositório sem remoto, o painel mostra um botão Publish Branch, que começa o início de sessão no GitHub dentro do VS Code. Não carregues nele. Na escola, entras no GitHub com o `gh auth login`. O início de sessão do VS Code é outro, fica guardado para o colega seguinte, e o `gh auth logout` não sai dele.
 
 ## Exemplo guiado: a Estante Digital em dois computadores
 
@@ -557,17 +546,25 @@ Porque acontece: o repositório já tem um remoto com o nome `origin`. Correste 
 
 Como se corrige: vê o endereço com `git remote -v`. Se estiver errado, troca-o com `git remote set-url origin`, seguido do endereço certo.
 
-### Permission denied (publickey)
+### O git push pede um nome de utilizador ou uma palavra-passe
 
-O que se vê: o `git push` responde `git@github.com: Permission denied (publickey).`, seguido de `fatal: Could not read from remote repository.`, sem pedir a frase-passe.
+O que se vê: em vez de enviar, o `git push` pede-te um nome de utilizador ou uma palavra-passe.
 
-Porque acontece: o GitHub não conhece a chave que o Git usou. Ou a chave pública não foi copiada para a tua conta, ou o `core.sshCommand` deste repositório tem outro nome de chave, ou não existe.
+Porque acontece: não entraste no GitHub com o `gh auth login`, ou já saíste.
 
-Como se corrige: confirma com `git config core.sshCommand` que o nome da chave é o teu. No GitHub, em Settings, SSH and GPG keys, confirma que a tua chave está lá. Se não estiver, mostra outra vez a chave pública com `Get-Content` e acrescenta-a.
+Como se corrige: não escrevas nada, e carrega em Ctrl+C para cancelar. Corre o `gh auth status` e, se o teu nome de utilizador não aparecer, entra com `gh auth login`. Depois repete o envio.
+
+### O gh auth status mostra a conta de outra pessoa
+
+O que se vê: o `gh auth status` mostra um nome de utilizador que não é o teu. Ou o `git push` é recusado, com o nome de utilizador de outra pessoa na mensagem.
+
+Porque acontece: quem usou o portátil antes de ti não saiu do GitHub no fim da aula, e a sessão dessa pessoa ficou aberta.
+
+Como se corrige: sai da conta dessa pessoa com `gh auth logout`, entra com a tua, com `gh auth login`, e repete o envio. Avisa o professor, para quem se esqueceu de sair saber que deixou a conta aberta.
 
 ### Repository not found
 
-O que se vê: o `git push` responde com uma linha que diz `Repository not found`, seguida de `fatal: Could not read from remote repository.`.
+O que se vê: o `git push` responde com uma linha que diz `Repository not found`, e a seguinte começa por `fatal:`.
 
 Porque acontece: o endereço do remoto tem um erro no nome de utilizador ou no do repositório. Ou o repositório ainda não foi criado no GitHub.
 
@@ -605,13 +602,13 @@ Porque acontece: a tua alteração e a que veio do remoto mudaram as mesmas linh
 
 Como se corrige: desfaz a junção com `git merge --abort`, que põe tudo como estava antes do `git pull`, e chama o professor.
 
-### Esqueceste a frase-passe
+### O código do gh auth login não é aceite
 
-O que se vê: o Git pede a frase-passe, e nenhuma das que escreves serve. O SSH volta a perguntar e acaba em `Permission denied`.
+O que se vê: em `github.com/login/device`, o GitHub não aceita o código que o `gh` mostrou.
 
-Porque acontece: a frase-passe não se recupera. Nem o GitHub nem o professor a sabem.
+Porque acontece: o código só serve uma vez, e por pouco tempo. O tempo pode ter passado, ou o código foi escrito com um erro.
 
-Como se corrige: cria uma chave nova, com o mesmo `ssh-keygen`. Ele avisa que o ficheiro já existe e pergunta `Overwrite (y/n)?`: escreve `y`. Depois, no GitHub, apaga a chave antiga, em Settings, SSH and GPG keys, e acrescenta a nova.
+Como se corrige: no terminal, carrega em Ctrl+C e corre outra vez o `gh auth login`. Escreve o código novo assim que aparecer, letra a letra.
 
 ## Palavras novas deste guia
 
@@ -623,9 +620,9 @@ Como se corrige: cria uma chave nova, com o mesmo `ssh-keygen`. Ele avisa que o 
 - Nome de utilizador: o nome da tua conta do GitHub, que aparece em todos os endereços dela.
 - Email privado: o email que o GitHub te dá para os commits, que não recebe mensagens.
 - Página pessoal: a página pública da tua conta do GitHub, com os teus repositórios.
-- Chave pública: a parte da chave SSH que vai para o GitHub, como um cadeado.
-- Chave privada: a parte da chave SSH que fica no portátil e abre o cadeado.
-- Frase-passe: a frase que fecha a chave privada, e que o Git te pede em cada ligação ao GitHub.
+- GitHub CLI: o programa `gh`, a ferramenta oficial do GitHub para o terminal, com que entras e sais do GitHub.
+- Código de uso único: o código que o `gh auth login` mostra, e que escreves no GitHub para ligar o portátil à tua conta. Só serve uma vez.
+- Sessão: o tempo em que o portátil está ligado à tua conta do GitHub, desde que entras até saíres.
 
 Os comandos novos e o que fazem:
 
@@ -637,8 +634,9 @@ Os comandos novos e o que fazem:
 - `git diff main origin/main`: mostra o que os commits trazidos mudam.
 - `git pull`: traz os commits do remoto e junta-os ao teu `main` e aos teus ficheiros. `git pull --no-rebase --no-edit`: junta duas histórias com um commit de junção.
 - `git commit --amend -m "mensagem"`: substitui o último commit, ainda não enviado, por um corrigido.
-- `git config core.sshCommand`: escolhe a chave SSH que este repositório usa.
-- `ssh-keygen`: cria uma chave SSH, com a frase-passe.
+- `gh auth login`: entra no GitHub com a tua conta, no início da aula.
+- `gh auth status`: mostra com que conta o portátil está ligado ao GitHub.
+- `gh auth logout`: sai do GitHub, no fim da aula.
 
 ## O que vem a seguir
 
@@ -647,7 +645,7 @@ No tema 04 de frontend, Responsividade e Grid, adaptas o teu site a ecrãs estre
 ## Para saber mais
 
 - Scott Chacon e Ben Straub, [Pro Git](https://git-scm.com/book/pt-br/v2), em português do Brasil: a secção 2.5 do livro oficial do Git, "Trabalhando com Repositórios Remotos".
-- GitHub Docs, [Conectando-se ao GitHub com o SSH](https://docs.github.com/pt/authentication/connecting-to-github-with-ssh), em português do Brasil: as chaves SSH, com os passos para cada sistema operativo.
-- GitHub Docs, [Impressões digitais da chave SSH do GitHub](https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints), em português do Brasil: a impressão digital que o SSH mostra na primeira ligação.
+- GitHub Docs, [Início rápido da CLI GitHub](https://docs.github.com/pt/github-cli/github-cli/quickstart), em português do Brasil: a instalação da GitHub CLI e o `gh auth login`.
+- GitHub CLI, [manual do gh auth login](https://cli.github.com/manual/gh_auth_login), em inglês: as perguntas e as opções do comando.
 
 ![Rodapé](../imagens/rodape.png)

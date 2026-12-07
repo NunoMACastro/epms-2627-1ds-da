@@ -68,9 +68,9 @@ Rever: [O git push envia os commits](../02-partilhar-versoes-com-o-github.md#o-g
 Na sexta-feira, na escola, a Marta fez dois commits na página dos programas e enviou-os para o GitHub. No sábado, em casa, abriu o site e mudou logo o título da página inicial. Fez o commit e correu o `git push`, que respondeu:
 
 ```text
-To github.com:marta-radio/radio-do-patio.git
+To https://github.com/marta-radio/radio-do-patio.git
  ! [rejected]        main -> main (fetch first)
-error: failed to push some refs to 'github.com:marta-radio/radio-do-patio.git'
+error: failed to push some refs to 'https://github.com/marta-radio/radio-do-patio.git'
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. This is usually caused by another repository pushing to
 hint: the same ref. If you want to integrate the remote changes, use
@@ -118,28 +118,28 @@ Rever: [O git fetch traz os commits sem mexer nos teus ficheiros](../02-partilha
 
 Para cada coisa, diz se pode ficar pública, à vista de qualquer pessoa, e porquê, numa frase.
 
-**a)** O ficheiro `gh-marta-radio.pub`.
+**a)** O nome de utilizador `marta-radio`.
 
-**b)** O ficheiro `gh-marta-radio`, sem `.pub`.
+**b)** A palavra-passe da conta do GitHub.
 
-**c)** A frase-passe da chave e a palavra-passe da conta do GitHub.
+**c)** A conta do GitHub da Marta, aberta no `gh` do portátil da escola, quando ela se esquece do `gh auth logout` no fim da aula.
 
 **d)** O email `87654321+marta-radio@users.noreply.github.com`.
 
 **e)** Uma fotografia da turma, tirada na aula, no README do site.
 
-Rever: [A chave SSH prova que és tu](../02-partilhar-versoes-com-o-github.md#a-chave-ssh-prova-que-és-tu), [A conta e o email privado](../02-partilhar-versoes-com-o-github.md#a-conta-e-o-email-privado) e [O inventário de conteúdos](../../01-frontend/01-web-e-planeamento.md#o-inventário-de-conteúdos).
+Rever: [Sair do GitHub no fim da aula](../02-partilhar-versoes-com-o-github.md#sair-do-github-no-fim-da-aula), [A conta e o email privado](../02-partilhar-versoes-com-o-github.md#a-conta-e-o-email-privado) e [O inventário de conteúdos](../../01-frontend/01-web-e-planeamento.md#o-inventário-de-conteúdos).
 
 ## Desafios
 
 1. Nas pastas de treino do laboratório, reproduz a situação C do exercício 2. Faz um commit novo na `treino-escola` e dois na `treino-casa`, em ficheiros diferentes, e envia só os de casa. Põe as três pastas com o mesmo histórico. Cola no `respostas.md` a resposta do `git log --oneline --graph -6` da escola.
-2. Um colega da Marta guardou a frase-passe num ficheiro `notas.txt`, dentro da pasta do site, e fez o commit e o envio para o GitHub. Explica no `respostas.md` o que ele tem de fazer, e porque é que apagar o ficheiro num commit novo não chega.
+2. Um colega da Marta guardou a palavra-passe do GitHub num ficheiro `notas.txt`, na pasta do site, fez o commit e enviou-o para o GitHub. Explica no `respostas.md` o que ele tem de fazer, e porque é que apagar o ficheiro num commit novo não chega.
 
 ## Critérios de conclusão
 
 - O `respostas.md` tem as respostas aos exercícios 1 a 6, com o número do exercício e a letra da alínea.
 - O README do teu site, no GitHub e no portátil, tem a frase do exercício 5, e o `git status` do site diz `up to date`.
-- Nenhuma resposta tem a tua frase-passe, a tua palavra-passe nem a tua chave privada.
+- Nenhuma resposta tem a tua palavra-passe.
 - Fechaste a janela privada do browser depois do exercício 5.
 
 ![Rodapé](../../imagens/rodape.png)

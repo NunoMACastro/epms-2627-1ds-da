@@ -4,7 +4,7 @@
 
 ## O que vais construir
 
-Pões o teu site no GitHub, com o histórico inteiro, e ligas o portátil à tua conta com uma chave SSH. Primeiro treinas numa cópia da pasta do site, com uma pasta que faz de GitHub, como se trabalhasses na escola e em casa. Depois fazes o mesmo no GitHub e crias a tua página pessoal. Os exemplos usam o clube de xadrez: escreve os teus nomes e as tuas mensagens. No fim, a pasta que tem o teu site fica assim:
+Pões o teu site no GitHub, com o histórico inteiro. Primeiro treinas numa cópia da pasta do site, com uma pasta que faz de GitHub, como se trabalhasses na escola e em casa. Depois fazes o mesmo no GitHub e crias a tua página pessoal. Os exemplos usam o clube de xadrez: escreve os teus nomes e as tuas mensagens. No fim, a pasta que tem o teu site fica assim:
 
 ```text
 clube-de-xadrez/        o teu site, agora também no GitHub
@@ -25,14 +25,16 @@ registo.md
 8. [Fase 8: O git commit --amend substitui o último commit](#fase-8-o-git-commit---amend-substitui-o-último-commit)
 9. [Fase 9: O painel Source Control com um remoto](#fase-9-o-painel-source-control-com-um-remoto)
 10. [Fase 10: A conta e o email privado](#fase-10-a-conta-e-o-email-privado)
-11. [Fase 11: A chave cria-se uma vez, com uma frase-passe](#fase-11-a-chave-cria-se-uma-vez-com-uma-frase-passe)
+11. [Fase 11: Entrar no GitHub no início da aula](#fase-11-entrar-no-github-no-início-da-aula)
 12. [Fase 12: Um repositório no GitHub](#fase-12-um-repositório-no-github)
-13. [Fase 13: O repositório escolhe a chave](#fase-13-o-repositório-escolhe-a-chave)
+13. [Fase 13: O primeiro envio para o GitHub](#fase-13-o-primeiro-envio-para-o-github)
 14. [Fase 14: A página pessoal](#fase-14-a-página-pessoal)
+15. [Fase 15: Sair do GitHub no fim da aula](#fase-15-sair-do-github-no-fim-da-aula)
 
 ## O que precisas
 
 - O VS Code e o Git: confirma com `git --version`.
+- A GitHub CLI: confirma com `gh --version`.
 - A pasta do teu site no Git, com o `registo.md` ao lado. Se ainda não está no Git, faz primeiro a [fase 11 do laboratório do tema 01 do Git](01-guardar-versoes-com-o-git-laboratorio.md#fase-11-o-teu-site-no-git).
 - Um email que consigas abrir na aula, o da escola ou um teu, para criar a conta do GitHub.
 - Internet, a partir da fase 10.
@@ -376,7 +378,7 @@ Na janela de casa, recebes e envias commits só com o rato, no painel Source Con
 
 1. Na janela de casa, abre o painel Source Control, com Ctrl+Shift+G. Na barra do fundo da janela, à esquerda, ao lado de `main`, carrega no ícone das duas setas em círculo, Synchronize Changes. Se o VS Code perguntar `This action will pull and push commits from and to "origin/main".`, carrega em OK. Nunca carregues em OK, Don't Show Again, porque grava a escolha para todos os colegas do portátil. O que deves ver: o `index.html` de casa passa a ter o item que acrescentaste na fase 8. O VS Code fez um `git pull`.
 
-   A seguir, o VS Code pode perguntar `Would you like Visual Studio Code to periodically run "git fetch"?`. Carrega em No: com o GitHub, ia pedir-te a frase-passe de poucos em poucos minutos.
+   A seguir, o VS Code pode perguntar `Would you like Visual Studio Code to periodically run "git fetch"?`. Carrega em No: o `git fetch` fazes tu, quando quiseres ver o que há de novo.
 
 2. Na tua segunda página, a seguir à frase das inscrições, acrescenta outra frase e guarda. No exemplo, `<p>Os jogos são à melhor de três partidas.</p>`. No painel, passa o rato pelo ficheiro, no grupo Changes, e carrega no `+`. Na caixa Message, escreve `Acrescenta como se jogam as partidas do torneio` e carrega em Commit. O que deves ver: um botão azul, Sync Changes, com o número 1 e uma seta para cima. Há um commit por enviar.
 
@@ -412,57 +414,53 @@ Tens uma conta do GitHub, com o email privado à vista, e o registo tem o teu no
 
 Pensa antes de continuares: porque é que, na escola, o GitHub se abre numa janela privada? A resposta: quando a fechas, o browser esquece o início de sessão. O colega que usar o portátil a seguir não fica com a tua conta aberta.
 
-## Fase 11: A chave cria-se uma vez, com uma frase-passe
+## Fase 11: Entrar no GitHub no início da aula
 
-Crias a tua chave SSH no portátil e copias a chave pública para a tua conta do GitHub. Rever: [A chave cria-se uma vez, com uma frase-passe](../02-partilhar-versoes-com-o-github.md#a-chave-cria-se-uma-vez-com-uma-frase-passe).
+Entras no GitHub no terminal do portátil, com a GitHub CLI, e confirmas que a sessão é a tua. Rever: [Entrar no GitHub no início da aula](../02-partilhar-versoes-com-o-github.md#entrar-no-github-no-início-da-aula).
 
 1. Fecha a janela do VS Code da `treino-casa`. Na outra janela, abre a pasta do teu site, com Open Folder..., e abre um terminal novo. O que deves ver: a linha do terminal acaba no nome da pasta do teu site.
 
-2. Escolhe a tua frase-passe, com quatro palavras ou mais. Não a escrevas em lado nenhum: vais escrevê-la só no terminal.
-
-3. Cria a pasta das chaves:
+2. Confirma que ninguém deixou a sessão aberta neste portátil:
 
    ```powershell
-   New-Item -ItemType Directory -Force $HOME\.ssh
+   gh auth status
    ```
 
-   O que deves ver: uma pequena tabela com a pasta `.ssh`. No Mac, o comando é `mkdir -p ~/.ssh`, e não responde nada.
+   O que deves ver: nenhum nome de utilizador. Se aparecer o de outra pessoa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-4. Cria a chave. No lugar de `UTILIZADOR`, aqui e nos passos seguintes, escreve o teu nome de utilizador do GitHub:
+3. Entra no GitHub:
 
    ```powershell
-   ssh-keygen -t ed25519 -f $HOME\.ssh\gh-UTILIZADOR -C "UTILIZADOR"
+   gh auth login
    ```
 
-   No Mac, o caminho é `~/.ssh/gh-UTILIZADOR`. O `ssh-keygen` pede a frase-passe, com `Enter passphrase`, e depois outra vez, com `Enter same passphrase again`. Escreve-a nas duas, sem ver nada no ecrã, e carrega em Enter. Não a deixes vazia: uma chave sem frase-passe fica aberta para quem usar o portátil. Se aparecer `Passphrases do not match.`, as duas não batem certo: escreve-a outra vez nas duas. O que deves ver: `Your identification has been saved in` e `Your public key has been saved in`, com os caminhos das duas chaves, e um quadrado de símbolos. Se aparecer `Overwrite (y/n)?`, escreve `n` e vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   Responde às perguntas por esta ordem: GitHub.com; HTTPS; sim, para o Git enviar com a tua conta; e entrar pelo browser, a resposta com a palavra *browser*. O que deves ver: um código de uso único, no terminal. Não feches o terminal.
 
-5. Mostra a chave pública:
+4. Na janela privada do browser, onde tens o GitHub aberto, vai a `github.com/login/device`, ou abre esse endereço no telemóvel. Escreve o código, letra a letra, e confirma. Se o `gh` abrir o browser numa janela normal, fecha-a sem entrar na conta. O que deves ver: no terminal, o `gh auth login` acaba e volta a linha do terminal.
+
+5. Confirma que a sessão é a tua:
 
    ```powershell
-   Get-Content $HOME\.ssh\gh-UTILIZADOR.pub
+   gh auth status
    ```
 
-   No Mac, o comando é `cat ~/.ssh/gh-UTILIZADOR.pub`. O que deves ver: uma só linha, que começa por `ssh-ed25519` e acaba no teu nome de utilizador. Seleciona-a toda com o rato, no terminal, e copia-a com Ctrl+C, ou Cmd+C no Mac.
-
-6. No GitHub, na janela privada, carrega na tua imagem, escolhe Settings e, no menu da esquerda, SSH and GPG keys. Carrega em New SSH key. Em Title, escreve "Portátil da escola". Em Key type, deixa Authentication Key. Em Key, cola a linha. Carrega em Add SSH key. Se o GitHub pedir outra vez a palavra-passe, escreve-a.
-
-   O que deves ver: a chave na lista, com o título "Portátil da escola" e um código que começa por `SHA256:`.
+   O que deves ver: o teu nome de utilizador do GitHub.
 
 ### Paragem 11
 
-A chave pública está na tua conta do GitHub, e a chave privada está no portátil, fechada com a tua frase-passe.
+O portátil está ligado à tua conta do GitHub, no terminal, até saíres no fim da aula.
 
-Pensa antes de continuares: que ficheiro nunca sai do portátil, e porquê? A resposta: o `gh-UTILIZADOR`, sem `.pub`, que é a chave privada. Quem o tivesse, e soubesse a frase-passe, enviava commits como se fosse tu.
+Pensa antes de continuares: porque é que, na escola, não ficas com a sessão aberta de uma aula para a outra? A resposta: todos os alunos usam a mesma conta do Windows. Com a sessão aberta, o colega que usar o portátil a seguir enviava commits para os teus repositórios, com a tua conta.
 
 ## Fase 12: Um repositório no GitHub
 
-Crias no GitHub o repositório do teu site, vazio, e copias o endereço SSH dele. Rever: [Um repositório no GitHub](../02-partilhar-versoes-com-o-github.md#um-repositório-no-github).
+Crias no GitHub o repositório do teu site, vazio, e copias o endereço dele. Rever: [Um repositório no GitHub](../02-partilhar-versoes-com-o-github.md#um-repositório-no-github).
 
 1. No GitHub, carrega no botão `+`, no canto de cima, e escolhe New repository. Em Repository name, escreve o nome da pasta do teu site, como `clube-de-xadrez`. Escolhe Public. Deixa desligadas as opções do README, do `.gitignore` e da licença. Carrega em Create repository.
 
    O que deves ver: a página Quick setup, com o endereço do repositório.
 
-2. Na caixa do endereço, carrega em SSH, ao lado de HTTPS. O que deves ver: um endereço como `git@github.com:UTILIZADOR/clube-de-xadrez.git`, com o teu nome de utilizador. Copia-o, com o botão ao lado dele.
+2. Na caixa do endereço, confirma que está escolhido HTTPS, e não SSH. O que deves ver: um endereço como `https://github.com/UTILIZADOR/clube-de-xadrez.git`, com o teu nome de utilizador. Copia-o, com o botão ao lado dele.
 
 ### Paragem 12
 
@@ -470,9 +468,9 @@ O repositório do teu site existe no GitHub, vazio.
 
 Pensa antes de continuares: porque é que se deixa desligada a opção do README? A resposta: o teu site já tem README. Com ela, o GitHub fazia um primeiro commit que o teu repositório não tem, e o teu primeiro envio era recusado.
 
-## Fase 13: O repositório escolhe a chave
+## Fase 13: O primeiro envio para o GitHub
 
-Na pasta do teu site, trocas o email pelo privado, escolhes a chave e envias o site para o GitHub. Rever: [O repositório escolhe a chave](../02-partilhar-versoes-com-o-github.md#o-repositório-escolhe-a-chave).
+Na pasta do teu site, trocas o email pelo privado, ligas o repositório ao GitHub e envias o site. Rever: [O primeiro envio para o GitHub](../02-partilhar-versoes-com-o-github.md#o-primeiro-envio-para-o-github).
 
 1. No terminal da pasta do site, troca o email do autor pelo teu email privado, que está no `registo.md`, e confirma:
 
@@ -483,48 +481,40 @@ Na pasta do teu site, trocas o email pelo privado, escolhes a chave e envias o s
 
    No primeiro comando, escreve o teu email privado no lugar do exemplo, com o teu número e o teu nome de utilizador. O que deves ver: o teu email privado.
 
-2. Escolhe a chave que este repositório usa:
+2. Copia outra vez o endereço na página Quick setup, no GitHub. Junta o remoto, com esse endereço, e confirma:
 
    ```bash
-   git config core.sshCommand "ssh -i ~/.ssh/gh-UTILIZADOR -o IdentitiesOnly=yes"
-   ```
-
-   O que deves ver: nada. Esta linha escreve-se igual no Windows e no Mac, com `~/.ssh`.
-
-3. Copia outra vez o endereço SSH na página Quick setup, no GitHub. Junta o remoto, com esse endereço, e confirma:
-
-   ```bash
-   git remote add origin git@github.com:UTILIZADOR/clube-de-xadrez.git
+   git remote add origin https://github.com/UTILIZADOR/clube-de-xadrez.git
    git remote -v
    ```
 
    O que deves ver: o `origin`, com o teu endereço, duas vezes.
 
-4. Envia o site:
+3. Envia o site:
 
    ```bash
    git push -u origin main
    ```
 
-   Na primeira ligação, o SSH pergunta `Are you sure you want to continue connecting (yes/no/[fingerprint])?`. Confirma que a linha `ED25519 key fingerprint is` diz `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`, escreve `yes` e carrega em Enter. Depois, aparece uma linha que começa por `Enter passphrase for key`: escreve a tua frase-passe, sem ver nada, e carrega em Enter. Se o envio não pedir a frase-passe, chama o professor.
+   O envio usa a conta com que entraste na fase 11, sem te pedir nada. Se o Git te pedir um nome de utilizador ou uma palavra-passe, não escrevas nada: carrega em Ctrl+C e vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-   O que deves ver: as linhas com contagens, e no fim `main -> main` e `branch 'main' set up to track 'origin/main'.`. Se aparecer `Permission denied (publickey)` ou `Repository not found`, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O que deves ver: as linhas com contagens, e no fim `main -> main` e `branch 'main' set up to track 'origin/main'.`. Se aparecer `Repository not found`, ou o nome de utilizador de outra pessoa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-5. No GitHub, recarrega a página do repositório, com F5. O que deves ver: os ficheiros do teu site, e por baixo deles o README. No topo da lista dos ficheiros está o último commit, com o identificador curto. Corre o `git log --oneline -1` no terminal e confirma que o identificador é o mesmo.
+4. No GitHub, recarrega a página do repositório, com F5. O que deves ver: os ficheiros do teu site, e por baixo deles o README. No topo da lista dos ficheiros está o último commit, com o identificador curto. Corre o `git log --oneline -1` no terminal e confirma que o identificador é o mesmo.
 
-6. No `README.md` do site, na linha "Como guardaste as versões", acrescenta onde está o repositório. No exemplo: "Guardo as versões com o Git, com um commit por alteração, e envio-as para o GitHub, em https://github.com/UTILIZADOR/clube-de-xadrez." Guarda o ficheiro.
+5. No `README.md` do site, na linha "Como guardaste as versões", acrescenta onde está o repositório. No exemplo: "Guardo as versões com o Git, com um commit por alteração, e envio-as para o GitHub, em https://github.com/UTILIZADOR/clube-de-xadrez." Guarda o ficheiro.
 
-7. Faz este commit no painel Source Control: carrega no `+` do `README.md`, escreve na caixa Message `Acrescenta ao README o endereço do GitHub` e carrega em Commit. Depois carrega em Sync Changes, e em OK se aparecer a pergunta. O que deves ver: uma caixa no topo da janela, com a palavra `Passphrase`. Escreve a tua frase-passe e carrega em Enter. A caixa aparece duas vezes, uma para trazer e outra para enviar: escreve a frase-passe nas duas. No fim, deixa de haver números ao lado das setas, na barra do fundo.
+6. Faz este commit no painel Source Control: carrega no `+` do `README.md`, escreve na caixa Message `Acrescenta ao README o endereço do GitHub` e carrega em Commit. Depois carrega em Sync Changes, e em OK se aparecer a pergunta. O que deves ver: as setas da barra do fundo ficam sem números. O VS Code não pediu nada, porque enviou com a mesma conta.
 
-8. No GitHub, recarrega a página do repositório. O que deves ver: o README com a frase nova, e o último commit com o teu nome de utilizador. O GitHub ligou o commit à tua conta pelo email privado.
+7. No GitHub, recarrega a página do repositório. O que deves ver: o README com a frase nova, e o último commit com o teu nome de utilizador. O GitHub ligou o commit à tua conta pelo email privado.
 
-9. No `registo.md`, por baixo do teu nome de utilizador, escreve o endereço do repositório do site e cola a resposta do `git log --oneline -3`. Por baixo, explica por palavras tuas, em duas frases, a diferença entre o `git fetch` e o `git pull`. Guarda o `registo.md`.
+8. No `registo.md`, por baixo do teu nome de utilizador, escreve o endereço do repositório do site e cola a resposta do `git log --oneline -3`. Por baixo, explica por palavras tuas, em duas frases, a diferença entre o `git fetch` e o `git pull`. Guarda o `registo.md`.
 
 ### Paragem 13
 
 O teu site está no GitHub, com o histórico inteiro, e o README diz onde. O `registo.md` tem o endereço, o histórico curto e a tua explicação.
 
-Pensa antes de continuares: daqui em diante, quando mudares o site na aula, que comandos fazes do princípio ao fim? A resposta: o `git pull` no início, com a tua frase-passe. Depois, o `git status`, o `git add`, o `git diff --staged` e o commit de cada alteração. No fim, o `git push`, outra vez com a frase-passe.
+Pensa antes de continuares: daqui em diante, quando mudares o site na aula, que comandos fazes do princípio ao fim? A resposta: o `gh auth login` e o `git pull` no início. Depois, o `git status`, o `git add`, o `git diff --staged` e o commit de cada alteração. No fim, o `git push` e o `gh auth logout`.
 
 ## Fase 14: A página pessoal
 
@@ -545,6 +535,34 @@ Crias o repositório especial da tua página pessoal e escreves nele uma apresen
 A tua página pessoal apresenta o teu trabalho, e o repositório do site aparece nela.
 
 Pensa antes de continuares: o que não pode estar na tua página pessoal? A resposta: os teus dados pessoais, como o nome completo, a escola, a localidade, a idade, uma fotografia tua ou contactos. A página é pública, e fala do teu trabalho, e não de ti.
+
+## Fase 15: Sair do GitHub no fim da aula
+
+Sais do GitHub no portátil e confirmas que não ficou nenhuma sessão aberta. Rever: [Sair do GitHub no fim da aula](../02-partilhar-versoes-com-o-github.md#sair-do-github-no-fim-da-aula).
+
+1. No terminal da pasta do teu site, sai do GitHub:
+
+   ```powershell
+   gh auth logout
+   ```
+
+   Se o `gh` perguntar de que conta sais, escolhe a tua. O que deves ver: o teu nome de utilizador, na resposta do `gh`.
+
+2. Confirma que saíste:
+
+   ```powershell
+   gh auth status
+   ```
+
+   O que deves ver: o teu nome de utilizador já não aparece.
+
+3. Fecha a janela privada do browser.
+
+### Paragem 15
+
+Saíste do GitHub, e o portátil já não tem nenhuma sessão tua.
+
+Pensa antes de continuares: o que aconteceu ao nome e ao email dos teus commits quando saíste? A resposta: nada. Estão configurados na pasta do site e não dão acesso ao GitHub. Na aula seguinte, entras outra vez, e os commits novos levam o mesmo nome e o mesmo email.
 
 ## Se alguma coisa falhar
 
@@ -586,21 +604,25 @@ O remoto tem commits que tu não tens, e o teu portátil já os conhece por um `
 
 Mudaste a mesma linha na escola e em casa. Corre o `git merge --abort`, que põe tudo como estava antes do `git pull`, e chama o professor.
 
-### git@github.com: Permission denied (publickey).
+### O gh auth status mostra a conta de outra pessoa
 
-O GitHub não conhece a chave que o Git usou, e por isso nem pediu a frase-passe. Confirma com `git config core.sshCommand` que o nome da chave é `gh-` seguido do teu nome de utilizador. No GitHub, em Settings, SSH and GPG keys, confirma que a tua chave está na lista. Se não estiver, repete os passos 5 e 6 da fase 11.
+Quem usou o portátil antes de ti não saiu do GitHub. Sai dessa conta com `gh auth logout` e, se o `gh` perguntar de que conta sais, escolhe a dessa pessoa. Depois, entra com a tua, como na fase 11, e avisa o professor, para quem se esqueceu de sair saber que deixou a conta aberta. Se o envio foi recusado com o nome de outra pessoa, repete-o depois de entrares.
 
 ### Repository not found
 
 O endereço do remoto tem um erro. Compara o do `git remote -v` com o da página do repositório no GitHub, letra a letra, e corrige-o com `git remote set-url origin`, seguido do endereço certo.
 
-### A primeira ligação ao GitHub fica parada
+### O git push pede um nome de utilizador ou uma palavra-passe
 
-O `git push` não responde durante muito tempo e acaba numa mensagem com `port 22`. A rede da escola pode estar a fechar o caminho do SSH. Chama o professor, que te diz que endereço usar.
+Não entraste no GitHub, ou já saíste. Não escrevas nada, e carrega em Ctrl+C para cancelar. Entra como na fase 11 e repete o envio.
 
-### A frase-passe não é aceite
+### O GitHub não aceita o código do gh auth login
 
-O SSH volta a pedir a frase-passe e acaba em `Permission denied`. Confirma que a escreves igual, com os mesmos espaços. Se a esqueceste, não se recupera: repete o passo 4 da fase 11, escreve `y` quando aparecer `Overwrite (y/n)?`, e cria uma frase-passe nova. Depois, no GitHub, apaga a chave antiga, em SSH and GPG keys, e repete o passo 6 com a chave nova.
+O código só serve uma vez, e por pouco tempo. No terminal, carrega em Ctrl+C e repete o passo 3 da fase 11. Escreve logo o código novo, letra a letra.
+
+### O gh auth login abriu o browser numa janela normal
+
+Fecha essa janela sem entrar na conta. Na janela privada, ou no telemóvel, abre `github.com/login/device` e escreve lá o código que o terminal mostra.
 
 ### fatal: pathspec '...' did not match any files
 
@@ -612,15 +634,15 @@ A pasta não tem identidade, e o Git não fez o commit. Na `treino-casa`, faz o 
 
 ### A aula acabou a meio das fases do GitHub
 
-Na aula seguinte, abre outra janela privada, vai a `github.com` e carrega em Sign in. Escreve o teu email ou nome de utilizador e a palavra-passe. Se o GitHub mandar um código para o teu email, escreve-o. Depois continua na fase onde paraste.
+Antes de saíres, faz a fase 15, para não deixares a sessão aberta. Na aula seguinte, abre outra janela privada, vai a `github.com` e carrega em Sign in. Escreve o teu email ou nome de utilizador e a palavra-passe. Se o GitHub mandar um código para o teu email, escreve-o. Se já tinhas feito a fase 11, entra outra vez no terminal, como nela. Depois continua na fase onde paraste.
 
-### O ssh-keygen pergunta Overwrite (y/n)?
+### O terminal não conhece o gh
 
-Já existe uma chave com esse nome no portátil. Se a criaste tu e sabes a frase-passe, escreve `n` e usa essa: passa ao passo 5 da fase 11. Se não sabes de quem é, escreve `n` e chama o professor.
+A GitHub CLI não está instalada neste portátil, ou o terminal foi aberto antes de ela ser instalada. Fecha o terminal, abre um novo e corre o `gh --version`. Se continuar sem resposta, chama o professor.
 
-### O VS Code não pede a frase-passe no Sync Changes
+### O Sync Changes mostra um erro
 
-Se o Sync Changes mostrar um erro em vez da caixa `Passphrase`, envia pelo terminal, com `git push`. O envio é o mesmo, e o terminal pede a frase-passe.
+Envia pelo terminal, com `git push`. O envio é o mesmo, e o terminal mostra a mensagem completa, que podes procurar nesta lista.
 
 ### O GitHub pede a verificação em dois passos
 
@@ -642,7 +664,8 @@ Procura na pasta do lixo eletrónico, ou spam. Se não estiver lá, pede ao GitH
 - [ ] O último commit do site tem o teu email privado, e o README diz o endereço do repositório.
 - [ ] A tua página pessoal tem o README, sem dados pessoais.
 - [ ] O `registo.md` tem o teu nome de utilizador, o endereço do repositório, o `git log --oneline -3` e a explicação do `git fetch` e do `git pull`.
-- [ ] Nenhum comando levou `--global`, e a frase-passe não está escrita em nenhum ficheiro.
+- [ ] Nenhum comando levou `--global`, e a palavra-passe não está escrita em nenhum ficheiro.
+- [ ] Saíste do GitHub com o `gh auth logout`, e o `gh auth status` já não mostra a tua conta.
 - [ ] Fechaste a janela privada do browser.
 - [ ] Enviaste ao professor o endereço do repositório do site, como ele indicou.
 

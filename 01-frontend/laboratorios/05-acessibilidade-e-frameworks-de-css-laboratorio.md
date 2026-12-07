@@ -28,7 +28,7 @@ Na fase 6, a página de comparação do exemplo fica assim, a 1280 píxeis de la
 
 ## Preparar o projeto
 
-1. No VS Code, abre a pasta do teu site e um terminal. Corre primeiro o `git pull`, com a tua frase-passe, como em todas as aulas. O que deves ver: `Already up to date.`, ou os commits que vieram do GitHub.
+1. No VS Code, abre a pasta do teu site e um terminal. Entra primeiro no GitHub, com o `gh auth login`, e corre o `git pull`, como em todas as aulas. O que deves ver: `Already up to date.`, ou os commits que vieram do GitHub. Se a aula acabar a meio do laboratório, sai na mesma do GitHub, com o `gh auth logout`.
 
 2. Corre o `git status`. A última linha da resposta deve ser `nothing to commit, working tree clean`.
 
@@ -551,7 +551,16 @@ Vês o tamanho e a dependência das duas versões, personalizas os cartões do B
    git push
    ```
 
-   O que deves ver: o `git status` diz que estás à frente do `origin/main`, com um commit por cada fase em que guardaste alterações. No exemplo, são 3. O `git log` mostra os commits deste laboratório. O `git push` pede a frase-passe, e a última linha tem `main -> main`.
+   O que deves ver: o `git status` diz que estás à frente do `origin/main`, com um commit por cada fase em que guardaste alterações. No exemplo, são 3. O `git log` mostra os commits deste laboratório. O `git push` envia com a tua conta, e a última linha tem `main -> main`.
+
+   Por fim, sai do GitHub e confirma:
+
+   ```powershell
+   gh auth logout
+   gh auth status
+   ```
+
+   O que deves ver: o teu nome de utilizador já não aparece no `gh auth status`.
 
 ### Paragem 8
 
@@ -599,9 +608,9 @@ Fica ao lado do Styles, no separador Elements, e pode estar escondido atrás do 
 
 O CSS do Bootstrap não chegou à página. Confirma que tens Internet e que o Offline não ficou escolhido no separador Network. Se a consola mostrar `Failed to find a valid digest in the 'integrity' attribute`, a linha do Bootstrap não foi copiada inteira: copia-a outra vez.
 
-### O git pull ou o git push pedem a frase-passe e falham
+### O git push pede um nome de utilizador ou é recusado
 
-É a frase-passe da chave SSH que criaste no tema 02 do Git. As soluções estão no "Se alguma coisa falhar" do [laboratório desse tema](../../02-git/laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md#se-alguma-coisa-falhar).
+Ou não entraste no GitHub, ou a sessão que está aberta é de outra pessoa: o `gh auth status` diz qual. As soluções estão no "Se alguma coisa falhar" do [laboratório do tema 02 do Git](../../02-git/laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md#se-alguma-coisa-falhar).
 
 ## Desafios
 

@@ -26,7 +26,7 @@ No fim, a página inicial do exemplo fica assim, a 320 e a 1280 píxeis de largu
 
 ## Preparar o projeto
 
-1. No VS Code, abre a pasta do teu site e um terminal, como no laboratório do tema 02 do Git. Começa pela rotina: corre o `git pull` e escreve a tua frase-passe. O que deves ver: `Already up to date.`, ou os commits que fizeste noutro sítio.
+1. No VS Code, abre a pasta do teu site e um terminal, como no laboratório do tema 02 do Git. Começa pela rotina: entra no GitHub com o `gh auth login` e confirma com o `gh auth status`, como na fase 11 desse laboratório. Depois corre o `git pull`. O que deves ver: `Already up to date.`, ou os commits que fizeste noutro sítio. No fim de cada aula, sais com o `gh auth logout`, mesmo que o laboratório não tenha acabado.
 
 2. Corre o `git status`. O que deves ver, no fim: `nothing to commit, working tree clean`.
 
@@ -350,7 +350,16 @@ Fazes a verificação completa nas duas páginas e envias o trabalho para o GitH
    git push
    ```
 
-   O que deves ver: o `git status` diz `Your branch is ahead of 'origin/main' by 5 commits.`, ou `4 commits`, se não trocaste a imagem. O `git log` mostra o commit da imagem e os quatro das fases. O `git push` pede a frase-passe e acaba em `main -> main`.
+   O que deves ver: o `git status` diz `Your branch is ahead of 'origin/main' by 5 commits.`, ou `4 commits`, se não trocaste a imagem. O `git log` mostra o commit da imagem e os quatro das fases. O `git push` envia com a tua conta e acaba em `main -> main`.
+
+   No fim, sai do GitHub, como no fim de todas as aulas:
+
+   ```powershell
+   gh auth logout
+   gh auth status
+   ```
+
+   O que deves ver: o `gh auth status` já não mostra o teu nome de utilizador.
 
 ### Paragem 8
 
@@ -382,9 +391,9 @@ O `display: grid` e o `grid-template-columns` estão na regra errada, como `.car
 
 Confirma três coisas. A media query está no fim de `estilos.css`, depois das regras com o mesmo seletor. Escreveste `@media (min-width: 30rem)`, ou a tua largura, com os parênteses e sem espaço entre o número e o `rem`. E fechaste as duas chavetas: a da regra de dentro e a da media query.
 
-### O git pull ou o git push pedem a frase-passe e falham
+### O git push pede um nome de utilizador ou é recusado
 
-A frase-passe é a da tua chave SSH, do tema 02 do Git. Vê o "Se alguma coisa falhar" do [laboratório desse tema](../../02-git/laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md#se-alguma-coisa-falhar).
+Não entraste no GitHub, ou a sessão aberta é a de outra pessoa. Corre o `gh auth status` e vê o "Se alguma coisa falhar" do [laboratório do tema 02 do Git](../../02-git/laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md#se-alguma-coisa-falhar).
 
 ## Desafios
 
