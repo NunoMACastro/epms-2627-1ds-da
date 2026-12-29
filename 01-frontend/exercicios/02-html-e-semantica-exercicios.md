@@ -260,7 +260,7 @@ No separador Elements, passa o rato pela ligação que está na frase e lê o `h
 ## Desafios
 
 1. No teu site, acrescenta uma terceira página do teu mapa. O menu fica igual nas três. Se o conteúdo o justificar, usa um elemento que ainda não usaste lá, como um `article` ou um `aside`. Escreve a razão num comentário logo antes dele. Depois, verifica as três páginas e regista a verificação no `registo.md`, ao lado da pasta do teu site. Rever: [Verificar uma página](../02-html-e-semantica.md#verificar-uma-página).
-2. O `convidados.html` abre sem nenhum aviso e parece quase normal, mas tem cinco erros. Corrige-os. Junto de cada correção, põe um comentário a dizer quem era prejudicado pelo erro, e como. Rever: [O destino de uma ligação](../02-html-e-semantica.md#o-destino-de-uma-ligação).
+2. O `convidados.html` abre sem nenhum aviso e parece quase normal, mas tem cinco erros. Corrige-os. Junto do que te deu mais trabalho a encontrar, põe um comentário a dizer quem era prejudicado por ele, e como. Rever: [O destino de uma ligação](../02-html-e-semantica.md#o-destino-de-uma-ligação).
 3. Um colega refez a página das notícias com uma tabela de uma linha e duas colunas. O menu ficou numa coluna e as notícias na outra. Diz-te que a página tem mesmo dados: o título e o dia de cada notícia. Que parte da página podia ser uma tabela de dados, e que parte nunca pode? Responde no `respostas.md`. Rever: [Tabelas não servem para arrumar a página](../02-html-e-semantica.md#tabelas-não-servem-para-arrumar-a-página).
 
 ## Critérios de conclusão

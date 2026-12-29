@@ -59,7 +59,7 @@ Escreves o esqueleto da página inicial e confirmas que o browser o lê. Rever: 
 
 ### Paragem 1
 
-A página abre em branco, com o teu título no separador. A partir daqui, trabalhas sempre assim: escreves, guardas e recarregas a página, com F5, ou Cmd+R no Mac.
+A página abre em branco, com o teu título no separador. A partir daqui, trabalhas sempre assim: escreves, guardas e recarregas a página.
 
 ## Fase 2: As zonas da página: header, nav, main e footer
 
@@ -157,7 +157,7 @@ Trocas um parágrafo por uma lista, escolhida com o teste da troca. Rever: [List
 
    O que deves ver: os itens, com uma bolinha à frente, num `ul`, ou com um número, num `ol`.
 
-2. Indenta o ficheiro inteiro com o Format Document: Shift+Alt+F no Windows, Shift+Option+F no Mac. O que deves ver: o `header`, o `main` e o `footer` à mesma distância da margem. O VS Code encosta o `head` e o `body` à margem e acrescenta linhas em branco, mas a página não muda. Se uma etiqueta de fecho ficar desalinhada da sua abertura, há um erro de aninhamento perto dela.
+2. Indenta o ficheiro inteiro com o [Format Document](../02-html-e-semantica.md#a-indentação-mostra-o-que-está-dentro-de-quê). O que deves ver: o `header`, o `main` e o `footer` à mesma distância da margem. O VS Code encosta o `head` e o `body` à margem e acrescenta linhas em branco, mas a página não muda. Se uma etiqueta de fecho ficar desalinhada da sua abertura, há um erro de aninhamento perto dela.
 
 ### Paragem 4
 
@@ -383,7 +383,7 @@ A tabela tem legenda, cabeçalhos com `scope` e só dados. Ou o teu `index.html`
 
 ## Se alguma coisa falhar
 
-1. Já não te lembras de como se abre uma pasta, se cria um ficheiro ou se abrem as ferramentas do programador? Está no [laboratório do tema 01](01-web-e-planeamento-laboratorio.md).
+1. Já não te lembras de como se abre uma pasta, se cria um ficheiro, se recarrega uma página ou se abrem as ferramentas do programador? Está no [laboratório do tema 01](01-web-e-planeamento-laboratorio.md). Também diz [o que fazer se o F12 não as abrir](01-web-e-planeamento-laboratorio.md#se-alguma-coisa-falhar).
 2. Guardaste o ficheiro? Uma bolinha no separador do VS Code, no lugar da cruz, quer dizer que não.
 3. Recarregaste a página? O browser não vê as alterações sozinho.
 4. O browser tem aberta a página que estás a editar? Compara o endereço com o nome do ficheiro no VS Code.
@@ -423,10 +423,6 @@ Falta uma etiqueta de fecho, ou falta a barra nela, como `<strong>` onde devia e
 ### O `registo.md` ficou dentro da pasta do site, ou não o encontras
 
 Se aparece no painel Explorer, está dentro da pasta. Arrasta-o para a pasta de cima, no Explorador de Ficheiros ou no Finder. Para o voltares a abrir noutra aula, usa Open Recent, no menu File.
-
-### O F12 não abre as ferramentas do programador
-
-Em muitos portáteis, as teclas de cima fazem outras coisas. Experimenta Fn+F12 ou Ctrl+Shift+I, ou Cmd+Option+I no Mac, ou o botão direito do rato e Inspecionar.
 
 ## Desafios
 
