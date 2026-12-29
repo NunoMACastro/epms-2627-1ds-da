@@ -200,11 +200,35 @@ O erro típico é corrigir uma página no separador Elements e achar que ficou c
 
 ### O browser acrescenta o que falta no ficheiro
 
-O ficheiro do primeiro site não tem o `html` nem o `head` de hoje. Mesmo assim, o browser mostra a página.
+Quando falta alguma coisa num ficheiro, o browser não desiste: constrói a árvore com as regras de hoje e acrescenta o que falta. Também corrige, à sua maneira e sem avisar, o que encontra mal escrito. Este ficheiro só tem três linhas, sem `html`, sem `head`, sem `body` e com um parágrafo por fechar:
 
-Quando um ficheiro não segue as regras de hoje, o browser não desiste: constrói a árvore com elas e acrescenta o que falta. Também corrige, à sua maneira e sem avisar, o que encontra mal escrito.
+```html
+<title>Tier list</title>
+<h1>A primeira noite</h1>
+<p>No topo, a cama.
+```
+
+O browser mostra a página na mesma. A árvore que ele constrói tem os elementos que faltavam:
+
+```mermaid
+flowchart TD
+    html --> head
+    html --> body
+    head --> title
+    body --> h1
+    body --> p
+```
+
+| | No ficheiro | No DOM |
+| --- | --- | --- |
+| `html`, `head` e `body` | Não estão | Estão, acrescentados pelo browser |
+| `title` | Na primeira linha | Dentro do `head` |
+| `h1` | Na segunda linha | Dentro do `body` |
+| `p` | Sem o `</p>` | Completo, dentro do `body` |
 
 Assim, o DOM pode ser diferente do ficheiro mesmo sem JavaScript. Para saberes como o browser entendeu a página, olha para a árvore, e não para o ficheiro.
+
+O erro típico é achar que o ficheiro está bem escrito porque a página aparece. O browser corrigiu-o na árvore dele, e o ficheiro continua igual.
 
 ### Cliente e servidor
 
