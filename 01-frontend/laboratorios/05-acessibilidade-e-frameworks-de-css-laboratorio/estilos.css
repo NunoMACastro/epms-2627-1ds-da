@@ -1,11 +1,11 @@
 /* estilos.css: a folha de estilos da página de treino do laboratório de acessibilidade.
    Tem erros de acessibilidade de propósito, para os encontrares no laboratório. */
 
-/* As cores e o espaço da página. As cores têm os nomes do material do clube. */
+/* As cores e o espaço da página. */
 :root {
-  --cor-tabuleiro: #3f6b4a;
-  --cor-papel: #f7f2e4;
-  --cor-tinta: #221c17;
+  --cor-principal: #3b3d4d;
+  --cor-papel: #f3f1ea;
+  --cor-tinta: #1f1d2b;
   --espaco: 1rem;
 }
 
@@ -14,15 +14,15 @@
   box-sizing: border-box;
 }
 
-/* O corpo da página: o tabuleiro onde a folha está pousada,
-   e a letra e as cores que os outros elementos herdam. */
+/* O corpo da página: a cor da pedra à volta da folha, e a letra e as cores
+   que os outros elementos herdam. */
 body {
   margin: 0;
-  font-family: Georgia, serif;
-  font-size: 1.125rem;
+  font-family: Verdana, "DejaVu Sans", sans-serif;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--cor-tinta);
-  background-color: var(--cor-tabuleiro);
+  background-color: var(--cor-principal);
 }
 
 /* O cabeçalho e o rodapé com a largura da folha, por cima e por baixo dela. */
@@ -52,7 +52,7 @@ nav ul {
   list-style: none;
 }
 
-/* As ligações do cabeçalho na cor do papel, sobre o tabuleiro. */
+/* As ligações do cabeçalho na cor do papel, sobre a pedra. */
 header a {
   color: var(--cor-papel);
 }
@@ -62,18 +62,21 @@ a:focus {
   outline: none;
 }
 
-/* O conteúdo é a folha de papel, ao centro, sem passar de uma largura confortável. */
+/* O conteúdo é uma folha clara, ao centro, sem passar de uma largura confortável,
+   com luz em cima e à esquerda e sombra em baixo e à direita. */
 main {
   max-width: 52rem;
   margin: 0 auto;
   padding: var(--espaco);
+  border: 4px solid;
+  border-color: #ffffff #8a8778 #8a8778 #ffffff;
   background-color: var(--cor-papel);
 }
 
-/* Os títulos na cor do tabuleiro. */
+/* Os títulos na cor principal. */
 h1,
 h4 {
-  color: var(--cor-tabuleiro);
+  color: var(--cor-principal);
 }
 
 /* A frase de destaque, em cinzento claro, para se distinguir do resto do texto. */

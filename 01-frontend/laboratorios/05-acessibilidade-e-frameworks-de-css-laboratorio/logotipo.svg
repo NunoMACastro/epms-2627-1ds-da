@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <!-- Logótipo do Clube de Xadrez da página de treino: um peão verde num quadrado cor de papel. Desenho fictício. -->
-  <rect width="48" height="48" rx="8" fill="#f7f2e4"/>
-  <circle cx="24" cy="14" r="6" fill="#3f6b4a"/>
-  <path d="M18 34 L21 21 H27 L30 34 Z" fill="#3f6b4a"/>
-  <rect x="13" y="34" width="22" height="6" rx="2" fill="#3f6b4a"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 12 12" shape-rendering="crispEdges">
+  <!-- Logótipo da tier list: um S escuro num quadrado vermelho, em quadrados. Desenho próprio. -->
+  <path fill="#ff6b6b" d="M0 0h12v12h-12z"/>
+  <path fill="#14151d" d="M4 2h5v1h-5zM3 3h1v2h-1zM4 5h4v1h-4zM8 6h1v3h-1zM3 9h5v1h-5z"/>
 </svg>

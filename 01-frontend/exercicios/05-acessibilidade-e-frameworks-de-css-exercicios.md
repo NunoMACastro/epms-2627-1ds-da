@@ -2,51 +2,66 @@
 
 # Ficha de exercícios: Acessibilidade e frameworks de CSS
 
-Praticas a auditoria de acessibilidade, os nomes, o ARIA e a comparação do teu CSS com o Bootstrap. Os exercícios 1 a 6 são obrigatórios. Guarda tudo numa pasta desta ficha, fora do teu site. Lá ficam o `respostas.md` dos exercícios 1, 2, 3 e 6, e as pastas `banda-da-escola-ensaios`, do exercício 4, e `banda-da-escola-bootstrap`, do exercício 5. Entregas a pasta da ficha da forma que o professor disser. Para rever: o [guia do tema](../05-acessibilidade-e-frameworks-de-css.md) e o [laboratório](../laboratorios/05-acessibilidade-e-frameworks-de-css-laboratorio.md).
+Nesta ficha, tiras as barreiras às páginas de um canal de clips e arrumas clips com o Bootstrap. Os exercícios 1 a 13 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-com-barreiras](../../exemplos/frontend/falhei-outra-vez-com-barreiras/README.md), fora do teu site, e põe as respostas escritas num `respostas.md` lá dentro. Para rever: o [guia do tema](../05-acessibilidade-e-frameworks-de-css.md) e o [laboratório](../laboratorios/05-acessibilidade-e-frameworks-de-css-laboratorio.md).
 
-## O cenário
+## Os nomes e o ARIA
 
-A Banda da Escola, das fichas anteriores, quer que o site dela possa ser usado por toda a escola. Nos exercícios 1 a 3, lês pedaços do site e registas um problema. No exercício 4, corriges a página dos ensaios abertos. No exercício 5, refazes os cartões dos músicos com o Bootstrap, e no 6 lês a página de um colega que o usa.
+### Exercício 1: O penso sem nome
 
-## Exercício 1: Os nomes das ligações e das imagens
+No `index.html` e no `diretos.html`, o penso do cabeçalho é uma ligação para a página dos clips. É a única coisa dentro da ligação, e a ligação não tem nome. Dá-lhe um, nas duas páginas, e confirma-o na linha Name do separador Accessibility.
 
-Para cada pedaço do site da banda, diz o nome acessível da ligação ou, quando não há ligação, da imagem, e se é um problema. Quando for, reescreve o pedaço.
+Rever: [Cada ligação e cada imagem têm um nome](../05-acessibilidade-e-frameworks-de-css.md#cada-ligação-e-cada-imagem-têm-um-nome).
 
-**a)** No cabeçalho, uma ligação para a página dos concertos:
+### Exercício 2: O nome que se ouve
+
+Estes pedaços são de outras páginas do canal. Para cada um, diz o nome acessível da ligação ou, quando não há ligação, da imagem. Diz também se é um problema e, quando for, reescreve o pedaço.
+
+**a)** No menu, uma ligação para a página dos diretos:
 
 ```html
-<a href="concertos.html"><img src="imagens/bilhete.svg" alt="Bilhete amarelo com uma estrela" width="40" height="40"></a>
+<a href="diretos.html"><img src="imagens/camara.svg" alt="Câmara com uma luz vermelha acesa" width="40" height="40"></a>
 ```
 
-**b)** No rodapé, uma ligação para a página dos contactos:
+**b)** No rodapé, uma ligação para a página das regras da chamada de vídeo:
 
 ```html
-<a href="contactos.html"><img src="imagens/envelope.svg" alt="" width="20" height="20"> Contactos</a>
+<a href="regras.html"><img src="imagens/apito.svg" alt="" width="20" height="20"> Regras da chamada</a>
 ```
 
-**c)** Na página inicial, entre duas secções, um desenho que só serve para as separar:
+**c)** No fim da página, por baixo do último clip, um desenho que só serve para a acabar:
 
 ```html
-<img src="imagens/separador.svg" alt="Linha ondulada dourada" width="600" height="20">
+<img src="imagens/confetes.svg" alt="Confetes de várias cores a cair" width="600" height="40">
 ```
 
 Rever: [Cada ligação e cada imagem têm um nome](../05-acessibilidade-e-frameworks-de-css.md#cada-ligação-e-cada-imagem-têm-um-nome) e [O texto alternativo](../02-html-e-semantica.md#o-texto-alternativo).
 
-## Exercício 2: O ARIA certo e o ARIA a mais
+### Exercício 3: Em que página estás
 
-Cada pedaço está na página `concertos.html` do site da banda. Diz se o ARIA está certo, se está errado ou se está a mais, e porquê. Quando não estiver certo, escreve a correção.
+O menu do canal é igual nas duas páginas. Muda-o, para dizer em que página se está a quem ouve e a quem vê. No `estilos.css`, chega uma regra, sem classes novas.
+
+| Página aberta | A ligação do menu com os dois sinais, um para quem ouve e o negrito para quem vê |
+| --- | --- |
+| `index.html` | Clips |
+| `diretos.html` | Diretos |
+
+Rever: [O ARIA só entra quando o HTML não chega](../05-acessibilidade-e-frameworks-de-css.md#o-aria-só-entra-quando-o-html-não-chega) e [O seletor de atributo escolhe pelo valor de um atributo](../05-acessibilidade-e-frameworks-de-css.md#o-seletor-de-atributo-escolhe-pelo-valor-de-um-atributo).
+
+### Exercício 4: O ARIA certo e o ARIA a mais
+
+Um colega quis ajudar e mandou estes pedaços para o `diretos.html`. Diz se o ARIA de cada um está certo, se está errado ou se está a mais, e porquê. Quando não estiver certo, escreve a correção.
 
 **a)**
 
 ```html
-<div role="button">Ouvir a música do concerto</div>
+<div role="button">Entrar na chamada</div>
 ```
 
 **b)**
 
 ```html
-<li><a href="index.html" aria-current="page">Início</a></li>
-<li><a href="concertos.html">Concertos</a></li>
+<li><a href="index.html" aria-current="page">Clips</a></li>
+<li><a href="diretos.html">Diretos</a></li>
 ```
 
 **c)**
@@ -54,8 +69,8 @@ Cada pedaço está na página `concertos.html` do site da banda. Diz se o ARIA e
 ```html
 <nav aria-hidden="true">
   <ul>
-    <li><a href="index.html">Início</a></li>
-    <li><a href="concertos.html">Concertos</a></li>
+    <li><a href="index.html">Clips</a></li>
+    <li><a href="diretos.html" aria-current="page">Diretos</a></li>
   </ul>
 </nav>
 ```
@@ -65,161 +80,69 @@ Cada pedaço está na página `concertos.html` do site da banda. Diz se o ARIA e
 ```html
 <nav role="navigation">
   <ul>
-    <li><a href="index.html">Início</a></li>
-    <li><a href="concertos.html">Concertos</a></li>
+    <li><a href="index.html">Clips</a></li>
+    <li><a href="diretos.html" aria-current="page">Diretos</a></li>
   </ul>
 </nav>
 ```
 
 Rever: [O ARIA só entra quando o HTML não chega](../05-acessibilidade-e-frameworks-de-css.md#o-aria-só-entra-quando-o-html-não-chega), [Ligação ou botão](../02-html-e-semantica.md#ligação-ou-botão) e [Os pontos de referência](../02-html-e-semantica.md#os-pontos-de-referência).
 
-## Exercício 3: O registo de um problema
+### Exercício 5: As imagens que não se ouvem
 
-Uma colega fez a auditoria à página dos concertos e anotou isto: "No calendário, os concertos esgotados estão a vermelho, e os outros a preto. Um parágrafo diz que os concertos a vermelho já não têm bilhetes. O vermelho tem 5,44 de contraste com o fundo branco."
+O leitor de ecrã salta as imagens com o `alt` vazio. No `estilos.css`, escreve uma regra que as mostra: uma borda vermelha, de 6 píxeis, em todas essas imagens e em mais nenhuma. No `index.html`, já com o exercício 1 feito, ficam três com borda.
 
-Regista o problema com as quatro linhas do guia. Na quarta, escreve a correção que propões e como a confirmarias.
+**a)** No `respostas.md`, escreve a regra e diz, para cada uma das três imagens, se o `alt` vazio está certo e porquê.
+
+**b)** Corrige no `index.html` as que estiverem erradas. Depois, tira a regra do `estilos.css`, porque só servia para encontrar o problema.
+
+Rever: [O seletor de atributo escolhe pelo valor de um atributo](../05-acessibilidade-e-frameworks-de-css.md#o-seletor-de-atributo-escolhe-pelo-valor-de-um-atributo) e [O texto alternativo](../02-html-e-semantica.md#o-texto-alternativo).
+
+<details>
+<summary>Pista</summary>
+
+Imagina que descreves a página ao telefone. O que se perdia, se não falasses de cada uma destas imagens?
+
+</details>
+
+## A auditoria
+
+### Exercício 6: A hora que não se lê
+
+Numa versão antiga da página dos diretos, as horas estavam a amarelo, numa caixa branca. O browser media 1,67 de contraste. Regista o problema no `respostas.md`, com as quatro linhas do guia. Na quarta, escreve a correção que propões e como a confirmarias.
+
+Rever: [Um problema regista-se pelo efeito em quem usa a página](../05-acessibilidade-e-frameworks-de-css.md#um-problema-regista-se-pelo-efeito-em-quem-usa-a-página).
+
+### Exercício 7: Os diretos cancelados
+
+O canal tem outra página, com o calendário dos diretos. Uma colega fez-lhe a auditoria e anotou isto: "Os diretos cancelados estão a vermelho, e os outros a preto. Uma frase por cima diz que os que estão a vermelho foram cancelados. O vermelho tem 5,69 de contraste com o fundo branco."
+
+Regista o problema com as quatro linhas, com a correção que propões na quarta.
 
 Rever: [Um problema regista-se pelo efeito em quem usa a página](../05-acessibilidade-e-frameworks-de-css.md#um-problema-regista-se-pelo-efeito-em-quem-usa-a-página) e [A auditoria faz-se à mão, com uma lista](../05-acessibilidade-e-frameworks-de-css.md#a-auditoria-faz-se-à-mão-com-uma-lista).
 
 <details>
 <summary>Pista</summary>
 
-Imagina a página a preto e branco. O que deixas de saber, e quem fica sempre assim?
+Há quem não distinga o vermelho do preto. O que é que essa pessoa deixa de saber?
 
 </details>
 
-## Exercício 4: A página dos ensaios sem barreiras
+### Exercício 8: O canal por HTTP
 
-Dentro da pasta da ficha, cria a pasta `banda-da-escola-ensaios`. Põe nela uma cópia da [imagem provisória](../laboratorios/02-html-e-semantica-laboratorio/imagem-provisoria.svg) do laboratório 02, com o mesmo nome, e estes dois ficheiros, sem mudar nada. As páginas `index.html` e `inscricoes.html` não existem: imagina que existem. A página tem cinco problemas de acessibilidade.
+Serve a pasta do canal na porta 8001, de forma a que só o teu computador a consiga abrir. Abre a página dos diretos por esse servidor. No `respostas.md`, escreve:
 
-O `ensaios.html`:
+**a)** o comando que usaste e o endereço completo da página;
 
-```html
-<!doctype html>
-<!-- Página dos ensaios abertos da Banda da Escola. Tem problemas de
-     acessibilidade de propósito, para os encontrares. Conteúdo fictício. -->
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ensaios | Banda da Escola</title>
-    <link rel="stylesheet" href="estilos.css">
-  </head>
-  <body>
-    <header>
-      <p>Banda da Escola</p>
-      <nav>
-        <ul>
-          <li><a href="index.html">Início</a></li>
-          <li><a href="ensaios.html" aria-current="page">Ensaios</a></li>
-        </ul>
-      </nav>
-    </header>
-    <main>
-      <h1>Os ensaios abertos</h1>
-      <p>Num ensaio aberto, experimentas tocar com a banda.</p>
-      <!-- Imagem provisória: a fotografia de um ensaio vai entrar aqui. -->
-      <img src="imagem-provisoria.svg" alt="imagem-provisoria.svg" width="400" height="300">
+**b)** como começa o endereço da mesma página, aberta com duplo clique, e porque é que o Lighthouse não a analisa assim.
 
-      <section>
-        <h3>As próximas sessões</h3>
-        <ul>
-          <li>Sexta-feira, 4 de dezembro, às 17h, na sala de música.</li>
-          <li>Sexta-feira, 11 de dezembro, às 17h, na sala de música.</li>
-          <li>Sexta-feira, 8 de janeiro, às 17h, no auditório.</li>
-        </ul>
-      </section>
+Rever: [Um servidor local serve uma pasta por HTTP](../05-acessibilidade-e-frameworks-de-css.md#um-servidor-local-serve-uma-pasta-por-http).
 
-      <section>
-        <h3>A inscrição</h3>
-        <p>Cada sessão tem 10 lugares. Vê <a href="inscricoes.html">como te inscreves numa sessão</a>.</p>
-      </section>
-    </main>
-    <footer>
-      <p>Site da Banda da Escola. Conteúdo fictício.</p>
-    </footer>
-  </body>
-</html>
-```
+### Exercício 9: A página dos diretos sem barreiras
 
-O `estilos.css`:
+O `diretos.html` ainda tem cinco problemas de acessibilidade, uns no HTML e outros no `estilos.css`. Faz a auditoria da página e corrige-os. No fim, a página passa nas oito verificações da lista do guia, em todas as ligações e em todos os fundos.
 
-```css
-/* estilos.css: a folha de estilos da página dos ensaios abertos da Banda da Escola. */
-
-/* A letra e o espaço entre as linhas, para a página toda. */
-body {
-  margin: 0;
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
-  line-height: 1.5;
-}
-
-/* Nenhuma imagem passa da largura da caixa onde está. */
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* O cabeçalho: o nome da banda e o menu, sobre o vermelho-escuro da banda. */
-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  color: #ffffff;
-  background-color: #7a1f1f;
-}
-
-/* O nome da banda, sem a margem dos parágrafos. */
-header p {
-  margin: 0;
-  font-weight: bold;
-}
-
-/* O menu: os itens lado a lado, sem bolinhas nem recuo. */
-nav ul {
-  display: flex;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* As ligações do cabeçalho ficam brancas. */
-header a {
-  color: #ffffff;
-}
-
-/* A ligação da página onde se está, a negrito. */
-nav a[aria-current="page"] {
-  font-weight: bold;
-}
-
-/* O foco do teclado, com uma moldura clara. */
-a:focus-visible {
-  outline: 3px solid #eeeeee;
-  outline-offset: 2px;
-}
-
-/* O conteúdo ao centro, sem passar de uma largura confortável para ler. */
-main {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-/* O rodapé: letra mais pequena e mais clara, ao centro. */
-footer {
-  padding: 1rem;
-  font-size: 0.875rem;
-  color: #999999;
-  text-align: center;
-}
-```
-
-Faz a auditoria da página e corrige os cinco problemas. No fim, a página passa nas oito verificações da lista do guia, em todas as ligações e em todos os fundos. Num comentário no fim do `ensaios.html`, antes de `</body>`, escreve a lista dos cinco problemas que encontraste e, para cada um, a verificação que falhava.
+Num comentário no fim do `diretos.html`, antes de `</body>`, escreve os cinco problemas e, para cada um, a verificação que falhava.
 
 Rever: [A auditoria faz-se à mão, com uma lista](../05-acessibilidade-e-frameworks-de-css.md#a-auditoria-faz-se-à-mão-com-uma-lista).
 
@@ -230,46 +153,33 @@ Faz as oito verificações por ordem e não saltes nenhuma.
 
 </details>
 
-## Exercício 5: Os músicos numa grelha do Bootstrap
+## Os cartões do Bootstrap
 
-Dentro da pasta da ficha, cria a pasta `banda-da-escola-bootstrap` e, nela, o ficheiro `musicos-bootstrap.html`, copiado tal como está:
+Os exercícios 10 a 12 fazem-se no `clips-bootstrap.html`, que já está ligado ao Bootstrap. Precisas de Internet.
 
-```html
-<!doctype html>
-<!-- Os músicos da Banda da Escola em cartões do Bootstrap. Conteúdo fictício. -->
-<html lang="pt-PT">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Músicos com o Bootstrap | Banda da Escola</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  </head>
-  <body>
-    <main class="container">
-      <h1>Os músicos da banda</h1>
-      <ul class="row g-3 list-unstyled">
-        <li><div class="card h-100"><div class="card-body">Inês: voz.</div></div></li>
-        <li><div class="card h-100"><div class="card-body">Tomás: guitarra.</div></div></li>
-        <li><div class="card h-100"><div class="card-body">Leonor: baixo.</div></div></li>
-        <li><div class="card h-100"><div class="card-body">Rui: bateria.</div></div></li>
-        <li><div class="card h-100"><div class="card-body">Beatriz: teclado.</div></div></li>
-        <li><div class="card h-100"><div class="card-body">Gonçalo: saxofone.</div></div></li>
-        <li><div class="card h-100"><div class="card-body">Marta: violino.</div></div></li>
-      </ul>
-    </main>
-  </body>
-</html>
-```
+### Exercício 10: Os três mais vistos
 
-A classe `container` é a caixa do Bootstrap para o conteúdo da página, com espaço dos lados. Só com classes do Bootstrap, nos `li`, e sem CSS teu, os cartões têm de cumprir estes casos:
+Põe classes do Bootstrap na primeira lista e nos elementos dela, sem mudares mais nada. Os clips ficam em cartões, sem bolinhas, e os cartões da mesma linha têm todos a mesma altura.
 
-| Largura do ecrã | Colunas |
+| Largura do ecrã | Cartões por linha |
+| ---: | ---: |
+| 320 píxeis | 1 |
+| 800 píxeis | 2 |
+| 1280 píxeis | 3 |
+
+Rever: [As classes do framework vêm da documentação](../05-acessibilidade-e-frameworks-de-css.md#as-classes-do-framework-vêm-da-documentação).
+
+### Exercício 11: Os clips de menos de um minuto
+
+A segunda lista tem sete clips curtos, que cabem em cartões mais estreitos. Só com classes do Bootstrap, arruma-os assim:
+
+| Largura do ecrã | Cartões por linha |
 | ---: | ---: |
 | 320 píxeis | 1 |
 | 768 píxeis | 3 |
 | 1280 píxeis | 4 |
 
-Em nenhuma largura aparece a barra horizontal. Num comentário por cima do `ul`, escreve que classes escolheste e a partir de que largura vale cada uma.
+Em nenhuma largura aparece a barra horizontal. Num comentário por cima do `ul`, escreve as classes que puseste em cada `li` e a partir de que largura vale cada uma.
 
 Rever: [As classes do framework vêm da documentação](../05-acessibilidade-e-frameworks-de-css.md#as-classes-do-framework-vêm-da-documentação).
 
@@ -280,9 +190,17 @@ Na documentação do Bootstrap, a página Grid system tem uma tabela, Grid optio
 
 </details>
 
-## Exercício 6: Quem ganha quando o Bootstrap chega
+### Exercício 12: As cores do canal
 
-Um colega juntou o Bootstrap à página dos músicos dele. A página tem títulos `h2` dentro do `main` e cartões com a classe `card`. No `head`, as duas folhas estão por esta ordem:
+A página ainda não parece do canal. Liga-lhe o `estilos.css`, no sítio certo para as regras do canal ganharem às do Bootstrap. Depois, no `estilos.css`, muda as variáveis dos cartões do Bootstrap. A borda fica com 3 píxeis, na cor da tinta do canal, e o fundo fica amarelo, `#ffe27a`.
+
+No fim, a página tem o fundo verde-claro, e os cartões das duas listas estão amarelos. O título da página e os das duas listas têm a letra grossa do canal.
+
+Rever: [A ordem das folhas de estilos decide os conflitos](../05-acessibilidade-e-frameworks-de-css.md#a-ordem-das-folhas-de-estilos-decide-os-conflitos) e [Um framework tem vantagens e custos](../05-acessibilidade-e-frameworks-de-css.md#um-framework-tem-vantagens-e-custos).
+
+### Exercício 13: Quem ganha quando o Bootstrap chega
+
+Um colega fez outra página para o canal, com títulos `h2` dentro do `main` e cartões com a classe `card`. No `head`, as duas folhas estão por esta ordem:
 
 ```html
 <link rel="stylesheet" href="estilos.css">
@@ -293,15 +211,15 @@ E o `estilos.css` dele tem estas três regras:
 
 ```css
 body {
-  background-color: #fdf6e3;
+  background-color: #bfe9da;
 }
 
 main h2 {
-  color: #7a1f1f;
+  color: #9c1420;
 }
 
 .card {
-  --bs-card-border-color: #b8c4d6;
+  --bs-card-border-color: #20263a;
 }
 ```
 
@@ -311,19 +229,20 @@ No Bootstrap, a regra do fundo apanha o `body`, a da cor dos títulos apanha o `
 
 **b)** Escreve a correção que faz as três regras verem-se na página.
 
-Rever: [A ordem das folhas de estilos decide os conflitos](../05-acessibilidade-e-frameworks-de-css.md#a-ordem-das-folhas-de-estilos-decide-os-conflitos), [Um framework tem vantagens e custos](../05-acessibilidade-e-frameworks-de-css.md#um-framework-tem-vantagens-e-custos) e [A especificidade: o seletor mais preciso ganha](../03-css-e-flexbox.md#a-especificidade-o-seletor-mais-preciso-ganha).
+Rever: [A ordem das folhas de estilos decide os conflitos](../05-acessibilidade-e-frameworks-de-css.md#a-ordem-das-folhas-de-estilos-decide-os-conflitos) e [A especificidade: o seletor mais preciso ganha](../03-css-e-flexbox.md#a-especificidade-o-seletor-mais-preciso-ganha).
 
 ## Desafios
 
-1. No Windows, liga o Narrador, o leitor de ecrã do sistema, com Ctrl, a tecla do Windows e Enter, e usa auscultadores. No macOS, o leitor de ecrã é o VoiceOver, que se liga com Cmd e F5. Abre a página dos ensaios do exercício 4, a corrigida, e percorre as ligações com Tab. Escreve no `respostas.md` o que o leitor de ecrã diz na ligação "Início" e na ligação "Ensaios", e a diferença entre as duas. No fim, desliga o leitor de ecrã com o mesmo atalho.
-2. Liga o servidor local na pasta `banda-da-escola-ensaios` e analisa com o Lighthouse a página dos ensaios, antes e depois das tuas correções. Para teres a versão de antes, copia outra vez os dois ficheiros do enunciado, com os nomes `ensaios-antes.html` e `estilos-antes.css`. No `ensaios-antes.html`, muda o `href` da folha de estilos para `estilos-antes.css`. Escreve no `respostas.md` quais dos cinco problemas o Lighthouse encontrou e quais não, e porquê.
+1. No Windows, liga o Narrador, o leitor de ecrã do sistema, com Ctrl, a tecla do Windows e Enter, e usa auscultadores. No macOS, o leitor de ecrã é o VoiceOver, que se liga com Cmd e F5, em alguns teclados também com a tecla Fn. Abre a página dos diretos, já corrigida, e percorre as ligações com Tab. Escreve no `respostas.md` o que o leitor de ecrã diz em "Clips" e em "Diretos", no menu, e a diferença entre as duas. No fim, desliga o leitor de ecrã com o mesmo atalho.
+2. Analisa com o Lighthouse a página dos diretos, antes e depois das tuas correções. Para teres a versão de antes, copia outra vez a pasta do canal, com o nome `canal-antes`, e serve-a na porta 8002. Escreve no `respostas.md` quais dos cinco problemas do exercício 9 o Lighthouse encontrou e quais não, e porquê.
 
 ## Critérios de conclusão
 
-- O `respostas.md` tem as respostas aos exercícios 1, 2, 3 e 6, com o número do exercício e a letra da alínea.
-- O problema do exercício 3 está registado com as quatro linhas.
-- A página dos ensaios passa nas oito verificações, e o comentário no fim lista os cinco problemas.
-- A página dos músicos com o Bootstrap tem 1, 3 e 4 colunas a 320, 768 e 1280 píxeis, sem CSS teu.
-- O comentário do exercício 5 diz as classes e a partir de que largura vale cada uma.
+- O `respostas.md` tem as respostas dos exercícios 2, 4, 5, 6, 7, 8 e 13, com o número e a letra da alínea.
+- O penso tem nome nas duas páginas, e o menu diz em que página se está.
+- As imagens da página dos clips têm o `alt` certo.
+- A página dos diretos passa nas oito verificações, e o comentário no fim tem os cinco problemas.
+- As duas listas do `clips-bootstrap.html` cumprem as tabelas dos exercícios 10 e 11, e a página tem as cores do canal.
+- A tua cópia da pasta do canal está entregue, como o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)
