@@ -2,7 +2,7 @@
 
 # Consulta rápida de HTML
 
-Aqui tens o esqueleto de uma página e as etiquetas de HTML que mais vais usar, cada uma com um exemplo.
+Aqui tens o esqueleto de uma página e as etiquetas de HTML que mais vais usar, cada uma com um exemplo. Os exemplos são de uma tier list das comidas do Minecraft, do nível S, o melhor, ao D, o pior.
 
 ## O esqueleto de uma página
 
@@ -50,8 +50,8 @@ Cria um título. O `<h1>` é o título principal da página, e os outros são su
 Exemplo:
 
 ```html
-<h1>Inventário da sala</h1>
-<h2>Material em falta</h2>
+<h1>Tier list das comidas</h1>
+<h2>O nível S</h2>
 ```
 
 ### `<p>`
@@ -71,7 +71,7 @@ Marca um texto como importante. Aparece em negrito.
 Exemplo:
 
 ```html
-<p>O caderno está <strong>esgotado</strong>.</p>
+<p>Há uma batata que é <strong>venenosa</strong>.</p>
 ```
 
 ### `<em>`
@@ -81,7 +81,7 @@ Dá ênfase a um texto. Aparece em itálico.
 Exemplo:
 
 ```html
-<p>A loja abre <em>só</em> de manhã.</p>
+<p>A carne podre come-se <em>só</em> em último caso.</p>
 ```
 
 ### `<br>`
@@ -91,7 +91,7 @@ Muda de linha dentro de um parágrafo. Não tem etiqueta de fecho.
 Exemplo:
 
 ```html
-<p>Rua Direita, 10<br>Lisboa</p>
+<p>Bolachas:<br>dois trigos e um cacau</p>
 ```
 
 ### `<hr>`
@@ -116,8 +116,8 @@ Exemplo:
 
 ```html
 <ul>
-  <li>Caderno</li>
-  <li>Caneta</li>
+  <li>Maçã</li>
+  <li>Pão</li>
 </ul>
 ```
 
@@ -129,8 +129,8 @@ Exemplo:
 
 ```html
 <ol>
-  <li>Abre o ficheiro.</li>
-  <li>Guarda as alterações.</li>
+  <li>Junta dois trigos e um cacau.</li>
+  <li>Tira as oito bolachas.</li>
 </ol>
 ```
 
@@ -141,7 +141,7 @@ Cria um item de uma lista. Vai sempre dentro de um `<ul>` ou de um `<ol>`.
 Exemplo:
 
 ```html
-<li>Caderno</li>
+<li>Maçã</li>
 ```
 
 ## Ligações e imagens
@@ -153,13 +153,13 @@ Cria uma ligação para outra página ou outro sítio. O texto entre as etiqueta
 Exemplo:
 
 ```html
-<a href="contactos.html">Contactos</a>
+<a href="comidas.html">As comidas</a>
 <a href="https://www.example.com">Um sítio de exemplo</a>
 ```
 
 Atributos:
 
-- `href`: o endereço para onde a ligação leva. Pode ser um caminho relativo, como `contactos.html`, ou um endereço completo, como `https://www.example.com`. Com um cardinal, como `#precos`, salta para o elemento da mesma página que tem `id="precos"`.
+- `href`: o endereço para onde a ligação leva. Pode ser um caminho relativo, como `comidas.html`, ou um endereço completo, como `https://www.example.com`. Com um cardinal, como `#nivel-d`, salta para o elemento da mesma página que tem `id="nivel-d"`.
 - `target`: onde a ligação abre. Com `target="_blank"`, abre num separador novo. Não o uses por hábito: quem lê é que decide se quer um separador novo.
 
 ### `<img>`
@@ -169,7 +169,7 @@ Mostra uma imagem. Não tem etiqueta de fecho.
 Exemplo:
 
 ```html
-<img src="imagens/caderno.png" alt="Caderno azul de capa dura" width="300" height="200">
+<img src="imagens/bolacha.png" alt="Bolacha com pepitas de chocolate" width="300" height="200">
 ```
 
 Atributos:
@@ -186,8 +186,8 @@ Exemplo:
 
 ```html
 <figure>
-  <img src="imagens/caderno.png" alt="Caderno azul de capa dura" width="300" height="200">
-  <figcaption>O caderno que a sala recebeu este ano.</figcaption>
+  <img src="imagens/bolacha.png" alt="Bolacha com pepitas de chocolate" width="300" height="200">
+  <figcaption>A última do nível C: sabe bem, mas enche pouco.</figcaption>
 </figure>
 ```
 
@@ -200,7 +200,7 @@ Cria um botão, que faz uma ação na própria página, como enviar um formulár
 Exemplo:
 
 ```html
-<button>Mostrar o material em falta</button>
+<button>Mostrar o nível D</button>
 ```
 
 ## A estrutura da página
@@ -213,8 +213,8 @@ Exemplo:
 
 ```html
 <div class="aviso">
-  <p><strong>Material em falta</strong></p>
-  <p>Faltam 3 canetas.</p>
+  <p><strong>Lista por acabar</strong></p>
+  <p>Faltam 3 comidas.</p>
 </div>
 ```
 
@@ -232,7 +232,7 @@ Exemplo:
 
 ```html
 <header>
-  <p>Inventário da sala</p>
+  <p>Tier list das comidas</p>
 </header>
 ```
 
@@ -246,7 +246,7 @@ Exemplo:
 <nav>
   <ul>
     <li><a href="index.html">Início</a></li>
-    <li><a href="material.html">Material</a></li>
+    <li><a href="comidas.html">As comidas</a></li>
   </ul>
 </nav>
 ```
@@ -259,8 +259,8 @@ Exemplo:
 
 ```html
 <main>
-  <h1>Material da sala</h1>
-  <p>A sala tem 12 cadernos.</p>
+  <h1>As comidas</h1>
+  <p>A lista já tem 12 comidas.</p>
 </main>
 ```
 
@@ -272,21 +272,21 @@ Exemplo:
 
 ```html
 <section>
-  <h2>Material em falta</h2>
-  <p>Faltam 3 canetas.</p>
+  <h2>O nível S</h2>
+  <p>As comidas que enchem mais.</p>
 </section>
 ```
 
 ### `<article>`
 
-Cria um conteúdo que faz sentido sozinho, como o cartão de um produto.
+Cria um conteúdo que faz sentido sozinho, como o cartão de uma comida.
 
 Exemplo:
 
 ```html
 <article>
-  <h3>Caderno A01</h3>
-  <p>Caderno azul de capa dura. Restam 6 unidades.</p>
+  <h3>Bife</h3>
+  <p>Assado, enche 8 pontos da barra da fome.</p>
 </article>
 ```
 
@@ -298,7 +298,7 @@ Exemplo:
 
 ```html
 <aside>
-  <p>Dica: as canetas estão na gaveta de cima.</p>
+  <p>Dica: com dois trigos e um cacau fazem-se oito bolachas.</p>
 </aside>
 ```
 
@@ -310,7 +310,7 @@ Exemplo:
 
 ```html
 <footer>
-  <p>Inventário da sala, 2026/2027</p>
+  <p>Tier list das comidas, 2026/2027</p>
 </footer>
 ```
 
@@ -324,19 +324,19 @@ Exemplo:
 
 ```html
 <table>
-  <caption>Material da sala</caption>
+  <caption>Quanto enche cada comida</caption>
   <thead>
     <tr>
-      <th scope="col">Código</th>
-      <th scope="col">Nome</th>
-      <th scope="col">Quantidade</th>
+      <th scope="col">Comida</th>
+      <th scope="col">Nível</th>
+      <th scope="col">Pontos que enche</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th scope="row">A01</th>
-      <td>Caderno</td>
-      <td>6</td>
+      <th scope="row">Bife assado</th>
+      <td>S</td>
+      <td>8</td>
     </tr>
   </tbody>
 </table>
@@ -349,7 +349,7 @@ Dá um nome à tabela. Vai logo a seguir à etiqueta de abertura `<table>`. O le
 Exemplo:
 
 ```html
-<caption>Material da sala</caption>
+<caption>Quanto enche cada comida</caption>
 ```
 
 ### `<thead>`
@@ -361,8 +361,8 @@ Exemplo:
 ```html
 <thead>
   <tr>
-    <th scope="col">Código</th>
-    <th scope="col">Nome</th>
+    <th scope="col">Comida</th>
+    <th scope="col">Nível</th>
   </tr>
 </thead>
 ```
@@ -376,8 +376,8 @@ Exemplo:
 ```html
 <tbody>
   <tr>
-    <th scope="row">A01</th>
-    <td>Caderno</td>
+    <th scope="row">Bife assado</th>
+    <td>S</td>
   </tr>
 </tbody>
 ```
@@ -390,8 +390,8 @@ Exemplo:
 
 ```html
 <tr>
-  <th scope="row">A01</th>
-  <td>Caderno</td>
+  <th scope="row">Pão</th>
+  <td>A</td>
 </tr>
 ```
 
@@ -402,7 +402,7 @@ Cria uma célula de cabeçalho. Aparece em negrito e centrada.
 Exemplo:
 
 ```html
-<th scope="col">Nome</th>
+<th scope="col">Nível</th>
 ```
 
 Atributos:
@@ -416,7 +416,7 @@ Cria uma célula de dados.
 Exemplo:
 
 ```html
-<td>Caderno</td>
+<td>S</td>
 ```
 
 ![Rodapé](../imagens/rodape.png)

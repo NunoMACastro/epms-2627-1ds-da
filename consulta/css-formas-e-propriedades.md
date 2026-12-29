@@ -2,7 +2,7 @@
 
 # Consulta rápida de CSS
 
-Aqui tens as três formas de pôr CSS numa página e como se escreve uma regra. A seguir vêm as propriedades que mais vais usar, com o que fazem e um exemplo de cada uma.
+Aqui tens as três formas de pôr CSS numa página e como se escreve uma regra. A seguir vêm as propriedades que mais vais usar, com o que fazem e um exemplo de cada uma. Os exemplos com texto são de uma tier list das comidas do Minecraft, do nível S, o melhor, ao D, o pior.
 
 ## Como se escreve uma regra
 
@@ -32,7 +32,7 @@ O CSS vai dentro da etiqueta de abertura, no atributo `style`. Só muda aquele e
 Exemplo:
 
 ```html
-<p style="color: #b00020; font-weight: bold;">Esgotado</p>
+<p style="color: #b00020; font-weight: bold;">Batata venenosa</p>
 ```
 
 Serve para experimentar depressa. Numa página a sério, evita-o: o mesmo estilo tem de se repetir em cada elemento, e mudar uma cor obriga a mudá-la em todos.
@@ -46,7 +46,7 @@ Exemplo:
 ```html
 <head>
   <meta charset="utf-8">
-  <title>Inventário da sala</title>
+  <title>Tier list das comidas</title>
   <style>
     p {
       color: #1f4e8c;
@@ -64,7 +64,7 @@ Exemplo, no `index.html`:
 ```html
 <head>
   <meta charset="utf-8">
-  <title>Inventário da sala</title>
+  <title>Tier list das comidas</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 ```
@@ -123,7 +123,7 @@ As cores escrevem-se de três maneiras:
 | Hexadecimal | `#1f4e8c` | Um `#` e três pares de símbolos, para o vermelho, o verde e o azul, de `00` a `ff` |
 | `rgb()` | `rgb(31, 78, 140)` | As mesmas três cores, de 0 a 255 |
 
-As medidas levam sempre a unidade, colada ao número:
+As medidas levam a unidade colada ao número, menos o `0`:
 
 | Unidade | O que vale | Exemplo |
 | --- | --- | --- |
@@ -664,10 +664,10 @@ Exemplo, no HTML:
 
 ```html
 <div class="grelha">
-  <div class="caixa">Caderno</div>
-  <div class="caixa">Caneta</div>
-  <div class="caixa">Borracha</div>
-  <div class="caixa">Régua</div>
+  <div class="caixa">Bife</div>
+  <div class="caixa">Pão</div>
+  <div class="caixa">Maçã</div>
+  <div class="caixa">Bolacha</div>
 </div>
 ```
 
@@ -686,7 +686,7 @@ No CSS:
 }
 ```
 
-Ficam duas colunas com a mesma largura. O caderno e a caneta ficam na primeira linha; a borracha e a régua, na segunda.
+Ficam duas colunas com a mesma largura. O bife e o pão ficam na primeira linha; a maçã e a bolacha, na segunda.
 
 O browser cria as linhas necessárias à medida que entram mais elementos. O `gap` deixa `1rem` entre as linhas e entre as colunas.
 
@@ -873,8 +873,8 @@ No HTML:
 
 ```html
 <div class="cartao">
-  <p class="selo">Novo</p>
-  <p>Caderno azul de capa dura.</p>
+  <p class="selo">S</p>
+  <p>Bife assado: enche 8 pontos da barra da fome.</p>
 </div>
 ```
 
