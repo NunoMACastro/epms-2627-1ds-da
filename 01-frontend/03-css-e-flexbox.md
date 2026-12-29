@@ -2,7 +2,7 @@
 
 # CSS e Flexbox
 
-Neste guia aprendes a dar aspeto às tuas páginas com CSS, sem mudar o que o HTML diz. Vês como se escreve uma regra, como se escolhem os elementos e qual ganha quando duas regras discordam. Depois arrumas caixas lado a lado com o Flexbox e pões uma caixa num sítio exato com o `position`. O exemplo é a Estante Digital, que ganha uma folha de estilos passo a passo.
+Neste guia aprendes a dar aspeto às tuas páginas com CSS, sem mudar o que o HTML diz. Vês como se escreve uma regra, como se escolhem os elementos e qual ganha quando duas regras discordam. Depois arrumas caixas lado a lado com o Flexbox e pões uma caixa num sítio exato com o `position`. No exemplo, uma página sobre os mobs do Minecraft, as criaturas do jogo, ganha céu, terra e cartões.
 
 Usa o que viste nos guias anteriores. Rever: [Três linguagens, três trabalhos](01-web-e-planeamento.md#três-linguagens-três-trabalhos), [As ferramentas do programador](01-web-e-planeamento.md#as-ferramentas-do-programador) e [Atributos](02-html-e-semantica.md#atributos). Para praticar: [laboratório](laboratorios/03-css-e-flexbox-laboratorio.md) e [ficha de exercícios](exercicios/03-css-e-flexbox-exercicios.md).
 
@@ -16,45 +16,43 @@ Usa o que viste nos guias anteriores. Rever: [Três linguagens, três trabalhos]
 6. [Parte 6: Arrumar com o Flexbox](#parte-6-arrumar-com-o-flexbox)
 7. [Parte 7: Tirar uma caixa do sítio com o position](#parte-7-tirar-uma-caixa-do-sítio-com-o-position)
 8. [Parte 8: Estados e acessibilidade](#parte-8-estados-e-acessibilidade)
-9. [Exemplo guiado: a Estante Digital com CSS](#exemplo-guiado-a-estante-digital-com-css)
+9. [Exemplo guiado: o Sobrevive à Noite com CSS](#exemplo-guiado-o-sobrevive-à-noite-com-css)
 
 ## Parte 1: Uma folha de estilos
 
 ### Uma regra de CSS: seletor, propriedade e valor
 
-As páginas da Estante Digital têm a estrutura certa, mas o aspeto é o que o browser dá a todas. O texto é preto sobre fundo branco, os títulos são grandes e as ligações são azuis. Para pôr o título principal em azul-escuro, escreve-se uma **regra** de CSS:
+O Sobrevive à Noite diz que mobs podes encontrar na primeira noite de um mundo de Minecraft. Só com HTML, é texto preto em fundo branco, igual a qualquer outra página. Para pôr a terra do jogo no fundo, escreve-se uma **regra** de CSS:
 
 ```css
-h1 {
-  color: #1f4e8c;
+body {
+  background-color: #7a5230;
 }
 ```
 
-A regra diz "em todos os elementos `h1`, a cor do texto é `#1f4e8c`", um azul-escuro. O **seletor**, antes das chavetas, diz a que elementos a regra se aplica: aqui, a todos os `h1`. Entre as chavetas vêm as declarações. Cada declaração tem uma propriedade, o que se muda, e um valor, como fica. Em `color: #1f4e8c;`, a propriedade é `color`, a cor do texto, e o valor é `#1f4e8c`.
+A regra diz "no `body`, a cor do fundo é `#7a5230`", um castanho. O **seletor**, antes das chavetas, diz a que elementos a regra se aplica. Entre as chavetas vêm as declarações. Cada declaração tem uma propriedade, o que se muda, e um valor, como fica. Aqui, a propriedade é `background-color`, a cor do fundo, e o valor é `#7a5230`.
 
-Uma regra pode ter várias declarações, uma por linha:
+Uma regra pode ter várias declarações, uma por linha, e um comentário entre `/*` e `*/`, que o browser ignora:
 
 ```css
-h1 {
-  color: #1f4e8c;
-  line-height: 1.2;
+/* A terra do jogo, com o texto a branco. */
+body {
+  color: #ffffff;
+  background-color: #7a5230;
 }
 ```
 
-A forma tem de ser exata. Depois da propriedade vêm dois pontos, e cada declaração acaba num ponto e vírgula. As chavetas abrem-se e fecham-se sempre aos pares. Um ponto e vírgula esquecido estraga essa declaração e a seguinte, que o browser lê como uma só. A página não mostra erro nenhum: o browser ignora o que não percebe e continua.
+A forma tem de ser exata. Depois da propriedade vêm dois pontos, e cada declaração acaba num ponto e vírgula. As chavetas abrem-se e fecham-se sempre aos pares. Quando alguma coisa falha, a página não mostra erro nenhum: o browser ignora o que não percebe e continua.
 
-Os comentários de CSS escrevem-se entre `/*` e `*/`, e o browser ignora-os:
-
-```css
-/* Os títulos principais na cor do site. */
-h1 {
-  color: #1f4e8c;
-}
-```
+| O que escreveste | O que o browser faz |
+| --- | --- |
+| `colour: #ffffff;` | Não conhece a propriedade, e ignora essa declaração |
+| `color: branco;` | Não percebe o valor, porque os nomes das cores são em inglês, e ignora essa declaração |
+| `color: #ffffff` sem o `;`, com outra declaração por baixo | Lê as duas como uma só, e perdes também a que está certa. É o erro que mais engana |
 
 ### A folha de estilos externa
 
-As regras escrevem-se num ficheiro só delas, com a extensão `.css`, a **folha de estilos**. Nas aulas chama-se `estilos.css` e fica na pasta do site, ao lado das páginas. Cada página liga-se à folha com um elemento `link`, dentro do `head`, a seguir ao `title`:
+As regras escrevem-se num ficheiro só delas, com a extensão `.css`: a folha de estilos. Nas aulas chama-se `estilos.css` e fica na pasta do site, ao lado das páginas. Cada página liga-se à folha com um elemento `link`, dentro do `head`, a seguir ao `title`:
 
 ```html
 <link rel="stylesheet" href="estilos.css">
@@ -62,51 +60,56 @@ As regras escrevem-se num ficheiro só delas, com a extensão `.css`, a **folha 
 
 O `rel="stylesheet"` diz que o ficheiro é uma folha de estilos, e o `href` é o caminho para ele, como o de uma ligação. O `link` é um elemento vazio, como o `img`, sem etiqueta de fecho.
 
-As três páginas da Estante Digital ligam-se ao mesmo `estilos.css`. Mudar a cor dos títulos no ficheiro muda-a nas três páginas de uma vez. E o HTML continua a dizer só o que cada pedaço é: o aspeto está todo noutro ficheiro.
+Neste tema, o Sobrevive à Noite tem duas páginas, e as duas ligam-se ao mesmo `estilos.css`. Mudar a cor do fundo nesse ficheiro muda-a nas duas de uma vez.
+
+O erro típico é ligar a folha só na página inicial. A outra página abre sem aspeto nenhum, porque cada página precisa do seu `link`.
 
 <details>
 <summary>Para ires mais longe: o CSS dentro do HTML</summary>
 
-O CSS também se pode escrever dentro de uma página, num elemento `style` dentro do `head`, ou no atributo `style` de um elemento, como `<h1 style="color: #1f4e8c">`. Vais encontrar as duas formas em código de outras pessoas. Têm um problema: o estilo fica preso àquela página ou àquele elemento, e para mudar o site inteiro tens de procurar em todos os ficheiros. Nas aulas, o CSS vai sempre na folha de estilos externa.
+O CSS também se pode escrever dentro de uma página, num elemento `style` dentro do `head`, ou no atributo `style` de um elemento, como `<h1 style="color: #7a5230">`. Vais encontrar as duas formas em código de outras pessoas. Têm um problema: o estilo fica preso àquela página ou àquele elemento, e para mudar o site inteiro tens de procurar em todos os ficheiros. Nas aulas, o CSS vai sempre na folha de estilos externa.
 
 </details>
 
 ### O browser já tem estilos
 
-Sem nenhuma folha de estilos, um `h1` já aparece grande e a negrito, e uma ligação aparece azul e sublinhada. Uma lista tem bolinhas e um recuo à esquerda. Quem decide isto?
+Sem nenhuma folha de estilos, um `h1` já aparece grande e a negrito, e uma ligação aparece azul e sublinhada. Uma lista tem bolinhas e um recuo à esquerda. Ninguém escreveu isso na página.
 
-O próprio browser. Cada browser tem uma folha de estilos dele, com o aspeto por omissão de cada elemento. São os **estilos do browser**. As tuas regras juntam-se a eles e mudam só o que disserem. O que não disseres fica como o browser decidiu.
+Cada browser tem uma folha de estilos dele, com o aspeto de partida de cada elemento. São os **estilos do browser**. As tuas regras juntam-se a eles e mudam só o que disserem. Quando uma regra tua e uma do browser dão valores diferentes à mesma propriedade, ganha sempre a tua.
 
-Quando uma regra tua e uma regra do browser dão valores diferentes à mesma propriedade, ganha sempre a tua. Alguns estilos do browser vão incomodar-te. O `body` tem uma margem de 8 píxeis à volta, e por isso o conteúdo nunca toca nos lados da janela. As listas `ul` têm um recuo à esquerda, onde ficam as bolinhas. Quando não os quiseres, tira-los com uma regra tua:
+Alguns estilos do browser vão incomodar-te:
 
-```css
-body {
-  margin: 0;
-}
-```
+| Elemento | O que o browser lhe dá | Como se tira |
+| --- | --- | --- |
+| `body` | Uma margem de 8 píxeis à volta | `margin: 0;` |
+| `p`, `h1`, `h2` e `h3` | Uma margem em cima e em baixo | `margin: 0;` |
+| `ul` e `ol` | Uma margem em cima e em baixo, um recuo à esquerda e as bolinhas ou os números | `margin: 0;`, `padding: 0;` e `list-style: none;` |
 
-Com esta regra, o conteúdo da página encosta aos lados da janela.
+Quando aparece um espaço que não escreveste, a causa costuma estar aqui. A faixa branca à volta da página é a margem do `body`, e quem a deu foi o browser.
 
 ## Parte 2: Escolher os elementos
 
 ### O seletor de elemento
 
-O seletor mais simples é o nome de um elemento, como o `h1` da secção anterior. Aplica-se a todos os elementos desse tipo, em todas as páginas que usam a folha de estilos.
+O seletor mais simples é o nome de um elemento, como o `body` da secção anterior. Aplica-se a todos os elementos desse tipo, em todas as páginas que usam a folha de estilos.
 
-Para dar as mesmas declarações a vários tipos de elementos, separam-se os seletores com vírgulas:
+Para dar as mesmas declarações a vários tipos de elementos, separam-se os seletores com vírgulas, um por linha:
 
 ```css
-h1,
-h2 {
-  color: #1f4e8c;
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
 }
 ```
 
-Esta regra põe na mesma cor todos os `h1` e todos os `h2`. Escreve cada seletor do grupo na sua linha, para se lerem bem.
+Esta regra tira a margem a todos os `h2` e a todos os `h3`, e aproxima-lhes as linhas.
+
+Um seletor de elemento apanha sempre mais do que estás a ver. Uma regra para o `p`, escrita a pensar nas dicas dos mobs, muda também os parágrafos do cabeçalho e do rodapé.
 
 ### O seletor de classe
 
-Na página inicial da Estante Digital há três listas de recursos, e cada recurso vai ser um cartão. Na página do livro há outras listas, que não são de cartões. Um seletor `ul` apanhava todas. É preciso dar um nome às listas de cartões.
+O Sobrevive à Noite tem três listas: o menu, os mobs e os passos antes de escurecer. Os mobs vão ser cartões, e as outras listas não. Um seletor `ul` apanhava também o menu. É preciso dar um nome à lista dos mobs.
 
 Esse nome é uma **classe**, que se escreve no HTML com o atributo `class`:
 
@@ -119,16 +122,19 @@ No CSS, o seletor de classe é o nome da classe com um ponto à frente:
 ```css
 .cartoes {
   padding: 0;
+  list-style: none;
 }
 ```
 
-A regra aplica-se a todos os elementos com a classe `cartoes`, e só a esses. As outras listas não mudam.
+A regra aplica-se a todos os elementos com a classe `cartoes`, e só a esses. As outras duas listas não mudam.
 
-A classe não muda o que o elemento é: o `ul` continua a ser uma lista, para o browser e para um leitor de ecrã. É só um nome para o CSS o encontrar. Os nomes das classes seguem as regras dos nomes de ficheiros: minúsculas, sem espaços e sem acentos, com hífenes entre as palavras. Escolhe um nome que diga o que o elemento é, como `cartoes`. Não escolhas o aspeto que tem hoje, como `caixa-azul`, porque o aspeto pode mudar. No HTML, o nome escreve-se sem o ponto.
+A classe não muda o que o elemento é. O `ul` continua a ser uma lista, para o browser e para um leitor de ecrã. Uma classe pode estar em vários elementos, e um elemento pode ter várias, separadas por espaços, como `class="painel largo"`.
+
+Os nomes das classes escrevem-se em minúsculas, sem espaços e sem acentos, com hífenes entre as palavras. Escolhe um nome que diga o que o elemento é, como `cartoes`. Um nome como `caixa-cinzenta` fica errado no dia em que mudares a cor.
 
 ### O seletor descendente
 
-O menu da Estante Digital é um `ul` dentro do `nav`. Para mudar só essa lista, sem lhe dar uma classe, escreve-se o seletor do pai, um espaço e o seletor do filho:
+O menu é um `ul` dentro do `nav`. Para mudar só essa lista, sem lhe dar uma classe, escreve-se o seletor do pai, um espaço e o seletor do filho:
 
 ```css
 nav ul {
@@ -136,9 +142,18 @@ nav ul {
 }
 ```
 
-O espaço quer dizer "dentro de": esta regra aplica-se aos `ul` que estão dentro de um `nav`, mesmo com outros elementos pelo meio. Chama-se **seletor descendente**. Tira as bolinhas ao menu, e as outras listas ficam com elas.
+O espaço quer dizer "dentro de". Esta regra aplica-se aos `ul` que estão dentro de um `nav`, mesmo com outros elementos pelo meio. Chama-se **seletor descendente**.
 
-O mesmo serve com classes. O seletor `.cartoes li` apanha os `li` que estão dentro de um elemento com a classe `cartoes`, ou seja, cada cartão. E `header a` apanha as ligações do cabeçalho, sem tocar nas do conteúdo principal.
+O mesmo serve com classes. Estes são os quatro que mais vais usar no Sobrevive à Noite:
+
+| Seletor | O que apanha |
+| --- | --- |
+| `nav ul` | A lista do menu |
+| `header a` | As ligações do cabeçalho, e não as do conteúdo |
+| `.cartoes li` | Cada cartão de mob |
+| `.cartoes p` | Os parágrafos que estão dentro dos cartões |
+
+O `li.cartoes`, sem espaço, procura um `li` que tenha ele próprio a classe `cartoes`. No Sobrevive à Noite, quem tem a classe é o `ul`, e por isso essa regra não apanhava nada.
 
 <details>
 <summary>Para ires mais longe: o seletor de id</summary>
@@ -151,20 +166,27 @@ Um elemento com o atributo `id="horario"` pode ser escolhido no CSS com `#horari
 
 ### A herança
 
-Numa só regra, a cor do texto do `body` passa a cinzento-escuro, e todo o texto da página muda: parágrafos, listas, títulos e rodapé.
+Uma só regra no `header` põe o texto dele a branco, e os parágrafos lá dentro mudam sem ninguém os escolher:
 
 ```css
-body {
-  color: #222222;
+header {
+  color: #ffffff;
+  background-color: #1f1d2b;
 }
 ```
 
-Isto acontece por **herança**: algumas propriedades passam do pai para os filhos, e dos filhos para os filhos deles. Um `p` dentro do `main` dentro do `body` herda a cor do `body`, a não ser que uma regra lhe dê outra. As propriedades do texto herdam-se: a cor, o tipo de letra, o tamanho da letra e a altura da linha. As propriedades da caixa não se herdam: as margens, o espaço interior, as bordas e o fundo.
+Isto acontece por **herança**: algumas propriedades passam do pai para os filhos, e dos filhos para os filhos deles. Um elemento herda o valor do pai, a não ser que uma regra lhe dê outro.
 
-As ligações são a exceção que mais engana. Uma regra para o elemento, mesmo uma dos estilos do browser, ganha sempre à herança. E os estilos do browser dão ao `a` uma cor própria, o azul. Num cabeçalho com o texto branco, a árvore fica assim:
+| Herdam-se | Não se herdam |
+| --- | --- |
+| A cor do texto, `color` | O fundo, `background-color` |
+| O tipo e o tamanho da letra | As margens e o espaço interior |
+| A altura da linha, `line-height` | As bordas e a largura |
+
+As ligações são a exceção que mais engana. Os estilos do browser dão ao `a` uma cor própria, o azul. Uma regra para o elemento, mesmo uma do browser, ganha sempre à herança:
 
 ```text
-body          color: #222222, da tua regra
+body          color: #1f1d2b, da tua regra
 └── header    color: #ffffff, da tua regra
     └── nav           herda o branco
         └── ul        herda o branco
@@ -172,7 +194,7 @@ body          color: #222222, da tua regra
                 └── a     azul, da regra do browser para o a
 ```
 
-O texto do cabeçalho fica branco, mas a ligação fica azul, porque a regra do browser para o `a` ganha ao branco herdado. Para a pôr branca, precisas de uma regra tua para as ligações do cabeçalho, como `header a`.
+O texto do cabeçalho fica branco, mas as ligações ficam azuis sobre o fundo escuro. Para as pôr brancas, precisas de uma regra tua para elas, como `header a`.
 
 ### A ordem no ficheiro: a última regra ganha
 
@@ -180,7 +202,8 @@ O texto do cabeçalho fica branco, mas a ligação fica azul, porque a regra do 
 
 ```css
 p {
-  color: #222222;
+  color: #1f1d2b;
+  margin: 0;
 }
 
 p {
@@ -190,17 +213,19 @@ p {
 
 Os parágrafos ficam com `#555555`, o cinzento mais claro. Quando duas regras com o mesmo seletor discordam, ganha a que vem depois no ficheiro.
 
-A ordem só decide a propriedade em que as regras discordam. Se a segunda regra mudasse só a cor, e a primeira desse também o tamanho da letra, o tamanho continuava a vir da primeira.
+A ordem só decide a propriedade em que as regras discordam. A segunda regra não fala da margem, e por isso o `margin: 0` da primeira continua a valer.
+
+A mesma regra vale dentro de um só bloco. Quando duas linhas da mesma regra dão valor à mesma coisa, fica a de baixo.
 
 Por isso, uma folha de estilos escreve-se do geral para o particular. Primeiro vem o `body`, depois os títulos e as zonas da página, e no fim os casos especiais, que precisam de ganhar.
 
 ### A especificidade: o seletor mais preciso ganha
 
-A ordem não é tudo. Nesta folha, os cartões ficam com o espaço interior de `1rem`, apesar de a regra do `li` vir depois:
+A ordem não é tudo. Nesta folha, os cartões ficam com 16 píxeis de espaço interior, apesar de a regra do `li` vir depois:
 
 ```css
 .cartoes li {
-  padding: 1rem;
+  padding: 16px;
 }
 
 li {
@@ -208,18 +233,16 @@ li {
 }
 ```
 
-O seletor `.cartoes li` é mais preciso do que `li`: não diz "todos os `li`", diz "os `li` das listas de cartões". A precisão de um seletor chama-se **especificidade**, e entre as tuas regras ganha sempre a mais específica, esteja onde estiver no ficheiro.
+O seletor `.cartoes li` é mais preciso do que `li`: não diz "todos os `li`", diz "os `li` da lista de cartões". A precisão de um seletor chama-se **especificidade**. Entre as tuas regras, ganha sempre a mais específica, esteja onde estiver no ficheiro.
 
 Para comparar dois seletores, conta primeiro as classes, e ganha o que tiver mais. Se empatarem, conta os nomes de elementos. Se empatarem outra vez, decide a ordem no ficheiro.
 
-| Seletor | Classes | Elementos |
-| --- | ---: | ---: |
-| `li` | 0 | 1 |
-| `section ul` | 0 | 2 |
-| `.cartoes` | 1 | 0 |
-| `.cartoes li` | 1 | 1 |
-
-Os seletores `section ul` e `.cartoes` apanham as mesmas listas da página inicial. Se discordarem, ganha `.cartoes`, porque uma classe vale mais do que qualquer número de elementos.
+| Regra A | Regra B, mais abaixo no ficheiro | Ganha | Porquê |
+| --- | --- | --- | --- |
+| `li` | `li` | B | Empatam em tudo, e decide a ordem |
+| `.cartoes li` | `li` | A | Uma classe contra nenhuma |
+| `header a` | `a` | A | Nenhuma classe, mas dois elementos contra um |
+| `main ul` | `.cartoes` | B | Uma classe vale mais do que qualquer número de elementos |
 
 A forma como o browser escolhe, entre várias regras, a que dá o valor a uma propriedade chama-se **cascata**. O diagrama mostra as perguntas, pela ordem em que o browser as faz:
 
@@ -247,15 +270,45 @@ Uma declaração com `!important` no fim, como `color: red !important;`, ganha a
 
 ### O inspetor mostra a regra que ganhou
 
-Quando uma regra não faz o que esperavas, não adivinhes: pergunta ao browser. Nas ferramentas do programador, no separador Elements, carrega no elemento que te interessa. Ao lado da árvore, o separador Styles mostra todas as regras que o apanham, da que ganha, em cima, para as que perdem, em baixo.
+Quando uma regra não faz o que esperavas, não adivinhes: pergunta ao browser. O inspetor são os separadores Elements e Styles das ferramentas do programador. No Elements, carrega no elemento que te interessa. Ao lado da árvore, o Styles mostra todas as regras que o apanham. A que ganha está em cima, e as que perdem em baixo.
 
-Uma declaração que perdeu aparece riscada. Ao lado de cada regra, à direita, está o ficheiro e a linha de onde vem, como `estilos.css:67`. As regras marcadas `user agent stylesheet` são os estilos do browser. Mais abaixo, com o título `Inherited from`, estão as propriedades herdadas de cada elemento à volta: o pai, o pai do pai, e assim por diante.
+| O que vês no Styles | O que quer dizer |
+| --- | --- |
+| Uma declaração riscada | Perdeu para outra regra, que está mais acima. Torna o teu seletor mais específico, ou junta a declaração à regra que ganhou |
+| Riscada, com um triângulo amarelo | O browser não a percebeu, e ignorou-a |
+| `estilos.css:67`, à direita | O ficheiro e a linha da regra |
+| `user agent stylesheet` | Uma regra dos estilos do browser |
+| `Inherited from header` | O que vem a seguir foi herdado do `header` |
+| A tua regra não aparece | O seletor não apanha este elemento |
 
 O separador Computed, ao lado do Styles, mostra o valor final de cada propriedade, o que ficou depois de todas as decisões. Carregando na seta ao lado de um valor, vês a regra de onde ele veio.
 
-No separador Styles também podes mudar um valor, ou desligar uma declaração com a caixa que aparece ao lado dela quando passas o rato. O efeito vê-se logo. Experimenta à vontade: mudas a cópia da folha de estilos que o browser tem na memória, e não o ficheiro. Ao recarregar a página, tudo volta ao que estava, como acontece com o DOM. Rever: [Mudar o DOM não muda o ficheiro](01-web-e-planeamento.md#mudar-o-dom-não-muda-o-ficheiro). Quando encontrares o valor certo, escreve-o no `estilos.css`.
+No separador Styles também podes mudar um valor, ou desligar uma declaração com a caixa que aparece ao lado dela quando passas o rato. O efeito vê-se logo. Mudas a cópia da folha que o browser tem na memória, e não o ficheiro. Ao recarregar a página, tudo volta ao que estava. Rever: [Mudar o DOM não muda o ficheiro](01-web-e-planeamento.md#mudar-o-dom-não-muda-o-ficheiro).
+
+Quando encontrares o valor certo, escreve-o no `estilos.css`, ou perde-lo.
 
 ## Parte 4: Texto, cor e unidades
+
+### As unidades: px e rem
+
+Os tamanhos escrevem-se com um número e uma unidade, sem espaço entre eles: `16px` ou `1rem`. As duas unidades que vais usar mais são estas:
+
+- `px`, o píxel, um tamanho fixo;
+- `rem`, um tamanho que depende da letra do `html`, a raiz da página: `1rem` é esse tamanho, que nos browsers vem com 16 píxeis.
+
+Uma pessoa que vê mal pode aumentar a letra nas definições do browser. Uma página feita em `rem` cresce com ela, e uma página feita em `px` fica igual:
+
+| Valor | Com a letra de 16 píxeis | Com a letra aumentada para 20 píxeis |
+| --- | ---: | ---: |
+| `1rem` | 16 | 20 |
+| `1.5rem` | 24 | 30 |
+| `24px` | 24 | 24 |
+
+Por isso, nas aulas, os tamanhos de letra e os espaços escrevem-se em `rem`. O `px` fica para o que não precisa de crescer com o texto, como a grossura de uma borda.
+
+Para passar de píxeis para `rem`, divide-se por 16. Uma caixa de 272 píxeis são 17rem.
+
+O erro típico é achar que o `rem` conta a partir do `body`. Se deres ao `body` um `font-size`, o tamanho da letra, de 18 píxeis, `1rem` continua a ser 16, porque quem conta é o `html`.
 
 ### O tipo de letra e o tamanho do texto
 
@@ -263,20 +316,24 @@ O tipo de letra muda-se com a propriedade `font-family`. Não sabes que tipos de
 
 ```css
 body {
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-family: Verdana, "DejaVu Sans", sans-serif;
 }
 ```
 
-O `system-ui` é a letra que o sistema operativo usa nos menus. O `"Segoe UI"` e o `Arial` são duas letras conhecidas, para o caso de o browser não a conhecer. O último, `sans-serif`, quer dizer "qualquer letra sem os pequenos traços nas pontas", e garante que há sempre alguma. Um nome com espaços vai entre aspas.
+A Verdana vem no Windows e no macOS. A `"DejaVu Sans"` é parecida e vem em muitos computadores com Linux. O último, `sans-serif`, quer dizer "qualquer letra sem os pequenos traços nas pontas", e garante que há sempre alguma. Um nome com espaços vai entre aspas.
 
 Há mais quatro propriedades de texto que vais usar:
 
-- `font-size`: o tamanho da letra;
-- `font-weight`: a grossura da letra, como `bold`, a negrito, ou `normal`;
-- `line-height`: a altura de cada linha, que afasta as linhas umas das outras;
-- `text-align`: o alinhamento do texto, como `left`, à esquerda, ou `center`, ao centro.
+| Propriedade | O que muda | Exemplo |
+| --- | --- | --- |
+| `font-size` | O tamanho da letra | `font-size: 1.25rem;` |
+| `font-weight` | A grossura da letra | `font-weight: bold;`, a negrito, ou `normal` |
+| `line-height` | A altura de cada linha | `line-height: 1.5;` |
+| `text-align` | O alinhamento do texto | `text-align: center;`, ao centro, ou `left` |
 
-O `line-height` escreve-se muitas vezes sem unidade, como `1.5`, que quer dizer uma vez e meia o tamanho da letra. Num parágrafo comprido, linhas com mais espaço entre elas leem-se melhor. O número decimal escreve-se com ponto, e não com vírgula.
+O `line-height` escreve-se sem unidade. O `1.5` quer dizer uma vez e meia o tamanho da letra. Num texto comprido, linhas mais afastadas leem-se melhor. Num título de duas linhas, com letra grande, `1.2` chega.
+
+Os números decimais escrevem-se com ponto. O `1,5`, com vírgula, não é um número para o browser, e ele ignora a declaração.
 
 ### Uma letra guardada no site
 
@@ -284,8 +341,8 @@ A lista do `font-family` só usa letras que já estão no computador de quem abr
 
 ```css
 @font-face {
-  font-family: "Young Serif";
-  src: url("letras/young-serif.ttf");
+  font-family: "Patrick Hand";
+  src: url("letras/patrick-hand.ttf");
 }
 ```
 
@@ -293,67 +350,60 @@ O `font-family` desta regra não muda a letra de nenhum elemento: só dá o nome
 
 ```css
 h1 {
-  font-family: "Young Serif", Georgia, serif;
+  font-family: "Patrick Hand", Verdana, sans-serif;
 }
 ```
 
-Se o browser não encontrar o ficheiro, usa a letra seguinte da lista. As letras das Google Fonts, em `fonts.google.com`, têm uma licença que deixa guardá-las num site, desde que o ficheiro da licença vá com elas. Quando a letra não é tua, o README do site diz de onde veio e que licença tem.
+São precisas as duas peças. Só com o `@font-face`, a letra tem um nome, mas nada na página a usa. Só com a regra do `h1`, ou com o caminho errado no `url`, o browser não encontra a letra e usa a Verdana.
 
-### As unidades: px e rem
-
-Os tamanhos escrevem-se com um número e uma unidade, sem espaço entre eles: `16px` ou `1rem`. As duas unidades que vais usar mais são estas:
-
-- `px`, o píxel, um tamanho fixo;
-- `rem`, um tamanho que depende da letra do `html`, a raiz da página: `1rem` é esse tamanho, que nos browsers vem com 16 píxeis. Mudar o `font-size` do `body` não muda o `rem`.
-
-Uma pessoa que vê mal pode aumentar o tamanho da letra nas definições do browser. Uma página feita em `rem` cresce com ela, e uma página feita em `px` fica igual.
-
-Por isso, nas aulas, os tamanhos de letra e os espaços escrevem-se em `rem`, como `font-size: 1.25rem` ou `padding: 1rem`. O `px` fica para o que deve ficar fino em qualquer caso, como uma borda de `1px`.
-
-| Valor | Em píxeis, com a letra de 16 píxeis | Em píxeis, com a letra aumentada para 20 píxeis |
-| --- | ---: | ---: |
-| `1rem` | 16 | 20 |
-| `1.5rem` | 24 | 30 |
-| `24px` | 24 | 24 |
+As letras das Google Fonts, em `fonts.google.com`, têm uma licença que deixa guardá-las num site, desde que o ficheiro da licença vá com elas. Quando a letra não é tua, o README do site diz de onde veio e que licença tem.
 
 ### As cores
 
-As cores escrevem-se de várias maneiras. As duas que vais usar são o nome em inglês, como `white` ou `black`, e o código hexadecimal, como `#1f4e8c`. O código começa por um cardinal e tem seis algarismos e letras, de `0` a `9` e de `a` a `f`. Ninguém os decora: escolhe-se a cor na janela de escolher cores e copia-se o código.
+As cores escrevem-se de várias maneiras. As duas que vais usar são o nome em inglês, como `white` ou `black`, e o código hexadecimal, como `#7a5230`. O código começa por um cardinal e tem seis algarismos e letras, de `0` a `9` e de `a` a `f`. Ninguém os decora: escolhe-se a cor na janela de escolher cores e copia-se o código.
 
 Há duas propriedades de cor que se usam sempre juntas: `color`, a cor do texto, e `background-color`, a cor do fundo.
 
 ```css
-header {
+footer {
   color: #ffffff;
-  background-color: #1f4e8c;
+  background-color: #1f1d2b;
 }
 ```
 
-O cabeçalho fica com texto branco sobre fundo azul-escuro. No separador Styles, ao lado de cada cor, há um quadrado colorido. Carregando nele, abre-se a janela de escolher cores, onde podes experimentar outras e copiar o código.
+O rodapé fica com texto branco sobre um fundo quase preto. Mudar só uma das duas é o erro típico: com o fundo escuro e o texto como estava, preto, ninguém lê o rodapé.
+
+No separador Styles, ao lado de cada cor, há um quadrado colorido. Carregando nele, abre-se a janela de escolher cores, onde podes experimentar outras e copiar o código.
 
 ### As variáveis de CSS
 
-Numa folha de estilos com o azul do site em seis regras, mudar o azul obriga a mudar seis linhas, e é fácil esquecer uma. Uma **variável de CSS** dá um nome a um valor, que se escreve uma vez e se usa em vários sítios:
+O quase preto do Sobrevive à Noite está no cabeçalho, no rodapé e no foco das ligações. Para mudar esse tom, tinhas de mudar três regras, e é fácil esquecer uma. Uma **variável de CSS** dá um nome a um valor, que se escreve uma vez e se usa em vários sítios:
 
 ```css
 :root {
-  --cor-principal: #1f4e8c;
+  --cor-escura: #1f1d2b;
 }
 
-h1 {
-  color: var(--cor-principal);
+header {
+  background-color: var(--cor-escura);
+}
+
+footer {
+  background-color: var(--cor-escura);
 }
 ```
 
-O nome da variável começa por dois hífens, como `--cor-principal`. Para a usar, escreve-se `var(` e o nome, e fecha-se o parêntese. O `:root` é um seletor especial, com dois pontos à frente, que apanha sempre o elemento `html`, o que embrulha a página toda. Como as variáveis se herdam, uma variável escrita no `:root` serve para todos os elementos da página.
+O nome da variável começa por dois hífenes, como `--cor-escura`. Para a usar, escreve-se `var(`, o nome e o parêntese a fechar. O `:root` é um seletor especial, com dois pontos à frente, que apanha sempre o elemento `html`, o que embrulha a página toda. As variáveis herdam-se, e por isso uma variável escrita no `:root` serve para todos os elementos.
 
-Agora, para mudar o azul do site inteiro, muda-se uma só linha. Dá às variáveis nomes em português que digam para que servem, como `--cor-principal` ou `--espaco`, e não a cor que têm hoje. Uma cor também pode ter o nome da coisa de onde vem, no mundo do site, como `--cor-tabuleiro`.
+Dá às variáveis nomes em português que digam para que servem, como `--cor-escura` ou `--espaco`, ou de que coisa do site vêm, como `--cor-terra`. Um nome como `--castanho` fica a mentir quando mudares a cor.
+
+O erro típico é trocar uma letra no nome. Com `var(--cor-escur)`, o browser não encontra a variável, e o cabeçalho fica sem fundo, também sem aviso.
 
 ## Parte 5: Cada elemento é uma caixa
 
 ### O modelo de caixa
 
-Para o browser, cada elemento é um retângulo, mesmo quando não se vê. O cartão de um recurso tem o texto, um espaço à volta do texto, uma borda e, por fora, um espaço até ao cartão seguinte. Esta forma de ver cada elemento chama-se **modelo de caixa**, e tem quatro camadas, de dentro para fora:
+Para o browser, cada elemento é um retângulo, mesmo quando não se vê. O cartão de um mob tem o texto, um espaço à volta do texto, uma borda e, por fora, um espaço até ao cartão seguinte. Esta forma de ver cada elemento chama-se **modelo de caixa**, e tem quatro camadas, de dentro para fora:
 
 ```text
 ┌──────────────────────────────── margin ────────────────────────────────┐
@@ -367,8 +417,6 @@ Para o browser, cada elemento é um retângulo, mesmo quando não se vê. O cart
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-O desenho mostra as quatro camadas, umas dentro das outras. O conteúdo está no centro, com o espaço interior à volta, depois a borda e, por fora, a margem.
-
 | Camada | Propriedade | O que é |
 | --- | --- | --- |
 | Conteúdo | `width` e `height` | O texto, a imagem ou os elementos filhos |
@@ -376,20 +424,38 @@ O desenho mostra as quatro camadas, umas dentro das outras. O conteúdo está no
 | Borda | `border` | A linha à volta do espaço interior |
 | Margem | `margin` | O espaço por fora da borda, que afasta a caixa das outras, sempre transparente |
 
-O `padding` e o `margin` aceitam um valor para os quatro lados, como `padding: 1rem`. Também aceitam dois valores, o primeiro para cima e baixo e o segundo para os lados, como `padding: 0.5rem 1rem`. E cada lado tem a sua propriedade: `margin-top`, `padding-left`, `border-bottom`.
+O `padding` e o `margin` levam um, dois, três ou quatro valores:
 
-No separador Computed, o topo mostra a caixa do elemento escolhido, com as quatro camadas e os seus tamanhos. E quando passas o rato por um elemento no Elements, a página pinta as camadas da caixa com cores diferentes.
+| Valores | O que querem dizer |
+| --- | --- |
+| `padding: 1rem;` | Os quatro lados |
+| `padding: 0.5rem 1rem;` | Em cima e em baixo; dos lados |
+| `padding: 2rem 1rem 4rem;` | Em cima; dos lados; em baixo |
+| `padding: 1rem 2rem 3rem 4rem;` | Em cima; à direita; em baixo; à esquerda |
+
+Com quatro valores, a ordem é a dos ponteiros do relógio, a começar em cima. Cada lado tem também a sua propriedade: `margin-top`, `padding-left`, `border-bottom`.
+
+O erro típico é trocar o `padding` pelo `margin`. Para afastar o texto da borda do cartão, é `padding`. Para afastar um cartão do outro, é `margin`.
+
+No separador Computed, o topo mostra a caixa do elemento escolhido, com as quatro camadas e os seus tamanhos. E quando passas o rato por um elemento no Elements, a página pinta cada camada com uma cor.
 
 ### A largura de uma caixa e o box-sizing
 
-Uma caixa com `width: 300px`, `padding: 16px` e uma borda de `1px` tem que largura no ecrã? Por omissão, 334 píxeis: os 300 do conteúdo, mais 16 de cada lado de espaço interior e 1 de cada lado de borda. O `width` diz só a largura do conteúdo. Uma caixa com `width: 100%` e algum `padding` fica, por isso, mais larga do que o pai, e sai pelo lado direito da página.
+Um painel tem `width: 300px`, `padding: 16px` e uma borda de 4 píxeis. Que largura ocupa no ecrã? Por omissão, 340 píxeis. O `width` diz só a largura do conteúdo, e o resto soma-se por fora:
 
-A propriedade `box-sizing` muda a conta. Com o valor `border-box`, o `width` passa a incluir o espaço interior e a borda. A mesma caixa fica com 300 píxeis no ecrã, e o conteúdo encolhe para caber.
+```text
+borda  espaço      conteúdo      espaço  borda
+  4  +   16   +      300      +    16  +   4   =  340
+```
 
-| `box-sizing` | O `width` mede | Largura no ecrã da caixa do exemplo |
-| --- | --- | ---: |
-| `content-box`, por omissão | Só o conteúdo | 334 píxeis |
-| `border-box` | O conteúdo, o espaço interior e a borda | 300 píxeis |
+A propriedade `box-sizing` muda a conta. Com o valor `border-box`, o `width` passa a medir a caixa inteira, até à borda. O conteúdo é que encolhe:
+
+| `box-sizing` | O `width` mede | Largura no ecrã | Largura do conteúdo |
+| --- | --- | ---: | ---: |
+| `content-box`, por omissão | Só o conteúdo | 340 | 300 |
+| `border-box` | O conteúdo, o espaço interior e a borda | 300 | 260 |
+
+A diferença nota-se mais numa caixa com `width: 100%`. Com o `content-box`, tem a largura do pai mais o `padding` e a borda. Sai pelo lado direito, e a página mexe para o lado, com uma barra de deslocamento em baixo. Para encontrares a caixa que sai, passa o rato pelos elementos no Elements e vê a largura dela no Computed.
 
 Por ser mais fácil de prever, põe-se o `border-box` em todos os elementos, logo no início da folha de estilos:
 
@@ -399,44 +465,90 @@ Por ser mais fácil de prever, põe-se o `border-box` em todos os elementos, log
 }
 ```
 
-O seletor `*` apanha todos os elementos da página. Usa-se muito pouco, e esta é uma das poucas regras em que faz sentido.
+O seletor `*` apanha todos os elementos da página. Usa-se muito pouco, e esta é uma das poucas regras em que faz sentido. A margem fica sempre de fora da conta, com os dois valores.
+
+Há mais uma largura que vais usar, a máxima. Num ecrã muito largo, as linhas de texto ficavam compridas demais para ler:
+
+```css
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+```
+
+Com o `max-width`, a caixa ocupa a largura toda até aos 60rem, e daí para cima não cresce. O `margin: 0 auto` põe-na ao centro: `0` em cima e em baixo, e o espaço que sobra dividido por igual entre a esquerda e a direita.
 
 ### Fundos, bordas e cantos redondos
 
 O fundo de uma caixa muda-se com `background-color`, e pinta o conteúdo e o espaço interior. A borda escreve-se com três valores, separados por espaços: a grossura, o estilo e a cor.
 
 ```css
-.cartoes li {
+.aviso {
   padding: 1rem;
-  border: 1px solid #c9d3e0;
-  border-radius: 0.25rem;
-  background-color: #ffffff;
+  border: 4px solid #1f1d2b;
+  border-radius: 0.5rem;
+  background-color: #ffd34d;
 }
 ```
 
-O `solid` é uma linha contínua, e há outros estilos, como `dashed`, tracejada. O `border-radius` arredonda os cantos: quanto maior o valor, mais redondos. Cada cartão fica uma caixa branca, com uma borda fina azulada e os cantos redondos.
+O `solid` é uma linha contínua, e há outros estilos, como `dashed`, tracejada. O `border-radius` arredonda os cantos: quanto maior o valor, mais redondos. Esta caixa fica amarela, com uma borda escura e os cantos redondos.
 
-Uma borda só num lado escreve-se com a propriedade desse lado, como `border-left` ou `border-top`. Os cartões da Estante, que parecem fichas de estudo, têm uma linha vermelha em cima, com `border-top: 0.4rem solid #d64545`. O `border` dá a mesma borda aos quatro lados, também ao de cima. Por isso, o `border-top` vem a seguir, na mesma regra: as duas discordam no lado de cima, e ganha a última, como entre duas regras. Ao contrário, a linha vermelha desaparecia.
+Uma borda só num lado escreve-se com a propriedade desse lado, como `border-bottom: 2px solid #6b6b6b`, que põe uma linha por baixo.
 
-O fundo também pode ser uma imagem, com `background-image` e o caminho dela, como `background-image: url("imagens/quadricula.svg")`. Uma imagem mais pequena do que a caixa repete-se, ao lado e por baixo, até a encher, e assim faz um padrão. A casa da folha quadriculada da Estante só desenha a linha de baixo e a da direita: as outras duas vêm das cópias ao lado. Junta-lhe sempre uma `background-color` parecida, para o texto se ler enquanto a imagem não chega.
+A cor da borda também tem a sua propriedade, o `border-color`, que aceita uma cor por lado. Os painéis do Minecraft parecem ter relevo, porque têm a luz em cima e à esquerda, e a sombra em baixo e à direita:
 
-Duas propriedades acertam a imagem. O `background-position` diz onde ela começa: o primeiro valor é a distância à esquerda, e o segundo ao topo. O `background-size` dá-lhe outro tamanho, como `1.5rem`, e em `rem` a imagem cresce quando alguém aumenta a letra.
+```css
+.painel {
+  border: 4px solid;
+  border-color: #f7f7f7 #6b6b6b #6b6b6b #f7f7f7;
+}
+```
+
+As quatro cores vão pela ordem dos ponteiros do relógio, como no `padding`. A linha do `border-color` tem de vir depois da do `border`, porque o `border` dá uma cor aos quatro lados, mesmo quando não a escreves. Pela ordem contrária, ganhava ele, e o relevo desaparecia.
+
+O fundo também pode ser uma imagem, com `background-image` e o caminho dela:
+
+```css
+body {
+  background-color: #7a5230;
+  background-image: url("imagens/terra.svg");
+}
+```
+
+Uma imagem mais pequena do que a caixa repete-se, ao lado e por baixo, até a encher. A terra do Sobrevive à Noite é um quadrado de 64 píxeis, e a página inteira fica coberta de terra. Junta-lhe sempre uma `background-color` parecida, para o texto se ler enquanto a imagem não chega.
+
+A forma de repetir também se escolhe. Com `background-repeat: repeat-x`, a imagem repete-se só para os lados. Com `background-position: bottom`, fica encostada ao fundo da caixa. É assim que se faz uma linha de relva por baixo do céu.
+
+<details>
+<summary>Para ires mais longe: o tamanho e a posição da imagem de fundo</summary>
+
+O `background-size` dá outro tamanho à imagem de fundo, como `background-size: 2rem`. Em `rem`, a imagem cresce quando alguém aumenta a letra. O `background-position` também aceita duas medidas: a primeira é a distância à esquerda, e a segunda ao topo.
+
+</details>
 
 ### Elementos de bloco e elementos em linha
 
 Nem todas as caixas se comportam da mesma maneira. Um parágrafo começa sempre numa linha nova e ocupa a largura toda, mesmo com pouco texto. Um `strong` fica a meio da frase, do tamanho das palavras que marca.
 
-O `p` é um **elemento de bloco**: começa numa linha nova e estica-se na largura do pai. São de bloco os títulos, os parágrafos, as listas e os seus itens, e as zonas da página, como `header`, `main`, `section` e `footer`. O `strong` é um **elemento em linha**: fica no meio do texto, sem mudar de linha. São em linha o `a`, o `strong` e o `em`.
+O `p` é um **elemento de bloco**: começa numa linha nova e estica-se na largura do pai. O `strong` é um **elemento em linha**: fica no meio do texto, sem mudar de linha.
 
-A diferença conta para o modelo de caixa. Num elemento em linha, o `width` e o `height` não fazem nada, e a margem de cima e de baixo não afasta as linhas. É por isso que o `a` não ganha largura quando lhe dás um `width`. O `img` também fica na linha do texto, mas é uma exceção: aceita o `width` e o `height`.
+| | Elemento de bloco | Elemento em linha |
+| --- | --- | --- |
+| Exemplos | `h1`, `p`, `ul`, `li`, `header`, `main`, `section` | `a`, `strong`, `em` |
+| Começa numa linha nova | Sim | Não |
+| Largura | A do pai | A do texto que tem |
+| O `width` e o `height` | Funcionam | Não fazem nada |
+| A margem de cima e de baixo | Afasta as outras caixas | Não afasta nada |
 
-A propriedade `display` muda o comportamento de uma caixa: `display: block` torna-a de bloco, e `display: inline` torna-a em linha. O `display` tem mais um valor, que é o assunto da próxima parte: `flex`.
+É por isso que o `a` não ganha largura quando lhe dás um `width`. O `img` fica na linha do texto, mas é uma exceção: aceita o `width` e o `height`.
+
+A propriedade `display` muda o comportamento de uma caixa: `display: block` torna-a de bloco, e `display: inline` torna-a em linha. Outro valor do `display` é o `flex`, o assunto da próxima parte.
 
 ## Parte 6: Arrumar com o Flexbox
 
 ### O Flexbox põe os filhos lado a lado
 
-Os itens do menu da Estante Digital aparecem uns por baixo dos outros, porque cada `li` é um elemento de bloco. No wireframe, o menu é uma linha: "Início" e "Sobre" lado a lado.
+Os itens do menu aparecem uns por baixo dos outros, porque cada `li` é um elemento de bloco. No topo de um site, o que se quer é o menu numa linha: "Mobs" e "A primeira noite" lado a lado.
 
 O **Flexbox** é a forma do CSS de arrumar caixas numa linha. Põe-se `display: flex` no pai, e os filhos passam a ficar lado a lado:
 
@@ -446,17 +558,26 @@ nav ul {
 }
 ```
 
-O elemento com `display: flex` chama-se **contentor**, e os seus filhos diretos são os itens, sejam eles itens de lista ou não. Aqui, o contentor é o `ul` do menu, e os itens são os dois `li`. O Flexbox só arruma os filhos diretos:
+O elemento com `display: flex` chama-se **contentor**, e os seus filhos diretos são os itens. O Flexbox só arruma os filhos diretos:
 
 ```text
-ul        o contentor, com display: flex
-├── li    item: fica lado a lado com o outro li
-│   └── a     não é item deste contentor
-└── li    item
-    └── a     não é item deste contentor
+nav
+└── ul        o contentor, com display: flex
+    ├── li    item: fica lado a lado com o outro li
+    │   └── a     não é item deste contentor
+    └── li    item
+        └── a     não é item deste contentor
 ```
 
-A árvore mostra que as ligações estão dentro dos itens, um nível abaixo. O `display: flex` do `ul` arruma os `li`, e não mexe nas ligações. Os itens ficam lado a lado pela ordem do HTML.
+O `display: flex` do `ul` arruma os `li`, e não mexe nas ligações, que estão um nível abaixo.
+
+A pergunta que resolve quase todos os enganos é esta: quem é o pai direto das caixas que quero pôr lado a lado?
+
+| Onde pões o `display: flex` | O que acontece no menu |
+| --- | --- |
+| No `nav` | Nada se nota: o `nav` tem um só filho, o `ul` |
+| No `ul` | Os dois `li` ficam lado a lado |
+| Nos `li` | Nada se nota: cada `li` tem um só filho, a ligação |
 
 ### O espaço entre os itens e o alinhamento
 
@@ -466,15 +587,38 @@ Com o `display: flex`, os itens ficam colados uns aos outros. Três propriedades
 - `justify-content`: onde ficam os itens ao longo da linha;
 - `align-items`: como se alinham os itens na altura.
 
-| Propriedade | Valor | O que faz |
-| --- | --- | --- |
-| `justify-content` | `flex-start`, por omissão | Os itens juntam-se ao início da linha |
-| `justify-content` | `center` | Os itens juntam-se ao centro |
-| `justify-content` | `space-between` | O primeiro vai para o início, o último para o fim, e o espaço que sobra fica entre eles |
-| `align-items` | `stretch`, por omissão | Os itens esticam até à altura do mais alto |
-| `align-items` | `center` | Os itens alinham-se pelo meio da altura |
+O `justify-content` reparte o espaço que sobra na linha:
 
-O cabeçalho da Estante Digital usa as três. O `header` tem dois filhos, o parágrafo com o nome do site e o `nav`. Com `justify-content: space-between`, o nome vai para a esquerda e o menu para a direita. Com `align-items: center`, ficam alinhados pelo meio, mesmo com o logótipo mais alto do que o menu.
+```text
+flex-start, por omissão     ┌──────────────────────────────┐
+                            │[A][B][C]                     │
+                            └──────────────────────────────┘
+center                      ┌──────────────────────────────┐
+                            │          [A][B][C]           │
+                            └──────────────────────────────┘
+space-between               ┌──────────────────────────────┐
+                            │[A]          [B]           [C]│
+                            └──────────────────────────────┘
+```
+
+Com `flex-start`, os itens juntam-se ao início. Com `center`, ao centro. Com `space-between`, o primeiro vai para o início, o último para o fim, e o espaço que sobra fica entre eles.
+
+O `align-items` decide na outra direção, a da altura. Vê-se quando um item é mais alto do que os outros:
+
+```text
+stretch, por omissão        center
+┌───────────────┐           ┌───────────────┐
+│ ┌───┐  ┌───┐  │           │ ┌───┐         │
+│ │ A │  │ B │  │           │ │ A │  ┌───┐  │
+│ │   │  │   │  │           │ │   │  │ B │  │
+│ │   │  │   │  │           │ │   │  └───┘  │
+│ └───┘  └───┘  │           │ └───┘         │
+└───────────────┘           └───────────────┘
+```
+
+Com `stretch`, os itens esticam até à altura do mais alto. Com `center`, cada um fica com a sua altura, alinhado pelo meio.
+
+O cabeçalho do Sobrevive à Noite usa as três. O `header` tem dois filhos, o parágrafo com o nome do site e o `nav`:
 
 ```css
 header {
@@ -485,15 +629,17 @@ header {
 }
 ```
 
-O `gap` garante que, numa janela estreita, o nome e o menu nunca ficam colados.
+O nome vai para a esquerda e o menu para a direita. Ficam alinhados pelo meio, mesmo com o desenho do nome mais alto do que o texto do menu. O `gap` garante que, numa janela estreita, nunca ficam colados.
+
+O erro típico é pôr estas propriedades num item. O `justify-content` e o `align-items` escrevem-se no contentor, na mesma regra do `display: flex`.
 
 ### Os itens que passam à linha seguinte e crescem
 
-Uma lista de cartões tem um problema que o menu não tem: os cartões podem não caber numa linha. Por omissão, o Flexbox encolhe os itens para caberem todos na mesma linha, e o que mesmo assim não cabe sai pela direita.
+Uma lista de cartões tem um problema que o menu não tem: os cartões podem não caber numa linha. Por omissão, o Flexbox encolhe os itens para caberem todos na mesma linha. Os seis mobs ficavam seis tiras estreitas, e o último saía pela direita.
 
 A propriedade `flex-wrap: wrap`, no contentor, deixa os itens passar à linha seguinte quando não cabem. E duas propriedades dos itens dizem a largura de cada um:
 
-- `flex-basis`: a largura de partida do item, como `15rem`;
+- `flex-basis`: a largura de partida do item, como `17rem`;
 - `flex-grow`: se o item cresce para ocupar o espaço que sobra na linha. Com `1`, cresce, e com `0`, o valor por omissão, não cresce.
 
 ```css
@@ -504,16 +650,29 @@ A propriedade `flex-wrap: wrap`, no contentor, deixa os itens passar à linha se
 }
 
 .cartoes li {
-  flex-basis: 15rem;
+  flex-basis: 17rem;
   flex-grow: 1;
 }
 ```
 
-Antes de leres o resultado, prevê: numa janela larga, com espaço para três cartões de `15rem`, como ficam os dois cartões da secção "Livros"? E num telemóvel, em que não cabem dois cartões lado a lado?
+Antes de leres o resultado, prevê: os 17rem são 272 píxeis. Quantos cartões ficam em cada linha, com 736 píxeis para a lista? E com 1024?
 
-Na janela larga, os dois cartões ficam lado a lado e crescem até ocupar a linha toda, cada um com metade. No telemóvel, o segundo cartão passa para baixo do primeiro, e cada um cresce até à largura toda. A mesma regra serve as duas larguras, sem contas de píxeis.
+| Espaço da lista | Cartões que cabem | Largura de cada cartão |
+| ---: | --- | ---: |
+| 468 | 1, porque dois precisam de 560 | 468 |
+| 736 | 2, porque três precisam de 848 | 360 |
+| 1024 | 3, porque quatro precisam de 1136 | 331 |
 
-O Flexbox muda o sítio onde as caixas aparecem, mas não muda a ordem delas no HTML. O teclado e o leitor de ecrã seguem a ordem do HTML, e por isso a ordem de leitura continua a mesma. Rever: [O wireframe estreito e o largo têm a mesma ordem de leitura](01-web-e-planeamento.md#o-wireframe-estreito-e-o-largo-têm-a-mesma-ordem-de-leitura).
+O browser põe em cada linha os cartões que cabem com a largura de partida, a contar com o `gap`. Depois, o `flex-grow` fá-los crescer até encherem a linha.
+
+Também o `flex-basis` e o `flex-grow` se notam quando faltam:
+
+| Falta | O que se vê |
+| --- | --- |
+| `flex-basis` | Cada cartão parte da largura do texto que tem, e ficam com larguras diferentes |
+| `flex-grow: 1` | Os cartões não crescem, e sobra um espaço vazio à direita |
+
+O Flexbox muda o sítio onde as caixas aparecem, mas não muda a ordem delas no HTML. O teclado e o leitor de ecrã seguem a ordem do HTML. Rever: [O wireframe estreito e o largo têm a mesma ordem de leitura](01-web-e-planeamento.md#o-wireframe-estreito-e-o-largo-têm-a-mesma-ordem-de-leitura).
 
 <details>
 <summary>Para ires mais longe: as colunas e a ordem dos itens</summary>
@@ -533,66 +692,86 @@ Até aqui, o browser pôs cada caixa no seu sítio. As de bloco ficam umas por b
 A propriedade `position` diz como uma caixa se põe na página. O valor por omissão é `static`: a caixa fica no fluxo normal. Com `position: relative`, a caixa desloca-se a partir do sítio onde estaria, com as propriedades `top`, `right`, `bottom` e `left`.
 
 ```css
-aside {
+.aviso {
   position: relative;
   top: 0.5rem;
   left: 1rem;
 }
 ```
 
-A dica da página do livro, o `aside`, desce meio `rem` e avança `1rem` para a direita. O lugar onde estava continua reservado, e o que vem a seguir não sobe para o ocupar. A dica pode passar por cima do que está à volta.
+O aviso desce meio `rem` e avança `1rem` para a direita. O lugar onde estava continua reservado, e o que vem a seguir não sobe para o ocupar. O aviso pode passar por cima do que está à volta.
 
-Os nomes das propriedades enganam. O `top: 0.5rem` afasta a caixa meio `rem` do topo do seu lugar, e por isso ela desce. Com `right: 1rem`, a caixa vai para a esquerda, e com `bottom`, sobe.
+Os nomes das propriedades enganam. Dizem de que lado a caixa se afasta, e não para onde vai:
+
+| Declaração | A caixa afasta-se | E por isso vai |
+| --- | --- | --- |
+| `top: 1rem` | do topo do seu lugar | para baixo |
+| `bottom: 1rem` | do fundo do seu lugar | para cima |
+| `left: 1rem` | da esquerda do seu lugar | para a direita |
+| `right: 1rem` | da direita do seu lugar | para a esquerda |
+
+Sem o `position: relative`, estas quatro propriedades não fazem nada, porque uma caixa `static` não se desloca.
 
 ### O position absolute e a caixa de referência
 
-Imagina que um livro acabado de chegar à Estante Digital leva uma etiqueta "Novo" no canto de cima, à direita, do seu cartão. No fluxo normal, a etiqueta ficava no início do texto e empurrava-o.
+O Warden tem 250 corações, e ninguém o devia enfrentar na primeira noite. O cartão dele pede um selo "Foge" no canto de cima, à direita. No fluxo normal, o selo ficava no início do cartão e empurrava o resto.
 
 Com `position: absolute`, a caixa sai do fluxo normal: deixa de ocupar lugar, e as outras arrumam-se como se ela não existisse. Fica num ponto exato de outra caixa, a **caixa de referência**, a uma distância dada pelo `top`, pelo `right`, pelo `bottom` e pelo `left`.
 
-No HTML, a etiqueta entra no início do cartão:
+No HTML, o selo entra no início do cartão:
 
 ```html
 <li>
-  <strong class="etiqueta">Novo</strong>
-  <a href="primeiros-passos-na-web.html">Primeiros passos na Web</a>:
-  para quem nunca fez uma página.
+  <strong class="selo">Foge</strong>
+  <h2>Warden</h2>
+  <p>Hostil, 250 corações. Larga um catalisador de sculk.</p>
 </li>
 ```
 
-No CSS, o cartão passa a ser a caixa de referência, e a etiqueta vai para o canto:
+No CSS, o cartão passa a ser a caixa de referência, e o selo vai para o canto:
 
 ```css
-/* O cartão é a caixa de referência da etiqueta. */
+/* O cartão é a caixa de referência do selo. */
 .cartoes li {
   position: relative;
-  padding-top: 2.5rem;
+  padding-top: 3rem;
 }
 
-.etiqueta {
+.selo {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  padding: 0 0.5rem;
-  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
   color: #ffffff;
-  background-color: #1f4e8c;
+  background-color: #97212b;
 }
 ```
 
-A etiqueta fica a meio `rem` do topo e da direita do cartão, por dentro da borda. Como não ocupa lugar, podia tapar o texto do cartão: o `padding-top` maior deixa-lhe espaço livre em cima.
+O selo fica a meio `rem` do topo e da direita do cartão, por dentro da borda. Como não ocupa lugar, podia tapar o que lá está. O `padding-top` maior deixa-lhe espaço livre em cima.
 
 ```text
 ┌──────────────────────────────────────┐
-│                               Novo   │  a etiqueta, no canto do cartão
-│ Primeiros passos na Web: livro para  │
-│ quem nunca escreveu uma página, ...  │
+│                               [Foge] │  o selo, no canto do cartão
+│                                      │
+│ Warden                               │
+│ Hostil, 250 corações. Larga um ...   │
 └──────────────────────────────────────┘
 ```
 
-Para encontrar a caixa de referência, o browser sobe na árvore a partir da etiqueta: o pai, o pai do pai, e assim por diante. A primeira caixa com um `position` diferente de `static` é a caixa de referência. Por isso, o cartão leva `position: relative`, sem `top` nem `left`: não sai do seu lugar e passa a ser a referência.
+Para encontrar a caixa de referência, o browser sobe na árvore a partir do selo: o pai, o pai do pai, e assim por diante. A primeira caixa com um `position` diferente de `static` é a caixa de referência:
 
-O erro típico é esquecer o `position: relative` no cartão. A etiqueta procura então outra caixa de referência. Se nenhuma tiver um `position` diferente de `static`, a referência é a primeira janela da página, a que vês antes de descer. A etiqueta vai para o canto de cima, à direita, dessa janela, longe do cartão.
+```mermaid
+flowchart TD
+    a["Começa no pai do selo"] --> b{"O position dele é diferente de static?"}
+    b -- sim --> c["É esta a caixa de referência"]
+    b -- não --> d{"Há mais algum elemento para cima?"}
+    d -- sim --> e["Passa ao pai desse elemento"] --> b
+    d -- não --> f["A referência é a primeira janela da página"]
+```
+
+Por isso, o cartão leva `position: relative`, sem `top` nem `left`. Não sai do seu lugar e passa a ser a referência.
+
+O erro típico é esquecer o `position: relative` no cartão. O browser continua a subir e não encontra mais nenhum. A referência passa a ser a primeira janela da página, a que vês antes de descer. O selo vai para o canto dessa janela, longe do cartão.
 
 Para arrumar a página, continua a usar-se o Flexbox. Uma caixa posta num ponto exato não se adapta ao ecrã. O `position: absolute` fica para casos como este, uma caixa pequena por cima de outra.
 
@@ -607,7 +786,7 @@ header {
 }
 ```
 
-O `sticky` não tira a caixa do fluxo: o lugar dela continua reservado. Precisa de um limite, como o `top: 0`, e só fica preso enquanto o elemento que a contém está à vista. O cabeçalho da Estante Digital está dentro do `body`, e por isso fica preso até ao fim da página.
+O `sticky` não tira a caixa do fluxo: o lugar dela continua reservado. Precisa de um limite, como o `top: 0`, e sem ele não faz nada. Só fica preso enquanto o elemento que a contém está à vista. O cabeçalho está dentro do `body`, e por isso fica preso até ao fim da página.
 
 Com `position: fixed`, a caixa sai do fluxo e fica presa à janela do browser, sempre no mesmo sítio, mesmo quando desces. Serve, por exemplo, para uma ligação "Voltar ao topo" no canto de baixo:
 
@@ -634,7 +813,7 @@ Os cinco valores do `position`, lado a lado:
 <details>
 <summary>Para ires mais longe: o z-index</summary>
 
-Quando duas caixas com um `position` diferente de `static` se sobrepõem, a que vem depois no HTML fica à frente. Imagina a Estante Digital com os cartões em `position: relative` e o cabeçalho em `sticky`. Quando desces, os cartões passam por cima do cabeçalho, porque vêm depois dele.
+Quando duas caixas com um `position` diferente de `static` se sobrepõem, a que vem depois no HTML fica à frente. Imagina o Sobrevive à Noite com os cartões em `position: relative` e o cabeçalho em `sticky`. Quando desces, os cartões passam por cima do cabeçalho, porque vêm depois dele.
 
 O `z-index` muda isso. Entre caixas com `position` diferente de `static`, a do número maior fica à frente. Com `z-index: 1` no cabeçalho, ele fica à frente dos cartões, que não têm `z-index`.
 
@@ -652,14 +831,23 @@ a:hover {
 }
 
 a:focus-visible {
-  outline: 3px solid #1f4e8c;
-  outline-offset: 2px;
+  outline: 4px solid #ffd34d;
+  outline-offset: 3px;
 }
 ```
 
-O `:hover` e o `:focus-visible` são **pseudo-classes**: seletores de estado, que o browser aplica e deixa de aplicar sozinho, conforme o que acontece ao elemento. O `:hover` aplica-se enquanto o rato está por cima da ligação, e aqui o sublinhado fica mais grosso. O `:focus-visible` aplica-se quando a ligação tem o foco e o browser o deve mostrar, como quando se chega lá com a tecla Tab.
+O `:hover` e o `:focus-visible` são **pseudo-classes**: seletores de estado, que o browser aplica e deixa de aplicar sozinho.
 
-O `outline` é uma moldura à volta da caixa, por fora da borda, que não ocupa espaço e não empurra nada. Escreve-se como a borda, e o `outline-offset` afasta-a da ligação. Na especificidade, uma pseudo-classe conta como uma classe: `header a:focus-visible` tem uma classe e dois elementos.
+| Pseudo-classe | Quando se aplica | O que muda neste exemplo |
+| --- | --- | --- |
+| `:hover` | Enquanto o rato está por cima | O sublinhado da ligação fica mais grosso |
+| `:focus-visible` | Quando a ligação tem o foco e o browser o deve mostrar, como com a tecla Tab | A ligação ganha uma moldura amarela |
+
+O `outline` é uma moldura à volta da caixa, por fora da borda, que não ocupa espaço e não empurra nada. Escreve-se como a borda, e o `outline-offset` afasta-a da ligação.
+
+Na especificidade, uma pseudo-classe conta como uma classe: `header a:focus-visible` tem uma classe e dois elementos.
+
+Entre o seletor e os dois pontos não há espaço. O `a :hover`, com espaço, procura elementos dentro da ligação, e a ligação não muda.
 
 <details>
 <summary>Para ires mais longe: o :focus, outros estados e os pseudo-elementos</summary>
@@ -668,7 +856,7 @@ Existe também o `:focus`, que se aplica sempre que o elemento tem o foco, mesmo
 
 Há outras pseudo-classes de estado, como o `:disabled`. Aplica-se a um botão ou a um campo de formulário desligado, em que não se pode carregar nem escrever.
 
-Parecidos com as pseudo-classes são os pseudo-elementos, com dois pares de dois pontos, como o `::before`. Acrescentam uma caixa decorativa antes do conteúdo de um elemento, sem mudar o HTML. Esta regra põe um pequeno quadrado da cor principal antes de cada título `h2`:
+Parecidos com as pseudo-classes são os pseudo-elementos, com dois pares de dois pontos, como o `::before`. Acrescentam uma caixa decorativa antes do conteúdo de um elemento, sem mudar o HTML. Esta regra põe um pequeno quadrado de terra antes de cada título `h2`:
 
 ```css
 h2::before {
@@ -677,7 +865,7 @@ h2::before {
   width: 0.5rem;
   height: 0.5rem;
   margin-right: 0.5rem;
-  background-color: #1f4e8c;
+  background-color: #7a5230;
 }
 ```
 
@@ -687,25 +875,50 @@ O `content` é obrigatório, mesmo vazio. Um pseudo-elemento serve só para deco
 
 ### O foco tem de se ver
 
-Quem usa o teclado sabe onde está pela moldura do foco. Os browsers desenham uma moldura por omissão. Às vezes, num site, alguém a acha feia e escreve `outline: none`. A partir daí, quem anda com a tecla Tab deixa de saber onde está.
+Quem usa o teclado sabe onde está pela moldura do foco. Os browsers desenham uma por omissão. Às vezes, num site, alguém a acha feia e escreve `outline: none`. A partir daí, quem anda com a tecla Tab deixa de saber onde está.
 
-A regra é esta: o foco vê-se sempre. Podes mudar o aspeto da moldura, mas nunca a tiras sem pôr outra coisa no lugar. A moldura também precisa de se distinguir do fundo. Na Estante Digital, a moldura azul não se via no cabeçalho azul, e uma regra mais específica pô-la branca só lá:
+A regra é esta: o foco vê-se sempre. Podes mudar o aspeto da moldura, mas nunca a tiras sem pôr outra coisa no lugar.
+
+A moldura também precisa de se distinguir do fundo, e um site tem mais do que um. Há duas formas de o resolver. A primeira é uma regra mais específica para a zona em que a moldura não se vê. Num site com a moldura escura e o cabeçalho escuro:
 
 ```css
+a:focus-visible {
+  outline: 4px solid #1f1d2b;
+  outline-offset: 3px;
+}
+
 header a:focus-visible {
   outline-color: #ffffff;
 }
 ```
 
-Esta regra ganha a `a:focus-visible` porque tem um elemento a mais no seletor, e muda só a cor da moldura. A grossura e o afastamento continuam a vir da regra geral.
+A segunda regra ganha no cabeçalho, porque tem um elemento a mais no seletor. Muda só a cor da moldura, e a grossura e o afastamento continuam a vir da primeira.
+
+A outra forma é uma moldura com duas cores, uma clara e outra escura, que se vê em qualquer fundo. O `box-shadow` com três zeros, uma grossura e uma cor desenha uma segunda linha à volta da caixa:
+
+```css
+a:focus-visible {
+  outline: 4px solid #ffd34d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #1f1d2b;
+}
+```
+
+Sobre o cabeçalho escuro, vê-se o amarelo. Sobre um painel claro, vê-se a linha escura, e o amarelo à volta dela. É a que o Sobrevive à Noite usa.
 
 ### O contraste entre o texto e o fundo
 
 Cinzento-claro sobre branco custa a ler a toda a gente, e para quem vê mal fica invisível. A diferença de claridade entre o texto e o fundo chama-se **contraste**. Mede-se com um número: 1 quer dizer nenhum, e 21 é o preto sobre branco. Num texto normal, o mínimo é 4,5.
 
+| Texto | Fundo | Contraste | Chega? |
+| --- | --- | ---: | --- |
+| `#1f1d2b`, quase preto | `#a9d6f5`, o azul do céu | 10,7 | Sim |
+| `#ffffff`, branco | `#7a5230`, a terra | 6,8 | Sim |
+| `#ffffff`, branco | `#a9d6f5`, o azul do céu | 1,5 | Não |
+
 O browser mede-o por ti. No separador Styles, carrega no quadrado colorido ao lado da cor do texto. Na janela de escolher cores, a linha `Contrast ratio` mostra o número do contraste com o fundo e uma marca a dizer se chega.
 
-Quando o fundo tem uma imagem, o browser não sabe que cor fica atrás das letras, e a linha não aparece. Desliga por momentos o `background-image`, no separador Styles, e o contraste aparece, medido com a `background-color`.
+Quando o fundo tem uma imagem, o browser não sabe que cor fica atrás das letras, e a linha não aparece. Desliga por momentos o `background-image`, no separador Styles. O contraste aparece, medido com a `background-color`.
 
 ### As ligações continuam a parecer ligações
 
@@ -713,30 +926,29 @@ No meio de um parágrafo, uma ligação distingue-se do resto do texto pelo subl
 
 Por isso, as ligações dentro do texto ficam sublinhadas. No menu, onde está claro que tudo é uma ligação, podias tirar o sublinhado com `text-decoration: none`.
 
-## Exemplo guiado: a Estante Digital com CSS
+## Exemplo guiado: o Sobrevive à Noite com CSS
 
-Neste exemplo, as três páginas da Estante Digital ganham uma folha de estilos, construída regra a regra. O HTML só ganha o `link` para a folha e as classes das secções e das listas de cartões. Os ficheiros completos estão na pasta [estante-digital-com-css](../exemplos/frontend/estante-digital-com-css/README.md) dos exemplos, para os abrires no browser e no editor.
+Neste exemplo, a página inicial e a da primeira noite, do Sobrevive à Noite, ganham uma folha de estilos, construída regra a regra. A ficha do Warden fica de fora, e a ligação para ela também. O HTML só usa o que viste no tema 02, mais o `link` e as classes `ceu`, `cartoes`, `casa` e `painel`. No cabeçalho, o nome do site era texto e é agora um desenho, com o nome no `alt`. O Sol, que estava ao lado dele, passou para o céu. Os ficheiros estão na pasta [sobrevive-a-noite-com-css](../exemplos/frontend/sobrevive-a-noite-com-css/README.md) dos exemplos. Para o seguires, copia a pasta e apaga tudo o que está no `estilos.css` da tua cópia.
 
-### Passo 1: Partir do wireframe
+### Passo 1: Decidir a cara do site
 
-Tal como o HTML, o CSS não se inventa ao escrever. Antes de abrir o editor, olha-se para o wireframe largo da página inicial e decide-se o que muda de aspeto. Rever: [Passo 7: O wireframe largo da página inicial](01-web-e-planeamento.md#passo-7-o-wireframe-largo-da-página-inicial).
+Antes de abrir o editor, decide-se o aspeto, e ele vem do assunto do site. Este é sobre o Minecraft, e a página pode ser um pedaço do jogo:
 
-| No wireframe | No CSS |
-| --- | --- |
-| Uma faixa no topo, com o nome do site à esquerda e o menu à direita | O `header` com Flexbox, fundo azul e texto branco |
-| O menu numa linha | O `ul` do `nav` com Flexbox, sem bolinhas |
-| Os três grupos de recursos lado a lado | Cada grupo fica por baixo do anterior, e os recursos de cada grupo ficam lado a lado, em fichas de estudo |
+| Na página | O que vai parecer | Com que CSS |
+| --- | --- | --- |
+| O fundo | A terra | Uma imagem pequena, que se repete |
+| O topo, com o título | O céu, com a relva por baixo | Um fundo azul e uma imagem que se repete só para os lados |
+| Cada mob | Um painel do inventário, com relevo | Bordas claras em cima e à esquerda, e escuras nos outros lados |
+| O que o mob larga | Uma casa do inventário | As mesmas bordas, ao contrário |
 
-O aspeto do site vem do assunto dele. A Estante reúne recursos de estudo, e por isso a página faz-se como um caderno. Tem a folha quadriculada, uma ficha de estudo por recurso, com uma cor por tipo, e a dica num post-it. Os títulos, as fichas e a dica vão em letra de mão. O cabeçalho é a capa azul do caderno.
-
-Na última linha da tabela, o CSS afasta-se do wireframe. O Flexbox só arruma os filhos diretos, e as três secções são filhas do `main`, ao lado do título e do parágrafo. Para as pôr lado a lado, era preciso juntá-las numa caixa nova no HTML. Neste exemplo, o HTML fica como está, e o que fica lado a lado são as fichas de cada secção. Rever: [O Flexbox põe os filhos lado a lado](#o-flexbox-põe-os-filhos-lado-a-lado).
+O inventário é a mochila do jogo, um quadro com uma casa para cada coisa. Os cartões dizem também de que lado está cada mob. Um hostil ataca-te, um neutro só te ataca se te meteres com ele, e um pacífico nunca ataca.
 
 ### Passo 2: A folha de estilos e a ligação
 
-Na pasta do site, cria-se o ficheiro `estilos.css`, e em cada uma das três páginas acrescenta-se o `link`, a seguir ao `title`:
+As duas páginas têm o `link`, a seguir ao `title`:
 
 ```html
-<!-- A folha de estilos: o mesmo ficheiro dá o aspeto às três páginas. -->
+<!-- A folha de estilos: o mesmo ficheiro dá o aspeto às duas páginas. -->
 <link rel="stylesheet" href="estilos.css">
 ```
 
@@ -744,35 +956,29 @@ Para confirmar que a ligação funciona, a primeira regra é uma que se nota log
 
 ```css
 body {
-  background-color: #fdfcf8;
-  background-image: url("imagens/quadricula.svg");
+  background-color: #7a5230;
+  background-image: url("imagens/terra.svg");
 }
 ```
 
-A imagem `quadricula.svg`, na pasta `imagens` do exemplo, é uma casa da folha quadriculada, e repete-se até encher a página. Para seguires o exemplo numa pasta tua, copia essa imagem para a pasta `imagens` dela. Recarregada a página, o fundo fica quadriculado, como uma folha de caderno. Se continuar branco, carrega-se no `body`, no separador Elements. Se o Styles mostra a regra do `estilos.css`, a folha está ligada, e falta a imagem ou o caminho do `url` está errado. Se não a mostra, o caminho do `href` ou o nome do ficheiro estão errados.
+Recarregada a página, o fundo enche-se de terra. Se ficar só castanho, o caminho da imagem está errado. Se ficar branco, vê [Nenhuma regra funciona](#nenhuma-regra-funciona).
 
 ### Passo 3: As variáveis e o corpo da página
 
-As cores e o espaço do site ficam com nome, no início do ficheiro. A seguir vem a letra de mão, com o `@font-face`, e o `box-sizing` para todos. A regra do `body` passa a usar as variáveis e substitui a do passo 2:
+As cores e o espaço do site ficam com nome, no início do ficheiro. A seguir vem o `box-sizing` para todos. A regra do `body` passa a usar as variáveis e substitui a do passo 2:
 
 ```css
 :root {
-  --cor-principal: #1f4e8c;
-  --cor-texto: #222222;
-  --cor-fundo: #fdfcf8;
-  --cor-cartao: #ffffff;
-  --cor-borda: #c9d3e0;
-  --cor-linha-ficha: #d64545;
-  --cor-postit: #fff1a1;
-  --cor-ficha-livro: #fff3b8;
-  --cor-ficha-video: #dcebff;
-  --cor-ficha-sitio: #def2dc;
+  --cor-texto: #1f1d2b;
+  --cor-ceu: #a9d6f5;
+  --cor-texto-ceu: #1f1d2b;
+  --cor-terra: #7a5230;
+  --cor-painel: #c9c9c9;
+  --cor-luz: #f7f7f7;
+  --cor-sombra: #6b6b6b;
+  --cor-escura: #1f1d2b;
+  --cor-foco: #ffd34d;
   --espaco: 1rem;
-}
-
-@font-face {
-  font-family: "Patrick Hand";
-  src: url("letras/patrick-hand.ttf");
 }
 
 * {
@@ -781,18 +987,18 @@ As cores e o espaço do site ficam com nome, no início do ficheiro. A seguir ve
 
 body {
   margin: 0;
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-family: Verdana, "DejaVu Sans", sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--cor-texto);
-  background-color: var(--cor-fundo);
-  background-image: url("imagens/quadricula.svg");
+  background-color: var(--cor-terra);
+  background-image: url("imagens/terra.svg");
 }
 ```
 
-A letra passa à do sistema, as linhas afastam-se e o conteúdo encosta aos lados da janela. A letra de mão, a Patrick Hand, está na pasta `letras` do exemplo, com o ficheiro da licença. Para seguires o exemplo numa pasta tua, copia a pasta `letras` inteira. Ainda não aparece: o `@font-face` só lhe dá um nome, e são as regras dos passos seguintes que a usam. Rever: [Uma letra guardada no site](#uma-letra-guardada-no-site).
+A letra passa à Verdana, as linhas afastam-se e o conteúdo encosta aos lados da janela. Três variáveis têm o mesmo valor, `#1f1d2b`, porque servem para coisas diferentes. Um dia, o texto do céu pode mudar sem o resto mudar com ele.
 
-### Passo 4: O cabeçalho
+### Passo 4: O cabeçalho e o menu
 
 ```css
 header {
@@ -803,169 +1009,201 @@ header {
   gap: var(--espaco);
   padding: var(--espaco);
   color: #ffffff;
-  background-color: var(--cor-principal);
+  background-color: var(--cor-escura);
 }
 
 header p {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   margin: 0;
-  padding: 0.25rem 0.75rem;
-  border-radius: 0.25rem;
-  font-family: "Patrick Hand", system-ui, sans-serif;
-  font-size: 1.5rem;
-  color: var(--cor-principal);
-  background-color: #ffffff;
 }
-```
 
-O nome do site vai para a esquerda e o menu para a direita, numa faixa azul, a capa do caderno. O nome fica escrito à mão numa etiqueta branca. O parágrafo do nome também é um contentor flex, para o logótipo e o texto ficarem alinhados pelo meio. O `flex-wrap` deixa o menu passar para baixo do nome numa janela muito estreita.
+header img {
+  display: block;
+}
 
-As ligações do menu continuam azuis, agora sobre o fundo azul, e quase não se veem.
-
-### Passo 5: O menu
-
-```css
 nav ul {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--espaco);
   margin: 0;
   padding: 0;
   list-style: none;
 }
+```
 
+O nome do site vai para a esquerda e o menu para a direita, numa faixa escura. O `flex-wrap` deixa o menu passar para baixo do nome quando não cabem os dois. O nome é uma imagem, um elemento em linha, e o browser deixa-lhe por baixo o espaço das pernas das letras, como a do "p". O `display: block` tira esse espaço.
+
+As ligações do menu continuam azuis, agora sobre o escuro, e quase não se veem. A cor do `header` não lhes chega, porque o browser tem uma regra para o `a`:
+
+```css
 header a {
   color: #ffffff;
 }
 ```
 
-O menu fica numa linha, sem bolinhas nem recuo, com as ligações brancas.
+No inspetor, carrega-se na ligação "Mobs". O separador Styles mostra a regra `header a`, com o branco a valer. Mais abaixo está a regra `a:-webkit-any-link`, marcada `user agent stylesheet`, com a cor riscada.
 
-No inspetor, carrega-se na ligação "Início". O separador Styles mostra a regra `header a`, com `color: #ffffff`, e mais abaixo a regra `a:-webkit-any-link` dos estilos do browser, com a cor riscada. O nome desta última muda de browser para browser, mas está sempre marcada `user agent stylesheet`.
-
-### Passo 6: O conteúdo principal e os títulos
+### Passo 5: O céu e os títulos
 
 ```css
-main {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: var(--espaco);
+.ceu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 1rem;
+  padding-bottom: 4rem;
+  color: var(--cor-texto-ceu);
+  background-color: var(--cor-ceu);
+  background-image: url("imagens/relva.svg");
+  background-repeat: repeat-x;
+  background-position: bottom;
 }
 
-h1,
-h2 {
-  font-family: "Patrick Hand", system-ui, sans-serif;
-  font-weight: normal;
-  color: var(--cor-principal);
+h1 {
+  max-width: 28rem;
+  margin: 0;
+  margin-bottom: var(--espaco);
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+
+h2,
+h3 {
+  margin: 0;
+  font-size: 1.25rem;
   line-height: 1.2;
 }
 ```
 
-O `max-width` impede o texto de se estender por um ecrã largo inteiro, onde as linhas ficavam compridas demais para ler. A margem `0 auto` tem dois valores. O `0` vale para cima e para baixo, e o `auto` dá margens iguais à esquerda e à direita, que põem o `main` ao centro.
+O título fica à esquerda e o Sol à direita, com o mesmo Flexbox do cabeçalho. A relva é uma imagem com 32 píxeis de altura, encostada ao fundo do céu. O `padding-bottom` maior deixa-lhe o espaço. Vem depois do `padding`, que também dá o de baixo, e ganha-lhe nesse lado.
 
-Os títulos passam à letra de mão. Esta letra só tem a grossura normal. Os títulos são grossos nos estilos do browser, e sem o `font-weight: normal` o browser engrossava a letra à força, e ela ficava borrada.
-
-### Passo 7: Os cartões
-
-Na página inicial, cada uma das três listas de recursos ganha a classe `cartoes`, e cada secção a classe do seu tipo:
-
-```html
-<section class="livros">
-  <h2>Livros</h2>
-  <ul class="cartoes">
-```
-
-As outras duas secções ficam com as classes `videos` e `sitios`. E no `estilos.css`:
+### Passo 6: Os cartões dos mobs
 
 ```css
 .cartoes {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espaco);
-  padding: 0;
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 2rem var(--espaco);
   list-style: none;
 }
 
 .cartoes li {
-  flex-basis: 15rem;
+  flex-basis: 17rem;
   flex-grow: 1;
+}
+
+.cartoes li,
+.painel {
   padding: var(--espaco);
-  border: 1px solid var(--cor-borda);
-  border-top: 0.4rem solid var(--cor-linha-ficha);
-  border-radius: 0.25rem;
-  font-family: "Patrick Hand", system-ui, sans-serif;
-  font-size: 1.25rem;
-  line-height: 1.2;
-  background-color: var(--cor-cartao);
-  background-image: url("imagens/linhas.svg");
-  background-position: 0 var(--espaco);
-  background-size: 1.5rem;
+  border: 4px solid;
+  border-color: var(--cor-luz) var(--cor-sombra) var(--cor-sombra) var(--cor-luz);
+  background-color: var(--cor-painel);
 }
 
-.livros li {
-  background-color: var(--cor-ficha-livro);
-}
-
-.videos li {
-  background-color: var(--cor-ficha-video);
-}
-
-.sitios li {
-  background-color: var(--cor-ficha-sitio);
+.cartoes p {
+  margin: 0.25rem 0;
+  margin-bottom: 0.5rem;
 }
 ```
 
-Cada cartão passa a ser uma ficha de estudo escrita à mão, dois lado a lado em cada secção. A linha vermelha é uma borda só num lado, a de cima, e vem depois do `border`, para lhe ganhar nesse lado. As linhas azuis vêm de outra imagem pequena que se repete, a `linhas.svg`, da mesma pasta `imagens` do exemplo. O texto só começa depois do espaço interior, e o `background-position` desce as linhas o mesmo, 1rem.
+Num ecrã muito largo, a lista não passa dos 66rem e fica ao centro.
 
-Cada linha de texto tem 1.25rem vezes 1.2, ou seja 1.5rem, e o `background-size` dá a mesma altura a cada linha azul. Assim, cada linha de texto fica por cima de uma linha azul, mesmo quando se aumenta a letra no browser. As listas da página do livro não mudam, porque não têm a classe.
+O aspeto de painel está numa regra com dois seletores, porque os painéis da outra página são iguais aos cartões. A largura dos cartões fica à parte, porque só serve para eles.
 
-As três últimas regras dão a cada tipo a sua cor de ficha: amarela nos livros, azul nos vídeos e verde nos sítios. Têm a mesma especificidade da `.cartoes li`, uma classe e um elemento, e vêm depois dela. Por isso ganham-lhe, e o fundo branco passa à cor do tipo. Rever: [A especificidade: o seletor mais preciso ganha](#a-especificidade-o-seletor-mais-preciso-ganha).
+### Passo 7: A casa do inventário
 
-### Passo 8: A dica, as ligações e o rodapé
+Cada cartão tem o desenho do que o mob larga, com a classe `casa`:
 
 ```css
-aside {
-  margin-top: var(--espaco);
-  padding: var(--espaco);
-  max-width: 30rem;
-  font-family: "Patrick Hand", system-ui, sans-serif;
-  font-size: 1.25rem;
-  background-color: var(--cor-postit);
+.casa {
+  float: right;
+  width: 5rem;
+  height: 5rem;
+  margin-left: var(--espaco);
+  padding: 0.5rem;
+  border: 4px solid;
+  border-color: #4a4a4a var(--cor-luz) var(--cor-luz) #4a4a4a;
+  background-color: #8f8f8f;
+}
+```
+
+O relevo está ao contrário do painel, com o escuro em cima e à esquerda, e por isso a casa parece funda. O `float: right` encosta a imagem à direita da caixa, e o texto passa-lhe ao lado, como numa revista. Serve só para isto. Para arrumar caixas, usa-se o Flexbox. Estas cores não têm variável, porque só se usam aqui.
+
+### Passo 8: A outra página e o rodapé
+
+A página "A primeira noite" tem dois painéis, um deles com uma tabela:
+
+```css
+.painel {
+  max-width: 44rem;
+  margin: 2rem auto;
 }
 
-a:hover {
-  text-decoration-thickness: 3px;
+.painel p {
+  margin-bottom: 0;
 }
 
-a:focus-visible {
-  outline: 3px solid var(--cor-principal);
-  outline-offset: 2px;
+main a {
+  color: #12308a;
 }
 
-header a:focus-visible {
-  outline-color: #ffffff;
+table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.5rem 0;
+  padding-right: 0.5rem;
+  border-bottom: 2px solid var(--cor-sombra);
+  text-align: left;
 }
 
 footer {
   padding: var(--espaco);
-  border-top: 1px solid var(--cor-borda);
   font-size: 0.875rem;
-  text-align: center;
+  color: #ffffff;
+  background-color: var(--cor-escura);
+}
+
+footer p {
+  margin: 0;
 }
 ```
 
-A dica da página do livro fica num post-it amarelo, escrita à mão e mais estreita do que a página. O rodapé fica com letra mais pequena, ao centro. O ficheiro completo, com um comentário por regra, é o [estilos.css](../exemplos/frontend/estante-digital-com-css/estilos.css) da pasta do exemplo.
+O azul do browser sobre o cinzento do painel cansa a vista. A regra `main a` escurece-o, de 5,7 para 7 de contraste, e deixa o sublinhado como estava. Na tabela, o `border-collapse: collapse` junta as bordas das células, e cada linha fica com um só traço por baixo.
 
-### Passo 9: Verificar
+### Passo 9: O foco
 
-Com a folha de estilos pronta, repete-se a verificação do tema 02, e acrescentam-se três coisas. Rever: [Verificar uma página](02-html-e-semantica.md#verificar-uma-página).
+```css
+a:focus-visible {
+  outline: 4px solid var(--cor-foco);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cor-escura);
+}
+```
 
-O foco: com a tecla Tab, o foco passa por "Início", "Sobre" e "Primeiros passos na Web", por esta ordem, a ordem do HTML. A moldura é branca no cabeçalho e azul no conteúdo.
+É a moldura de duas cores, da Parte 8. O ficheiro completo, com um comentário por regra, é o [estilos.css](../exemplos/frontend/sobrevive-a-noite-com-css/estilos.css) da pasta do exemplo.
 
-A largura: estreitando a janela do browser o mais que dá, os cartões ficam uns por baixo dos outros e o menu continua a caber. Com o zoom do browser a 200%, com Ctrl e a tecla +, acontece o mesmo. Em nenhum dos dois casos aparece uma barra de deslocamento horizontal.
+### Passo 10: Verificar
 
-O contraste: o texto branco sobre o azul do cabeçalho tem um contraste de cerca de 8. O texto cinzento-escuro sobre a folha tem cerca de 15,5, medido com o `background-image` desligado. Os dois passam bem os 4,5.
+Com a folha pronta, repete-se a verificação do tema 02, e acrescentam-se três coisas. Rever: [Verificar uma página](02-html-e-semantica.md#verificar-uma-página).
+
+O foco: com a tecla Tab, passa por "Mobs" e "A primeira noite" e, na segunda página, por "que mobs podes encontrar". A moldura vê-se nas três.
+
+A largura: estreitando a janela, os cartões passam de três por linha para dois, e depois para um. O do Warden passa às vezes mais cedo para a linha de baixo, porque os corações dele não encolhem. O menu passa para baixo do nome quando já não cabem os dois.
+
+O contraste: o branco sobre o cabeçalho tem 16,6 e o texto do céu 10,7. Nos painéis, o texto tem 10 e a ligação 7. Passam todos os 4,5. O céu mede-se com o `background-image` desligado.
 
 ## Erros frequentes
 
@@ -973,17 +1211,17 @@ O contraste: o texto branco sobre o azul do cabeçalho tem um contraste de cerca
 
 O que se vê: a página tem o aspeto de sempre, como se a folha de estilos não existisse.
 
-Porque acontece: o browser não encontrou o ficheiro. O `href` do `link` não corresponde ao nome do ficheiro, falta o `rel="stylesheet"`, ou o ficheiro chama-se `estilos.css.txt`, porque foi criado fora do VS Code.
+Porque acontece: o browser não encontrou o ficheiro. O `href` do `link` não corresponde ao nome do ficheiro, ou falta o `rel="stylesheet"`. Pode também o ficheiro chamar-se `estilos.css.txt`, porque foi criado fora do VS Code.
 
-Como se corrige: compara letra a letra o `href` com o nome do ficheiro, na mesma pasta. No separador Elements, carrega no `body`: se o separador Styles não mostra nenhuma regra do `estilos.css`, o ficheiro não foi carregado.
+Como se corrige: compara letra a letra o `href` com o nome do ficheiro, na mesma pasta. No separador Elements, carrega no `body`: se o Styles não mostra nenhuma regra do `estilos.css`, o ficheiro não foi carregado.
 
-### Uma regra não faz nada
+### Várias regras deixam de funcionar ao mesmo tempo
 
-O que se vê: uma regra não muda a página. No separador Styles, a declaração aparece riscada, com um pequeno triângulo amarelo ao lado.
+O que se vê: várias regras seguidas deixam de funcionar, e outras, mais abaixo, ainda funcionam em parte da página.
 
-Porque acontece: a propriedade ou o valor estão mal escritos, como `colour` em vez de `color`, ou `16 px`, com um espaço. Pode também faltar um ponto e vírgula na linha anterior, ou uma chaveta.
+Porque acontece: falta a chaveta de fecho de uma regra. O browser lê as regras seguintes como se estivessem dentro da que ficou aberta, e elas só apanham o que está dentro dela.
 
-Como se corrige: passa o rato pelo triângulo, que diz se a propriedade é desconhecida ou se o valor é inválido. Confirma os dois pontos, o ponto e vírgula e as chavetas.
+Como se corrige: procura a primeira regra que falha e confirma as chavetas das que estão acima dela. O VS Code pinta o par quando pões o cursor numa chaveta.
 
 ### A regra da classe não apanha nada
 
@@ -993,43 +1231,17 @@ Porque acontece: no HTML, a classe foi escrita com o ponto, `class=".cartoes"`. 
 
 Como se corrige: no HTML, a classe escreve-se sem ponto. No CSS, com ponto. E os nomes têm de ser exatamente iguais, sem acentos.
 
-### A regra está certa, mas perde
-
-O que se vê: a declaração aparece riscada no separador Styles, sem triângulo amarelo, e outra regra, mais acima, dá o valor que fica.
-
-Porque acontece: a outra regra é mais específica, ou vem depois no ficheiro.
-
-Como se corrige: lê no separador Styles a regra que ganhou e a linha de onde vem. Torna o teu seletor mais específico, ou junta a declaração à regra que está a ganhar, em vez de usar `!important`.
-
-### Aparece uma barra de deslocamento horizontal
-
-O que se vê: a página mexe para o lado, e há uma parte em branco à direita.
-
-Porque acontece: uma caixa é mais larga do que a janela. Quase sempre é uma caixa com `width: 100%` e `padding`, sem o `box-sizing: border-box`, ou uma caixa com uma largura fixa grande, em píxeis.
-
-Como se corrige: confirma que o `box-sizing: border-box` está no início da folha de estilos. No Elements, passa o rato pelas caixas até encontrares a que sai pelo lado direito, e vê no Computed a largura dela.
-
-### O display: flex não fez nada
-
-O que se vê: os elementos continuam uns por baixo dos outros.
-
-Porque acontece: o `display: flex` foi posto nos itens, e não no pai deles. Para pôr os `li` lado a lado, o `display: flex` vai no `ul`.
-
-Como se corrige: põe o `display: flex` no elemento que contém diretamente as caixas que queres arrumar.
-
 ## Palavras novas deste guia
 
-- Regra: um seletor e, entre chavetas, as declarações que se aplicam aos elementos que ele escolhe.
+- Regra: um seletor e, entre chavetas, as declarações, cada uma com a sua propriedade e o seu valor.
 - Seletor: a parte da regra que diz a que elementos ela se aplica.
-- Declaração: uma propriedade e um valor, como `color: #1f4e8c;`. A propriedade é o que se muda, e o valor é como fica.
-- Folha de estilos: um ficheiro `.css` com as regras de um site, ligado às páginas com o elemento `link`.
-- Estilos do browser: o aspeto por omissão que o browser dá a cada elemento. As tuas regras ganham-lhes sempre.
+- Estilos do browser: o aspeto de partida que o browser dá a cada elemento. As tuas regras ganham-lhes sempre.
 - Classe: um nome que se dá a elementos com o atributo `class`, para o CSS os escolher com um ponto à frente.
 - Seletor descendente: dois seletores separados por um espaço, que escolhe os elementos que estão dentro de outros.
 - Herança: a passagem de algumas propriedades, como a cor do texto, do pai para os filhos.
 - Especificidade: a precisão de um seletor. Entre as tuas regras que discordam, ganha a mais específica.
 - Cascata: a forma como o browser escolhe a regra que ganha. Primeiro, as tuas ganham às do browser; depois decide a especificidade e, por fim, a ordem no ficheiro.
-- Variável de CSS: um nome, começado por dois hífens, que guarda um valor para se usar com `var()`.
+- Variável de CSS: um nome, começado por dois hífenes, que guarda um valor para se usar com `var()`.
 - Modelo de caixa: a forma de ver cada elemento como uma caixa, com o conteúdo, o espaço interior, a borda e a margem.
 - Elemento de bloco: um elemento que começa numa linha nova e ocupa a largura do pai, como o `p`.
 - Elemento em linha: um elemento que fica no meio do texto, como o `a`.
@@ -1040,20 +1252,7 @@ Como se corrige: põe o `display: flex` no elemento que contém diretamente as c
 - Pseudo-classe: um seletor de estado, como `:hover`, escrito com dois pontos a seguir ao seletor, que o browser aplica conforme o que acontece ao elemento.
 - Contraste: a diferença de claridade entre o texto e o fundo, medida de 1 a 21.
 
-As propriedades deste guia, e o que cada uma faz:
-
-- `color`, `background-color` e `background-image`: a cor do texto, a cor do fundo e uma imagem de fundo.
-- `background-position` e `background-size`: onde começa a imagem de fundo e o tamanho dela.
-- `font-family`, `font-size`, `font-weight`, `line-height` e `text-align`: o tipo de letra, o tamanho, a grossura, a altura da linha e o alinhamento do texto.
-- `@font-face`: a regra que dá um nome a uma letra guardada num ficheiro do site.
-- `width` e `max-width`: a largura e a largura máxima. `box-sizing`: o que a largura mede.
-- `padding`, `border`, `border-radius` e `margin`: o espaço interior, a borda, os cantos redondos e a margem.
-- `display`: o comportamento da caixa, como `block`, `inline` ou `flex`.
-- `list-style`: as bolinhas ou os números de uma lista. `text-decoration-thickness`: a grossura do sublinhado.
-- `gap`, `justify-content`, `align-items` e `flex-wrap`: o espaço, a posição, o alinhamento e a passagem à linha seguinte dos itens de um contentor flex.
-- `flex-basis` e `flex-grow`: a largura de partida de um item e se ele cresce.
-- `position`: como a caixa se põe na página, com os valores `static`, `relative`, `absolute`, `fixed` e `sticky`. `top`, `right`, `bottom` e `left`: as distâncias que o `position` usa.
-- `outline` e `outline-offset`: a moldura por fora da borda e o afastamento dela.
+As propriedades deste guia, e o que cada uma faz, estão na [folha de consulta de CSS](../consulta/css-formas-e-propriedades.md).
 
 ## O que vem a seguir
 
