@@ -163,12 +163,7 @@ Trocas as três colunas fixas por tantas colunas quantas couberem, cada uma com 
      grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
    ```
 
-   Na regra `.cartoes li`, apaga as linhas do `flex-basis` e do `flex-grow`, que só servem no Flexbox. Muda o comentário da regra `.cartoes` para dizer o que ela faz agora:
-
-   ```css
-   /* A lista dos cartões, sem bolinhas nem recuo, numa grelha com tantas colunas
-      quantas couberem, cada uma com pelo menos 15rem. */
-   ```
+   Na regra `.cartoes li`, apaga as linhas do `flex-basis` e do `flex-grow`, que só servem no Flexbox. Acerta o comentário da regra `.cartoes`, que agora é uma grelha.
 
 2. Guarda e recarrega, nas três larguras de amostra. O que deves ver, no exemplo:
 
@@ -190,7 +185,7 @@ Trocas as três colunas fixas por tantas colunas quantas couberem, cada uma com 
    git commit -m "Arruma os cartões numa grelha"
    ```
 
-   O que deves ver: o `git diff --staged` é comprido e aparece aos bocados; sai com a tecla `q`. O commit responde `3 files changed`, ou `2 files changed`, se o teu item novo não tem desenho.
+   O que deves ver: o `git diff --staged` é comprido e aparece aos bocados. O commit responde `3 files changed`, ou `2 files changed`, se o teu item novo não tem desenho.
 
 ### Paragem 4
 
@@ -217,7 +212,7 @@ Pões duas partes da página inicial lado a lado nos ecrãs largos. Rever: [Uma 
    </div>
    ```
 
-   Os `...` são o conteúdo que as secções já têm. Para acertar a indentação, usa o Format Document: Shift+Alt+F, ou Shift+Option+F no Mac.
+   Os `...` são o conteúdo que as secções já têm. Para acertar a indentação, usa o [Format Document](../02-html-e-semantica.md#a-indentação-mostra-o-que-está-dentro-de-quê).
 
 2. No fim de `estilos.css`, acrescenta a regra de base da caixa e a media query:
 
@@ -325,7 +320,7 @@ Fazes a verificação completa nas duas páginas e envias o trabalho para o GitH
 
 1. Na barra de dispositivos, abre cada página a 320, a 768 e a 1280. Depois arrasta devagar a margem direita da página, a partir de 320, até onde der. O que deves ver: em nenhuma largura a página mexe para o lado. Se mexer, encontra a caixa que sai, como na fase 1, e corrige-a.
 
-2. Fecha as ferramentas do programador, com F12, e maximiza a janela do browser. Carrega em Ctrl e na tecla + cinco vezes, ou Cmd e + no Mac, até o browser mostrar 200%. O que deves ver: a página com letra grande, e sem mexer para o lado. Com o zoom, a página fica com metade da largura, e a arrumação muda como se o ecrã fosse mais estreito. Volta ao zoom normal com Ctrl e 0, ou Cmd e 0 no Mac.
+2. Fecha as ferramentas do programador, com F12, e maximiza a janela do browser. Põe o zoom do browser a 200%. O que deves ver: a página com letra grande, e sem mexer para o lado. Com o zoom, a página fica com metade da largura, e a arrumação muda como se o ecrã fosse mais estreito. No fim, volta aos 100%.
 
 3. Abre as ferramentas e liga outra vez a barra de dispositivos, com a largura em 320. Carrega num sítio sem texto da página e, a seguir, várias vezes na tecla Tab. Repete a 1280. O que deves ver: o foco passa pelas ligações pela ordem do HTML, e a moldura do foco vê-se sempre.
 
@@ -352,7 +347,7 @@ Primeiro, as verificações rápidas:
 1. Guardaste o ficheiro? Um ficheiro por guardar tem uma bolinha no separador do VS Code.
 2. Recarregaste a página? Se continuar igual depois do F5, carrega em Ctrl+F5, ou Cmd+Shift+R no Mac. O browser é obrigado a ler o CSS outra vez.
 3. A regra aparece no separador Styles? Carrega no elemento, no separador Elements, e procura a regra. Se estiver riscada, outra regra está a ganhar-lhe.
-4. Falta-te um gesto, como abrir a pasta do site ou o `registo.md`? Estão no [laboratório 02](02-html-e-semantica-laboratorio.md#preparar-o-projeto).
+4. Falta-te um gesto? Vê como se [abre uma pasta](01-web-e-planeamento-laboratorio.md#preparar-o-projeto), se [encontra o `registo.md`](02-html-e-semantica-laboratorio.md#o-registomd-ficou-dentro-da-pasta-do-site-ou-não-o-encontras) e se [põe o zoom a 200%](03-css-e-flexbox-laboratorio.md#fase-8-o-espaço-entre-os-itens-e-o-alinhamento). Se o `git diff` não deixar escrever no terminal, vê [como se sai dele](../../02-git/laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#a-última-linha-do-terminal-é--ou-end).
 
 ### A barra de dispositivos não aparece
 

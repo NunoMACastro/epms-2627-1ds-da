@@ -215,8 +215,6 @@ A página `convidado.html` tem a sua folha, `convidado.css`, e no telemóvel fog
 - em todas as larguras, o desenho mantém a proporção;
 - a 1280, o desenho tem 600 por 300 píxeis.
 
-Por cima de cada regra ou linha que acrescentaste ou mudaste, escreve num comentário que causa ela corrige.
-
 Rever: [A página testa-se em várias larguras, com o zoom e com o teclado](../04-responsividade-e-grid.md#a-página-testa-se-em-várias-larguras-com-o-zoom-e-com-o-teclado).
 
 <details>
@@ -236,7 +234,7 @@ Depois de cada correção, volta a testar a 320 píxeis. A página pode continua
 - A 320, a 768 e a 1280 píxeis, nenhuma das quatro páginas mexe para o lado, e as imagens mantêm a proporção.
 - Os clips, os pensos e as miniaturas têm o número de colunas pedido em cada largura, e o último tem a largura dos outros.
 - Os mais vistos, os anúncios e o direto ficam numa coluna no telemóvel e lado a lado nos ecrãs largos.
-- Os comentários têm a conta dos pensos, a dos anúncios, a razão do ponto de mudança do direto e as causas da página do convidado.
+- Os comentários têm a conta dos pensos, a dos anúncios e a razão do ponto de mudança do direto.
 - O `bastidores.css` acaba com o relatório de um erro, em três linhas.
 - O `respostas.md` tem as respostas dos exercícios 7 e 10.
 - Entregas a pasta do canal, com as páginas, as folhas de estilos e o `respostas.md`, como o professor indicar.
