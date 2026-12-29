@@ -13,7 +13,7 @@ A página de um canal inventado, com clips de coisas que correm mal. Tem o HTML 
 
 ## Como usar
 
-Descarrega o ZIP da disciplina e copia esta pasta para a pasta da ficha. Trabalha na tua cópia. Abre o `index.html` no browser, com duplo clique.
+Descarrega o ZIP da disciplina e copia esta pasta para fora do teu site. Trabalha na tua cópia. Abre o `index.html` no browser, com duplo clique.
 
 O que deves ver: o nome do canal, o quadro com o número 4, os seis clips e a caixa "Falhar em direto". Carregar nos botões não faz nada.
 

@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: JavaScript e DOM
 
-Nesta ficha, passas código de Python para JavaScript e pões a funcionar os botões de um canal de clips. Os exercícios 1 a 14 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-sem-javascript](../../exemplos/frontend/falhei-outra-vez-sem-javascript/README.md), fora do teu site, e põe as respostas escritas num `respostas.md` lá dentro. Para rever: o [guia do tema](../06-javascript-e-dom.md) e o [laboratório](../laboratorios/06-javascript-e-dom-laboratorio.md).
+Nesta ficha, passas código de Python para JavaScript e pões a funcionar os botões de um canal de clips. Os exercícios 1 a 15 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-sem-javascript](../../exemplos/frontend/falhei-outra-vez-sem-javascript/README.md), fora do teu site, e põe as respostas escritas num `respostas.md` lá dentro. Para rever: o [guia do tema](../06-javascript-e-dom.md) e o [laboratório](../laboratorios/06-javascript-e-dom-laboratorio.md).
 
 ## Só na consola
 
@@ -123,7 +123,7 @@ Rever: [O `addEventListener` liga um clique a uma função](../06-javascript-e-d
 
 ### Exercício 9: Falhei outra vez
 
-Um clique em "Falhei outra vez" põe os dias a 0. O recorde começa em 6. Se os dias que acabaram eram mais do que o recorde, passam a ser o recorde, e o parágrafo diz `Recorde novo: 7 dias`. Se não eram, o recorde fica igual, e o parágrafo diz `Recorde: 6 dias`.
+Um clique em "Falhei outra vez" põe os dias a 0. O recorde começa em 6. Se os dias antes de falhar eram mais do que o recorde, esse número passa a ser o recorde, e o parágrafo diz `Recorde novo: 7 dias`. Se não eram, o recorde fica igual, e o parágrafo diz `Recorde: 6 dias`.
 
 Em cada caso, começa com a página acabada de abrir:
 
@@ -149,7 +149,13 @@ O botão "Mostrar o final", no clip do gato, mostra o parágrafo que está escon
 
 Rever: [Mostrar e esconder é pôr e tirar uma classe](../06-javascript-e-dom.md#mostrar-e-esconder-é-pôr-e-tirar-uma-classe) e [Um botão desativado não responde](../06-javascript-e-dom.md#um-botão-desativado-não-responde).
 
-### Exercício 11: Seguir
+### Exercício 11: As regras da chamada
+
+Na caixa do direto, o botão "Regras da chamada" mostra a lista de regras que está escondida por baixo dele. Outro clique volta a escondê-la. O texto do botão não muda.
+
+Rever: [Mostrar e esconder é pôr e tirar uma classe](../06-javascript-e-dom.md#mostrar-e-esconder-é-pôr-e-tirar-uma-classe).
+
+### Exercício 12: Seguir
 
 Quem segue o canal vê uma frase secreta, que está escondida por baixo do botão "Seguir". Um clique mostra-a, e o botão passa a dizer quantas pessoas já seguem, com o número tirado de uma constante com o valor 1240. Outro clique deixa de seguir.
 
@@ -163,7 +169,7 @@ Confirma que o botão funciona com Enter e com a barra de espaços.
 
 Rever: [Mostrar e esconder é pôr e tirar uma classe](../06-javascript-e-dom.md#mostrar-e-esconder-é-pôr-e-tirar-uma-classe).
 
-### Exercício 12: A chamada do direto
+### Exercício 13: A chamada do direto
 
 Nos diretos, quem quer falhar com o canal entra numa chamada de vídeo com 5 lugares, guardados na constante `lugaresNaChamada`. Quando a página abre, o parágrafo da chamada mostra o total, tirado da constante. Cada clique em "Entrou mais um" conta mais uma pessoa e atualiza o parágrafo. Quando se ocupa o último lugar, o botão passa a dizer "Chamada cheia" e fica desativado.
 
@@ -177,7 +183,7 @@ Testa também com a constante a 6: o parágrafo começa em "Na chamada: 0 de 6",
 
 Rever: [Um botão desativado não responde](../06-javascript-e-dom.md#um-botão-desativado-não-responde) e [O `const` não muda, o `let` muda](../06-javascript-e-dom.md#o-const-não-muda-o-let-muda).
 
-### Exercício 13: Quanto falta para o direto
+### Exercício 14: Quanto falta para o direto
 
 Guarda numa constante quantos minutos faltam para o direto. Quando a página abre, o parágrafo com o `id` `direto` muda conforme esse número. Com 10 minutos, ou menos, fica com a classe `quase`. Com mais de 10, fica sem ela. O texto também muda:
 
@@ -187,11 +193,11 @@ Guarda numa constante quantos minutos faltam para o direto. Quando a página abr
 | 10 | Está quase: faltam 10 minutos. | Sim |
 | 35 | Ainda dá para lanchar: faltam 35 minutos. | Não |
 
-O texto vem de uma função tua, `textoDoDireto(minutos)`, que o devolve e não muda a página. Assim, podes testá-la na consola com os três valores, sem mudares a constante.
+O texto vem de uma função tua, `textoDoDireto(minutos)`, que o devolve e não muda a página. Assim, podes testá-la na consola com os três valores. Para veres a classe, muda a constante e recarrega. No fim, deixa os 35 minutos.
 
 Rever: [Uma condição decide se a página muda](../06-javascript-e-dom.md#uma-condição-decide-se-a-página-muda) e [Uma função com nome guarda um bloco de código](../06-javascript-e-dom.md#uma-função-com-nome-guarda-um-bloco-de-código).
 
-### Exercício 14: Os três erros do colega
+### Exercício 15: Os três erros do colega
 
 Um colega fez outra versão, só com o final do clip e com os dias, e a página não funciona como devia. Faz uma cópia do `index.html` com o nome `erros.html`. Na linha do `script` da cópia, troca `canal.js` por `erros.js`, para a página ter um só script. Cria o `erros.js` com este código, que tem três erros de propósito:
 
@@ -243,13 +249,13 @@ A consola não mostra nenhum dos três erros, porque o script corre até ao fim 
 ## Desafios
 
 1. Quando a chamada enche, aparece por baixo do botão a frase "Já não cabe ninguém. Vê a gravação.", que até aí está escondida.
-2. Um botão "Pausa", na caixa do direto, esconde a lista dos clips e passa a dizer "Voltar". Durante a pausa, o "Entrou mais um" fica desativado. No fim da pausa, tudo volta ao que estava, mas o botão continua desativado se a chamada já estiver cheia.
+2. Um botão "Pausa", na caixa do direto, esconde a lista dos clips e passa a dizer "Voltar". Durante a pausa, o "Entrou mais um" fica desativado. No fim da pausa, tudo volta ao que estava, mas o "Entrou mais um" continua desativado se a chamada já estiver cheia.
 
 ## Critérios de conclusão
 
 - O `respostas.md` tem as duas respostas do exercício 2, e o `treino.js` tem a decisão e a função dos exercícios 3 e 4.
-- O `canal.js` faz os exercícios 5 a 13, e a consola não mostra erros.
-- Todos os casos das tabelas foram testados, também com a constante do exercício 12 a 6.
+- O `canal.js` faz os exercícios 5 a 14, e a consola não mostra erros.
+- Todos os casos das tabelas foram testados, também com a constante do exercício 13 a 6.
 - No `erros.html`, o final do clip aparece, os dias vão de 4 a 7, e o botão fica desativado no fim. O `erros.js` acaba com as três linhas sobre um dos erros.
 - Entregas a pasta com a tua cópia do canal, como o professor indicar.
 
