@@ -376,15 +376,9 @@ O que muda é a forma como a página chega ao browser:
 | Com duplo clique | `file://` | Não carregam, por segurança |
 | Pelo servidor local | `http://127.0.0.1` | Carregam |
 
-Para trabalhar no teu computador, chega o servidor local do Python, do tema 05. Na pasta da página, no terminal:
+Para trabalhar no teu computador, chega o servidor local do Python, do tema 05, ligado na pasta da página. Aberta em `http://127.0.0.1:8000`, a página já mostra os cartões. Rever: [Um servidor local serve uma pasta por HTTP](05-acessibilidade-e-frameworks-de-css.md#um-servidor-local-serve-uma-pasta-por-http).
 
-```bash
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-Se o terminal não reconhecer o comando `python`, usa `py`, no Windows, ou `python3`, no macOS. Depois abre-se o endereço `http://127.0.0.1:8000` no browser, e os cartões aparecem. O servidor fica a correr enquanto o terminal estiver aberto, e desliga-se com Ctrl+C.
-
-Com o servidor, há mais uma coisa a saber. O browser guarda uma cópia dos ficheiros que recebe, a cache do tema 05. Ao recarregar, pode usar a cópia antiga de um ficheiro que mudaste, e parece que a mudança não funcionou. Por isso, enquanto trabalhas com o servidor, deixa as ferramentas do programador abertas, com a caixa Disable cache do separador Network marcada. Rever: [Um framework tem vantagens e custos](05-acessibilidade-e-frameworks-de-css.md#um-framework-tem-vantagens-e-custos).
+Com os módulos, a cache nota-se mais. Ao recarregar, o browser pode usar a cópia antiga de um módulo que mudaste, e parece que a mudança não funcionou. Enquanto trabalhas com o servidor, deixa as ferramentas do programador abertas, com a caixa Disable cache marcada. Rever: [Um framework tem vantagens e custos](05-acessibilidade-e-frameworks-de-css.md#um-framework-tem-vantagens-e-custos).
 
 ## Exemplo guiado: o Sobrevive à Noite com formulário
 

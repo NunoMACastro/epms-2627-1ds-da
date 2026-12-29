@@ -48,7 +48,7 @@ function inscrever(evento) {
   evento.preventDefault();
   const nome = campoNome.value.trim();
 
-  const mensagem = verificarNome(nome, inscritos);
+  const mensagem = verificarNome(nome);
   if (mensagem !== "") {
     erroNome.textContent = mensagem;
     campoNome.setAttribute("aria-invalid", "true");

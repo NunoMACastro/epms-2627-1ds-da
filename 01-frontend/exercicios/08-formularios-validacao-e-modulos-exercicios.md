@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Formulários, validação e módulos
 
-Nesta ficha, um canal de clips passa a receber ideias e inscrições. Escreves um formulário de raiz, confirmas o que lá se escreve e separas as regras em módulos. Os exercícios 1 a 14 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-com-formularios](../../exemplos/frontend/falhei-outra-vez-com-formularios/README.md), fora do teu site: cada página já está ligada ao seu script. Para rever: o [guia do tema](../08-formularios-validacao-e-modulos.md) e o [laboratório](../laboratorios/08-formularios-validacao-e-modulos-laboratorio.md).
+Nesta ficha, um canal de clips passa a receber ideias e inscrições. Escreves os formulários, confirmas o que lá se escreve e separas as regras em módulos. Os exercícios 1 a 15 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-com-formularios](../../exemplos/frontend/falhei-outra-vez-com-formularios/README.md), fora do teu site: cada página já está ligada ao seu script. Para rever: o [guia do tema](../08-formularios-validacao-e-modulos.md) e o [laboratório](../laboratorios/08-formularios-validacao-e-modulos-laboratorio.md).
 
 ## Só na consola
 
@@ -56,7 +56,7 @@ Rever: [O formulário junta os campos e o botão de enviar](../08-formularios-va
 
 ### Exercício 4: O envio
 
-No `ideias.js`, trata o envio do formulário. A página deixa de recarregar, e a consola mostra a ideia e o sítio, como `Fritar gelo (casa)`. Testa com o botão e com o Enter.
+No `ideias.js`, trata o envio do formulário. A página deixa de recarregar, e a consola mostra a ideia e o sítio, como `Fritar gelo (casa)`. Testa com o botão e com o Enter, no campo da ideia. Antes, apaga o `?` que o exercício 3 deixou no fim do endereço: se ele voltar, a página recarregou.
 
 Rever: [O `preventDefault` impede o envio de recarregar a página](../08-formularios-validacao-e-modulos.md#o-preventdefault-impede-o-envio-de-recarregar-a-página).
 
@@ -88,7 +88,7 @@ Rever: [O HTML recusa o que pode, com `required` e `maxlength`](../08-formulario
 
 ### Exercício 7: A mensagem junto do campo
 
-Copia para o `ideias.js` a função `verificarIdeia` do exercício 2 e usa-a no envio. Com uma ideia só com espaços, nada entra na lista, e a mensagem aparece por baixo do campo. O campo fica ligado à mensagem e marcado como errado, e recebe o foco.
+Copia para o `ideias.js` a função `verificarIdeia` do exercício 2 e usa-a no envio. Com uma ideia só com espaços, nada entra na lista, e a mensagem aparece por baixo do campo. O campo fica ligado à mensagem e marcado como errado, e recebe o foco. A confirmação da ideia anterior desaparece.
 
 | Envias, pela ordem | O que deves ver |
 | --- | --- |
@@ -109,9 +109,22 @@ Rever: [Um módulo exporta o que outros ficheiros importam](../08-formularios-va
 
 ## A inscrição no direto
 
-Quem quer falhar em direto inscreve-se. Há cinco lugares na cozinha e uma só câmara. Estes exercícios fazem-se no `inscricoes.html`, que já tem o formulário, e no `inscricoes.js`.
+Quem quer falhar em direto inscreve-se. Há cinco lugares na cozinha e uma só câmara. Estes exercícios fazem-se no `inscricoes.html`, que já tem o princípio do formulário, e no `inscricoes.js`.
 
-### Exercício 9: As regras da inscrição
+### Exercício 9: Os campos que faltam
+
+O formulário da inscrição só tem o nome e o botão. No lugar do comentário "Os outros campos entram aqui", escreve os dois campos que faltam, cada um no seu `<p>`, com o rótulo antes:
+
+| O rótulo | O campo | O `id` |
+| --- | --- | --- |
+| O que vais fazer | Uma lista para escolher: cozinhar, provar, filmar ou limpar. Abre em "Escolhe uma tarefa" | `tarefa` |
+| A tua idade | Um número | `idade` |
+
+Carregar em cada rótulo leva ao campo dele.
+
+Rever: [O formulário junta os campos e o botão de enviar](../08-formularios-validacao-e-modulos.md#o-formulário-junta-os-campos-e-o-botão-de-enviar).
+
+### Exercício 10: As regras da inscrição
 
 Só com atributos do HTML:
 
@@ -137,7 +150,7 @@ Se o browser aceitar o "Escolhe uma tarefa", vê o que um script leria nesse cam
 
 </details>
 
-### Exercício 10: Os inscritos e a idade média
+### Exercício 11: Os inscritos e a idade média
 
 Com tudo certo, a pessoa entra no fim da lista, como "Rita, cozinhar, 15 anos", e o formulário fica limpo. Por baixo do botão aparece "Rita vai falhar em direto.". O parágrafo por cima da lista diz quantos são os inscritos e a idade média deles, calculada pelo script.
 
@@ -159,9 +172,9 @@ A média é a soma das idades a dividir pelo número de inscritos. A soma pode f
 
 </details>
 
-### Exercício 11: As mensagens junto dos campos
+### Exercício 12: As mensagens junto dos campos
 
-O script passa a confirmar duas regras que o HTML não vê. O nome não pode ter só espaços, nem repetir o de um inscrito, com maiúsculas ou sem elas. E só uma pessoa pode filmar, porque há uma só câmara. Cada regra fica numa função, que recebe o que se escreveu e a lista dos inscritos. Devolve a mensagem de erro, ou `""` quando está tudo certo.
+O script passa a confirmar duas regras que o HTML não vê. O nome não pode ter só espaços, nem repetir o de um inscrito, com maiúsculas ou sem elas. E só uma pessoa pode filmar, porque há uma só câmara. Cada regra fica numa função, que recebe o que se escreveu e a lista dos inscritos. Devolve a mensagem de erro, ou `""` quando está tudo certo. O nome já tem o sítio da mensagem no HTML. O da tarefa escreves tu.
 
 Para testar, recarrega e inscreve outra vez a Rita, cozinhar, 15, e o Tomás, filmar, 13. Depois, sem recarregar:
 
@@ -185,7 +198,7 @@ Experimenta cada função na consola antes de a ligares ao formulário. Chama-a 
 
 </details>
 
-### Exercício 12: Os lugares acabam
+### Exercício 13: Os lugares acabam
 
 Há cinco lugares. Quando o último fica ocupado, o botão "Inscrever" fica desativado, e o parágrafo acaba com "Já não cabe ninguém.". Para não preencheres o formulário cinco vezes, o número de lugares fica num só sítio do script. Testa com 3, mudando só esse sítio, e no fim volta a pôr 5.
 
@@ -200,11 +213,11 @@ Com o botão desativado, o Enter no campo do nome também já não inscreve ning
 
 Rever: [Um botão desativado não responde](../06-javascript-e-dom.md#um-botão-desativado-não-responde).
 
-### Exercício 13: As regras da inscrição num módulo
+### Exercício 14: As regras da inscrição num módulo
 
-O número de lugares e as duas funções do exercício 11 passam para um módulo, o `regras-inscricoes.js`. O que mexe na página fica no `inscricoes.js`.
+O número de lugares e as duas funções do exercício 12 passam para um módulo, o `regras-inscricoes.js`. O que mexe na página fica no `inscricoes.js`.
 
-Abre a página pelo servidor local. Os casos dos exercícios 10 a 12 dão o mesmo que antes. Muda o número de lugares para 3, só no módulo: a primeira inscrição diz "Inscritos: 1 de 3.", e as inscrições fecham à terceira. No fim, volta a pôr 5.
+Abre a página pelo servidor local. Os casos dos exercícios 11 a 13 dão o mesmo que antes. Muda o número de lugares para 3, só no módulo: a primeira inscrição diz "Inscritos: 1 de 3.", e as inscrições fecham à terceira. No fim, volta a pôr 5.
 
 Rever: [Um módulo exporta o que outros ficheiros importam](../08-formularios-validacao-e-modulos.md#um-módulo-exporta-o-que-outros-ficheiros-importam).
 
@@ -215,7 +228,7 @@ Se, ao inscrever, a consola disser que um nome "is not defined", vê em que fich
 
 </details>
 
-### Exercício 14: Os três erros do colega
+### Exercício 15: Os três erros do colega
 
 Um colega fez a página do direto das panquecas, o `colega.html`, com o `colega.js` e o `regras-colega.js`. Os dois scripts têm, ao todo, três erros de propósito. Abre a página pelo servidor local.
 
@@ -235,13 +248,14 @@ Só um dos erros aparece na consola, e esse impede o resto do script de correr: 
 ## Desafios
 
 1. Cada inscrito no direto ganha um botão "Desistir", que o tira da lista. A idade média acompanha, e um lugar que fica livre volta a ativar o botão "Inscrever". Sem inscritos, o parágrafo volta a dizer "Ainda não há inscritos.".
-2. Com os lugares todos ocupados, o botão "Inscrever" não fica desativado: passa a dizer "Entrar na lista de espera". Quem se inscreve a seguir vai para uma segunda lista, por baixo, com o título "A lista de espera". O mesmo nome não pode estar nas duas listas, e na lista de espera a regra da câmara não conta.
+2. Com os lugares todos ocupados, o botão "Inscrever" não fica desativado: passa a dizer "Entrar na lista de espera". Quem se inscreve a seguir vai para uma segunda lista, por baixo, com o título "A lista de espera". O mesmo nome não se repete em nenhuma das listas, nem de uma para a outra. Na lista de espera, a regra da câmara não conta.
 
 ## Critérios de conclusão
 
 - O `treino.js` tem as duas funções, que dão os valores das tabelas.
 - A caixa das ideias tem o formulário, com um rótulo em cada campo, e a mensagem junto da ideia. A regra está no `regras-ideias.js`.
-- A inscrição passa em todos os casos dos exercícios 9 a 13, também com 3 lugares mudados só no módulo.
+- A inscrição tem os três campos, cada um com o seu rótulo.
+- O browser recusa o que o exercício 10 manda recusar, e os casos dos exercícios 11 a 13 passam. Com 3 lugares, mudados só no módulo, as inscrições fecham à terceira.
 - A página do colega põe o adulto em todas as pessoas de 12 anos e fecha com os seis lugares ocupados. O `colega.js` tem no fim as três linhas.
 - Todas as páginas funcionam pelo servidor local, e a consola não mostra erros, além do 404 do `favicon.ico`.
 - A tua cópia da pasta do canal está pronta a entregar, como o professor combinar.
