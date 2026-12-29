@@ -1,37 +1,58 @@
 <!doctype html>
-<!-- Página de treino do laboratório de JavaScript e DOM: o cartão de uma
-     criatura inventada, o Faíscão. Tem o HTML e o CSS, e o JavaScript
-     escreves tu, passo a passo, no criaturas.js. Conteúdo fictício. -->
+<!-- Página de treino do laboratório de JavaScript e DOM: uma tier list, do S ao D,
+     do que se leva para a primeira noite no Minecraft. Vota-se uma coisa de cada vez,
+     e começa pela cama. Tem o HTML e o CSS, e o JavaScript escreves tu. Os
+     desenhos são próprios, e não do jogo. -->
 <html lang="pt-PT">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Clube das Criaturas</title>
+    <title>Tier list da primeira noite</title>
     <link rel="stylesheet" href="estilos.css">
   </head>
   <body>
     <main>
-      <h1>Clube das Criaturas</h1>
+      <h1>O que levas para a primeira noite</h1>
+      <p>S é o que não largas, e D nem vale a pena fazer. Vota-se uma coisa de cada vez: com 5 votos, a cama sobe para o S.</p>
 
-      <!-- O cartão da criatura. Cada elemento que o JavaScript vai mudar
-           tem um id, que é o nome por onde o script o encontra. O data-tipo
-           diz ao CSS o tipo da criatura, que dá a cor e o emblema ao cromo. -->
-      <article class="cartao" data-tipo="elétrico">
-        <!-- O retrato. O alt fica vazio, porque o nome vem logo a seguir. -->
-        <img src="imagens/faiscao.svg" alt="" width="160" height="120">
-        <h2 id="nome">Faíscão</h2>
-        <p>Tipo: elétrico</p>
-        <p id="nivel">Nível 1</p>
-        <!-- Começa escondido: a classe "escondido" tem uma regra no CSS. -->
-        <p id="ataque" class="escondido">Ataque especial: Trovão Faiscante</p>
+      <!-- A coisa que está a votos. O id de cada elemento é o nome por onde o
+           script o encontra. -->
+      <article class="votacao">
+        <!-- A letra do tier onde a cama está. Começa em A. -->
+        <p id="letra" class="letra">A</p>
 
-        <div class="botoes">
-          <button id="botao-ataque">Mostrar ataque</button>
-          <button id="botao-treinar">Treinar</button>
-          <!-- Começa desligado: só se pode evoluir no nível 5. -->
-          <button id="botao-evoluir" disabled>Evoluir</button>
+        <div class="coisa">
+          <!-- alt vazio: o nome da coisa vem logo a seguir. -->
+          <img src="imagens/cama.svg" alt="" width="96" height="64">
+          <h2>Cama</h2>
+          <p id="votos">Votos: 0</p>
+          <!-- A razão começa escondida, com a classe "escondido", que o CSS conhece. -->
+          <p id="razao" class="escondido">Cinco segundos deitado, e já é de manhã.</p>
+          <div class="botoes">
+            <button id="botao-razao">Mostrar a razão</button>
+            <button id="botao-votar">Votar</button>
+            <!-- Começa desativado: só fica ativo quando a cama tiver 5 votos. -->
+            <button id="botao-subir" disabled>Subir para o S</button>
+          </div>
         </div>
       </article>
+
+      <section>
+        <h2>A seguir</h2>
+        <ul class="fila">
+          <li><img src="imagens/tocha.svg" alt="" width="96" height="96">Tocha</li>
+          <li><img src="imagens/picareta.svg" alt="" width="96" height="96">Picareta</li>
+          <li><img src="imagens/pao.svg" alt="" width="96" height="96">Pão</li>
+          <li><img src="imagens/escudo.svg" alt="" width="96" height="96">Escudo</li>
+        </ul>
+      </section>
     </main>
+
+    <footer>
+      <p>
+        Página feita por fãs. Não é um produto oficial do Minecraft, nem foi aprovada
+        pela Mojang ou pela Microsoft, nem está ligada a elas.
+      </p>
+    </footer>
   </body>
 </html>

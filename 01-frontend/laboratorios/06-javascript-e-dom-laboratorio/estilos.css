@@ -1,192 +1,166 @@
-/* estilos.css: a folha de estilos da página de treino do Clube das Criaturas.
-   A página é uma caderneta de cromos, e o cartão da criatura é um cromo.
-   A classe "escondido" já vem no HTML, no ataque, e o JavaScript tira-a e
-   põe-a. A classe "evoluido" é o JavaScript que a põe, no nome. */
+/* estilos.css: a folha de estilos da tier list da primeira noite.
+   As classes "escondido" e "tier-s" só fazem efeito quando o JavaScript as
+   põe ou tira num elemento. */
 
-/* As cores da caderneta, cada uma com um nome. */
+/* As cores da página: as dos tiers são as que se usam em todas as tier lists. */
 :root {
-  --cor-caderneta: #fbefc5;
-  --cor-pontinhos: #f0dc9a;
-  --cor-tinta: #1d1b3a;
-  --cor-cromo: #ffffff;
-  --cor-contorno: #c9a94f;
-  --cor-faixa: #2b4c9b;
-  --cor-janela: #e6ebf5;
-  --cor-dourado: #ffc23d;
+  --cor-texto: #ffffff;
+  --cor-pedra: #3b3d4d;
+  --cor-escura: #14151d;
+  --cor-caixa: #262836;
+  --cor-painel: #c9c9c9;
+  --cor-tier-s: #ff6b6b;
+  --cor-tier-a: #ffa94d;
+  --cor-foco: #ffe066;
 }
 
-/* A largura de cada caixa inclui o espaço interior e a borda. */
 * {
   box-sizing: border-box;
 }
 
-/* O corpo da página: a página amarelo-clara da caderneta e a letra do texto.
-   O radial-gradient desenha um pontinho, como os da impressão, e o
-   background-size repete-o de 14 em 14 píxeis. */
+/* O corpo da página: a letra, as cores e a pedra, que se repete no fundo. */
 body {
   margin: 0;
-  padding: 1.5rem 1rem 3rem;
-  font-family: "Trebuchet MS", system-ui, sans-serif;
-  font-size: 1.0625rem;
+  font-family: Verdana, "DejaVu Sans", sans-serif;
   line-height: 1.5;
-  color: var(--cor-tinta);
-  background-color: var(--cor-caderneta);
-  background-image: radial-gradient(var(--cor-pontinhos) 1.5px, transparent 1.5px);
-  background-size: 14px 14px;
+  color: var(--cor-texto);
+  background-color: var(--cor-pedra);
+  background-image: url("imagens/pedra.svg");
+  overflow-wrap: anywhere;
 }
 
-/* O conteúdo ao centro, numa grelha de casas da caderneta: o título ocupa a
-   linha toda, e o cromo e a casa vazia ficam lado a lado. */
 main {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 22rem));
-  gap: 1.5rem;
-  align-items: start;
-  max-width: 60rem;
+  max-width: 52rem;
   margin: 0 auto;
+  padding: 1rem;
 }
 
-main h1 {
-  grid-column: 1 / -1;
-  justify-self: start;
-}
-
-/* A casa vazia da caderneta, à espera do próximo cromo: o tracejado e a
-   sombra de uma criatura por descobrir. */
-main::after {
-  content: "";
-  align-self: stretch;
-  min-height: 12rem;
-  border: 3px dashed var(--cor-tinta);
-  border-radius: 0.4rem;
-  background: url("imagens/espaco-vazio.svg") center / 60% no-repeat;
-  opacity: 0.5;
-  transform: rotate(1.2deg);
-}
-
-/* O título, como a etiqueta impressa de uma página da caderneta:
-   letras brancas numa tira escura. O transform: rotate inclina-a um pouco. */
 h1 {
-  display: inline-block;
-  margin: 0 0 1.5rem;
-  padding: 0.25rem 0.75rem;
-  font-family: "Arial Black", Arial, sans-serif;
+  margin-bottom: 0.5rem;
   font-size: 2rem;
   line-height: 1.15;
-  color: var(--cor-cromo);
-  background-color: var(--cor-tinta);
-  transform: rotate(-1.5deg);
 }
 
-/* Os botões: pequenos e escuros, com a letra da cor da página. O border-radius de
-   999px arredonda as pontas por completo. Sem o font: inherit, o browser
-   dava-lhes uma letra mais pequena do que a do texto. */
-button {
-  padding: 0.4rem 1rem;
-  border: 2px solid var(--cor-tinta);
-  border-radius: 999px;
-  font: inherit;
-  font-weight: bold;
-  color: var(--cor-caderneta);
-  background-color: var(--cor-tinta);
-  cursor: pointer;
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
 }
 
-/* Um botão desligado fica mais claro, e o cursor mostra que não se pode carregar. */
-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* O foco do teclado bem visível: uma moldura grossa, afastada do botão. */
-button:focus-visible {
-  outline: 3px solid var(--cor-tinta);
-  outline-offset: 3px;
-}
-
-/* O cartão da criatura é um cromo: uma borda branca e grossa, como a orla
-   de um cromo. O box-shadow desenha um contorno fino e uma sombra dura por
-   baixo, e o transform: rotate inclina-o, como se tivesse sido colado à mão. */
-.cartao {
-  max-width: 22rem;
-  padding: 0 1rem 1rem;
-  border: 0.6rem solid var(--cor-cromo);
-  border-radius: 0.4rem;
-  background-color: var(--cor-cromo);
-  box-shadow: 0 0 0 1px var(--cor-contorno), 0 3px 0 var(--cor-contorno);
-  transform: rotate(-1deg);
-  position: relative;
-}
-
-/* O retrato, numa janela da cor clara do tipo, de uma borda à outra do cromo.
-   O brilho branco do meio é um radial-gradient por cima da cor. */
-.cartao img {
+img {
   display: block;
-  width: calc(100% + 2rem);
+  max-width: 100%;
   height: auto;
-  margin: 0 -1rem;
-  border-radius: 0.2rem 0.2rem 0 0;
-  background-color: var(--cor-janela);
-  background-image: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.8), transparent 60%);
 }
 
-/* O emblema do tipo, no canto de cima do retrato. Os quatro emblemas estão
-   lado a lado no emblemas.svg, e o background-position mostra o de cada tipo. */
-.cartao[data-tipo]::before {
-  content: "";
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  background-image: url("imagens/emblemas.svg");
-  background-size: 400% 100%;
+/* A linha da votação: a letra do tier de um lado e a coisa do outro. */
+.votacao {
+  display: flex;
+  margin: 1.5rem 0;
+  border: 4px solid var(--cor-escura);
+  background-color: var(--cor-caixa);
 }
 
-/* Cada tipo tem a sua cor de faixa, a cor clara da janela e o seu emblema.
-   Sem o atributo data-tipo, o cromo fica com a faixa azul e sem emblema. */
-.cartao[data-tipo="elétrico"] {
-  --cor-faixa: #4b2a8c;
-  --cor-janela: #fff1b8;
+/* A letra do tier, no quadrado da cor dele. O A é laranja. */
+.letra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30%;
+  max-width: 12rem;
+  margin: 0;
+  font-size: 5rem;
+  font-weight: bold;
+  color: var(--cor-escura);
+  background-color: var(--cor-tier-a);
 }
 
-.cartao[data-tipo="elétrico"]::before {
-  background-position: 0% 0;
+/* O S é vermelho. O JavaScript põe esta classe na letra quando a cama sobe.
+   O seletor tem duas classes, para ganhar à regra .letra. */
+.votacao .tier-s {
+  background-color: var(--cor-tier-s);
 }
 
-/* O nome da criatura numa faixa da cor do tipo. A margem negativa dos lados estica
-   a faixa até às bordas do cromo. */
-.cartao h2 {
-  margin: 0 -1rem 0.75rem;
-  padding: 0.5rem 1rem;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: 1.5rem;
-  color: var(--cor-cromo);
-  background-color: var(--cor-faixa);
+/* A coisa que está a votos: um painel com luz em cima e à esquerda e sombra
+   em baixo e à direita. */
+.coisa {
+  flex: 1;
+  margin: 0.75rem;
+  padding: 1rem;
+  border: 4px solid;
+  border-color: #f7f7f7 #6b6b6b #6b6b6b #f7f7f7;
+  color: #1f1d2b;
+  background-color: var(--cor-painel);
 }
 
-/* Os dados da criatura, mais juntos do que os parágrafos normais. */
-.cartao p {
-  margin: 0.25rem 0;
+.coisa p {
+  margin: 0.5rem 0;
 }
 
-/* A caixa dos botões: os três lado a lado, e os que não cabem passam para baixo. */
+/* Os botões, lado a lado, que passam à linha seguinte quando não cabem. */
 .botoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.75rem;
   margin-top: 1rem;
 }
 
-/* Um elemento com esta classe não aparece na página.
-   O JavaScript põe-na e tira-a para mostrar e esconder. */
+button {
+  padding: 0.6rem 1rem;
+  border: 4px solid;
+  border-color: #8d8fa3 #0c0b12 #0c0b12 #8d8fa3;
+  font: inherit;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #484a5c;
+  cursor: pointer;
+}
+
+/* Um botão desativado fica cinzento, e o cursor deixa de ser a mão. */
+button:disabled {
+  border-color: #b5b5b5;
+  color: #4a4a4a;
+  background-color: #a9a9a9;
+  cursor: default;
+}
+
+/* O foco do teclado bem visível: uma moldura amarela com uma linha escura. */
+button:focus-visible {
+  outline: 4px solid var(--cor-foco);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cor-escura);
+}
+
+/* Um elemento com esta classe não aparece na página. */
 .escondido {
   display: none;
 }
 
-/* O nome da criatura depois de evoluir: amarelo-dourado, como num cromo brilhante.
-   O JavaScript põe esta classe no h2 quando a criatura evolui. O seletor tem
-   duas classes para ganhar à regra .cartao h2, que dá o branco ao nome. */
-.cartao .evoluido {
-  color: var(--cor-dourado);
+/* A fila do que vem a seguir, mais apagada do que o que está a votos. */
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila li {
+  width: 7rem;
+  padding: 0.5rem;
+  border: 4px solid var(--cor-escura);
+  text-align: center;
+  background-color: var(--cor-caixa);
+}
+
+.fila img {
+  width: 3.5rem;
+  margin: 0 auto 0.25rem;
+}
+
+footer {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-size: 0.875rem;
 }
