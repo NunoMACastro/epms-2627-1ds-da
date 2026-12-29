@@ -2,7 +2,7 @@
 
 # Partilhar versões com o GitHub
 
-Neste guia aprendes a guardar uma cópia do histórico do teu site no GitHub. Envias para lá os commits novos e recebes os que fizeste noutro computador. Vês também como corrigir o último commit antes de o enviar, e como entrar no GitHub no início da aula e sair no fim. O exemplo é a Estante Digital.
+Neste guia aprendes a guardar uma cópia do histórico do teu site no GitHub. Envias para lá os commits novos e recebes os que fizeste noutro computador. Vês também como corrigir o último commit antes de o enviar, e como entrar no GitHub no início da aula e sair no fim. O exemplo é o Sobrevive à Noite.
 
 Usa os commits e o histórico do tema 01 do Git. Rever: [Um commit guarda uma alteração com sentido](01-guardar-versoes-com-o-git.md#um-commit-guarda-uma-alteração-com-sentido), [O comando git log mostra o histórico](01-guardar-versoes-com-o-git.md#o-comando-git-log-mostra-o-histórico) e [A identidade do autor](01-guardar-versoes-com-o-git.md#a-identidade-do-autor). Para praticar: [laboratório](laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md) e [ficha de exercícios](exercicios/02-partilhar-versoes-com-o-github-exercicios.md).
 
@@ -13,17 +13,15 @@ Usa os commits e o histórico do tema 01 do Git. Rever: [Um commit guarda uma al
 3. [Parte 3: Corrigir o último commit](#parte-3-corrigir-o-último-commit)
 4. [Parte 4: O GitHub](#parte-4-o-github)
 5. [Parte 5: O GitHub no VS Code](#parte-5-o-github-no-vs-code)
-6. [Exemplo guiado: a Estante Digital em dois computadores](#exemplo-guiado-a-estante-digital-em-dois-computadores)
+6. [Exemplo guiado: o Sobrevive à Noite em dois computadores](#exemplo-guiado-o-sobrevive-à-noite-em-dois-computadores)
 
 ## Parte 1: O repositório remoto
 
 ### O histórico fica num só computador
 
-O site da Ana está no portátil da escola, com todos os commits na pasta `.git`. Em casa, ela quer continuar o trabalho. Leva uma cópia da pasta numa pen, muda duas páginas e faz commits em casa. Na aula seguinte, o portátil da escola não tem nenhum desses commits. Agora há duas pastas com histórias diferentes, e o problema dos ficheiros `site-final` voltou. Se o portátil avariar, perde-se tudo o que só lá estava.
+O Sobrevive à Noite está no portátil da escola, com todos os commits na pasta `.git`. A Ana quer continuá-lo em casa. Leva uma cópia numa pen, muda duas páginas e faz commits. Na aula seguinte, o portátil da escola não tem nenhum desses commits. Agora há duas pastas com histórias diferentes, como os ficheiros `site-final`. E se o portátil avariar, perde-se tudo o que só lá estava.
 
-Falta um sítio comum, onde fique a cópia do histórico que todos os computadores partilham. É um **repositório remoto**: uma cópia do repositório noutro sítio, quase sempre num servidor na Internet, como o GitHub. O repositório que está no teu computador chama-se **repositório local**.
-
-Cada computador tem o histórico inteiro, e o remoto guarda o histórico comum. Quando acabas um trabalho, envias os commits novos do local para o remoto. Quando começas noutro computador, trazes de lá os commits que ainda não tens.
+Falta um sítio comum, onde fique o histórico que todos os computadores partilham. É um **repositório remoto**: uma cópia do repositório noutro sítio, quase sempre num servidor na Internet, como o GitHub. O repositório que está no teu computador chama-se **repositório local**.
 
 ```mermaid
 flowchart LR
@@ -33,65 +31,75 @@ flowchart LR
     R -- "traz" --> C
 ```
 
-O diagrama mostra dois repositórios locais e um remoto. Os dois computadores não falam um com o outro: cada um envia para o remoto e traz de lá. O remoto é o ponto de encontro.
+O diagrama mostra dois repositórios locais e um remoto. Os dois computadores não falam um com o outro. Cada um envia os commits novos para o remoto e traz de lá os que lhe faltam. É como gravar o jogo num computador e carregar essa gravação noutro.
+
+O erro típico é achar que o remoto se atualiza sozinho, como uma pasta partilhada na nuvem. Nada sai do teu computador nem entra nele sem um comando teu.
 
 ### Para treinar, uma pasta faz de GitHub
 
-Antes de usares o GitHub, treinas com um remoto que não precisa de Internet nem de conta: uma pasta do teu computador. Assim podes enganar-te à vontade, sem mexer no GitHub.
+Antes de usares o GitHub, treinas com um remoto que não precisa de Internet nem de conta: uma pasta do teu computador. Podes enganar-te à vontade.
 
-O comando que cria essa pasta é parecido com o do tema 01, com a opção `--bare` (em inglês, nu):
+O comando que a cria é o do tema 01, com a opção `--bare` (em inglês, nu):
 
 ```bash
 git init --bare -b main ../github-de-treino.git
 ```
 
-Um repositório criado com `--bare` tem só o histórico. Não tem pasta de trabalho, e por isso não tem os ficheiros do site para editar: é como a pasta `.git` sozinha. É assim que o GitHub guarda os repositórios. O `-b main` dá o nome `main` ao histórico, como no tema 01.
-
-Como nos caminhos relativos do HTML, o `../` sobe à pasta de cima. A pasta nova fica ao lado da pasta onde estás, e não dentro dela. O nome acaba em `.git` para lembrar que a pasta só tem o histórico. A resposta é a do `git init`, com o caminho da pasta nova:
-
 ```text
 Initialized empty Git repository in C:/Users/aluno/Documents/github-de-treino.git/
 ```
 
+Um repositório criado com `--bare` tem só o histórico, como se fosse a pasta `.git` sozinha. Não tem pasta de trabalho, e por isso não tem páginas para editar. É assim que o GitHub guarda os repositórios.
+
+O `../` sobe à pasta de cima, como nos caminhos do HTML. A pasta nova fica ao lado da pasta onde estás. O erro típico é esquecê-lo: o remoto nasce dentro do teu site, e o `git status` passa a mostrá-lo em `Untracked files`.
+
 ### O remoto tem um nome e um endereço
 
-O repositório local precisa de saber onde está o remoto. Dás-lhe um nome e um endereço com `git remote add`:
+O repositório local precisa de saber onde está o remoto. Dás-lhe um nome e um endereço com `git remote add`, e confirmas com `git remote -v`:
 
 ```bash
 git remote add origin ../github-de-treino.git
+git remote -v
 ```
-
-O nome é `origin`, que quer dizer origem, e é o nome que toda a gente usa para o remoto principal. O endereço, no treino, é o caminho para a pasta. No GitHub vai ser um endereço como `https://github.com/ana-exemplo/estante-digital.git`. Os comandos que vêm a seguir são os mesmos nos dois casos.
-
-Para veres os remotos de um repositório, usa `git remote -v`, com `-v` de *verbose*, que quer dizer com pormenor:
 
 ```text
 origin	../github-de-treino.git (fetch)
 origin	../github-de-treino.git (push)
 ```
 
-Aparece o mesmo endereço duas vezes: um para trazer commits, `fetch`, e outro para os enviar, `push`. São quase sempre iguais. Se o `git remote -v` não responder nada, o repositório ainda não tem remoto.
+O nome é `origin`, que quer dizer origem, e é o que toda a gente usa para o remoto principal. O endereço aparece duas vezes: uma para trazer commits, `fetch`, e outra para os enviar, `push`.
+
+| O remoto | O endereço |
+| --- | --- |
+| A pasta de treino | `../github-de-treino.git` |
+| O GitHub | `https://github.com/ana-exemplo/sobrevive-a-noite.git` |
+
+Os comandos que vêm a seguir são os mesmos nos dois casos.
+
+O `git remote add` só guarda o nome e o endereço. Não envia nada, e nem confirma se o endereço existe. Se o escreveres mal, só dás por isso no primeiro envio. Corrige-se com `git remote set-url origin`, seguido do endereço certo.
 
 ### Clonar copia um repositório inteiro
 
-No computador de casa, a Ana não tem nenhuma cópia do site. Precisa de uma pasta com os ficheiros, com o histórico e com o remoto já configurado. Fazer `git init` e copiar os ficheiros não serve, porque o histórico ficava vazio.
-
-**Clonar** é copiar um repositório remoto inteiro para uma pasta nova, com todos os commits. Faz-se com `git clone`, seguido do endereço do remoto e do nome da pasta nova:
+No computador de casa não há nenhuma cópia do site. **Clonar** é copiar um repositório remoto inteiro para uma pasta nova, com todos os commits. Escreve-se o endereço do remoto e o nome da pasta nova:
 
 ```bash
-git clone ../github-de-treino.git ../estante-casa
+git clone ../github-de-treino.git ../sobrevive-casa
 ```
 
 ```text
-Cloning into '../estante-casa'...
+Cloning into '../sobrevive-casa'...
 done.
 ```
 
-A pasta `estante-casa` tem os ficheiros na pasta de trabalho e a pasta `.git`, com o histórico inteiro. Tem também o remoto `origin` já configurado, com o endereço de onde veio, escrito por inteiro. Não precisas de `git init` nem de `git remote add`.
+| | Os ficheiros | O histórico | O remoto `origin` | A identidade |
+| --- | --- | --- | --- | --- |
+| Clonar | Sim | Sim | Sim | Não |
+| Descarregar em ZIP | Sim | Não | Não | Não |
+| Fazer `git init` e copiar os ficheiros | Sim | Não, começa vazio | Não | Não |
 
-O clone não leva a identidade, porque ela está na configuração da pasta de onde vieste. Num clone novo, configuras outra vez o `user.name` e o `user.email`.
+Num clone, não fazes `git init` nem `git remote add`: já está tudo ligado.
 
-Descarregar em ZIP, como fizeste com os materiais da disciplina, é diferente. O ZIP traz só os ficheiros, sem a pasta `.git`: não tem histórico nem remoto.
+O erro típico é esquecer a identidade. A configuração fica em cada pasta, e o clone não a traz. Num clone novo, configuras outra vez o `user.name` e o `user.email`, antes do primeiro commit. O nome e o email dos commits que já lá estavam não mudam, porque fazem parte deles.
 
 ## Parte 2: Enviar e receber commits
 
@@ -103,7 +111,7 @@ O comando `git push` envia para o remoto os commits que ele ainda não tem. Da p
 git push -u origin main
 ```
 
-O `origin` é o remoto, e o `main` é o histórico que se envia. O `-u` liga o teu `main` ao `main` do remoto, e por isso, das outras vezes, basta `git push`. A resposta acaba assim:
+O `origin` é o remoto, e o `main` é o histórico que se envia. O `-u` liga o teu `main` ao do remoto. Das outras vezes, basta `git push`. A resposta acaba assim, depois de umas linhas com contagens:
 
 ```text
 To ../github-de-treino.git
@@ -111,17 +119,19 @@ To ../github-de-treino.git
 branch 'main' set up to track 'origin/main'.
 ```
 
-Antes destas linhas aparecem outras, com contagens, como `Writing objects: 100% (15/15)`, que mostram o Git a enviar. A linha `main -> main` diz que o teu `main` foi para o `main` do remoto. A última diz que os dois ficaram ligados.
+A linha `main -> main` diz que o teu `main` foi para o `main` do remoto.
 
-O teu computador guarda o que sabe do remoto com o nome **origin/main**. É o estado do `main` do remoto da última vez que o teu computador falou com ele. No `git log --oneline`, aparece ao lado do commit onde está:
+O teu computador guarda o que sabe do remoto com o nome **origin/main**. É o estado do remoto da última vez que os dois falaram. No `git log --oneline`, aparece ao lado do commit onde está:
 
 ```text
-d318864 (HEAD -> main, origin/main) Acrescenta um critério de escolha dos recursos
-43cdb51 Acrescenta o README da pasta
-96b4445 Guarda a primeira versão da Estante Digital
+3b70a38 (HEAD -> main, origin/main) Acrescenta à ficha do Warden que ele sente o toque
+96cc6d4 Acrescenta o README da pasta
+a5adcd0 Guarda a primeira versão do site
 ```
 
-No `git log`, o nome `main` está ao lado do commit mais recente do teu histórico, e avança a cada commit novo. O `origin/main` faz o mesmo para o remoto, mas só se mexe quando o teu computador fala com ele. Aqui estão no mesmo commit, e por isso o remoto tem tudo o que tu tens. Num clone, e depois do primeiro `git fetch`, aparece também `origin/HEAD`, que diz qual é o histórico principal do remoto e não precisa de nada teu.
+O nome `main` está no teu commit mais recente e avança a cada commit novo. O `origin/main` só se mexe quando o teu computador fala com o remoto. Aqui estão no mesmo commit, e por isso o remoto tem tudo o que tu tens.
+
+O erro típico é mudar uma página, correr o `git push` e estranhar a resposta `Everything up-to-date`. O `git push` só envia commits. O que não está num commit fica no teu computador.
 
 <details>
 <summary>Para ires mais longe: o que é o [new branch]</summary>
@@ -132,53 +142,66 @@ Os históricos com nome, como o `main`, chamam-se ramos, *branches* em inglês. 
 
 ### O git fetch traz os commits sem mexer nos teus ficheiros
 
-A Ana fez um commit em casa e enviou-o. Na escola, antes de começar, corre o `git status`, que responde `Your branch is up to date with 'origin/main'.`. A resposta está desatualizada: o `git status` não vai ao remoto. Compara com o `origin/main` que o portátil guardou da última vez.
+A Ana fez um commit em casa e enviou-o. Na escola, o `git status` responde `Your branch is up to date with 'origin/main'.`. Está desatualizado: o `git status` não vai ao remoto. Só compara com o `origin/main` que o portátil guardou da última vez.
 
-Para atualizar o que o computador sabe do remoto, usa `git fetch`:
+Para atualizar o que o computador sabe do remoto, usa-se `git fetch`:
 
 ```text
 From ../github-de-treino
-   d318864..46b4339  main       -> origin/main
+   3b70a38..20b2947  main       -> origin/main
 ```
 
-A resposta diz que o `origin/main` avançou do commit `d318864` para o `46b4339`. Antes destas linhas aparecem outras, começadas por `remote:`, com contagens.
-
-O `git fetch` traz os commits novos para dentro da pasta `.git` e muda só o `origin/main`. Os teus ficheiros e o teu `main` ficam como estavam. Por isso o `git status` agora diz `Your branch is behind 'origin/main' by 1 commit`, e o `git log --oneline origin/main` mostra o commit que veio:
+O `origin/main` avançou do commit `3b70a38` para o `20b2947`. Agora o `git status` diz `Your branch is behind 'origin/main' by 1 commit`, e o `git log --oneline origin/main` mostra o commit que veio:
 
 ```text
-46b4339 (origin/main, origin/HEAD) Acrescenta a revisão do professor aos critérios
-d318864 (HEAD -> main) Acrescenta um critério de escolha dos recursos
-43cdb51 Acrescenta o README da pasta
-96b4445 Guarda a primeira versão da Estante Digital
+20b2947 (origin/main, origin/HEAD) Acrescenta o que fazer sem cama
+3b70a38 (HEAD -> main) Acrescenta à ficha do Warden que ele sente o toque
+96cc6d4 Acrescenta o README da pasta
+a5adcd0 Guarda a primeira versão do site
 ```
-
-O `origin/main` está um commit à frente do teu `main`:
 
 ```mermaid
 flowchart LR
-    A["d318864"] --> B["46b4339"]
+    A["3b70a38"] --> B["20b2947"]
     M(["main"]) -.- A
     O(["origin/main"]) -.- B
 ```
 
-O diagrama mostra os dois commits, do mais antigo para o mais recente, e onde está cada nome depois do `git fetch`. O `main` ficou no `d318864`, e o `origin/main` avançou para o `46b4339`. Para veres o que esse commit muda, antes de o juntares aos teus ficheiros, usa `git diff main origin/main`. Mostra as diferenças como o `git diff` do tema 01: as linhas com `+` são as que vais receber.
+O diagrama mostra onde está cada nome depois do `git fetch`. O `main` ficou no commit antigo, e os ficheiros também. Num clone, e depois do primeiro `git fetch`, aparece também `origin/HEAD`, que não precisa de nada teu.
+
+Para veres o que esse commit muda, antes de o juntares, usa `git diff main origin/main`. Quando o `git status` diz só `behind`, as linhas com `+` são as que vais receber:
+
+```text
+         </ol>
++        <p>Se não encontrares ovelhas, passa a noite debaixo de terra.</p>
+         <p>Antes de saíres de dia, vê <a href="index.html">que mobs podes encontrar</a>.</p>
+```
+
+O erro típico é fazer o `git fetch`, abrir a página e achar que não resultou, porque ela está igual. O commit já está na pasta `.git`. Só entra nos ficheiros com o `git pull`.
 
 ### O git pull junta os commits do remoto aos teus
 
 Depois de veres o que vem, juntas os commits ao teu `main` e aos teus ficheiros com `git pull`:
 
 ```text
-Updating d318864..46b4339
+Updating 3b70a38..20b2947
 Fast-forward
- sobre.html | 1 +
+ primeira-noite.html | 1 +
  1 file changed, 1 insertion(+)
 ```
 
-O `git pull` faz duas coisas seguidas: um `git fetch`, e depois junta o `origin/main` ao teu `main`. A pasta de trabalho muda, e o VS Code mostra logo o `sobre.html` com a linha nova.
+O `git pull` faz duas coisas seguidas: um `git fetch`, e depois junta o `origin/main` ao teu `main`. `Fast-forward` quer dizer avançar: como não tinhas commits diferentes, o teu `main` só andou até ao commit novo. As outras linhas dizem que ficheiros mudaram. Se não houver nada novo, responde `Already up to date.`.
 
-`Fast-forward` quer dizer avançar: como não tinhas commits diferentes, o teu `main` só avançou até ao commit novo, o `46b4339`, onde está o `origin/main`. As outras linhas dizem que ficheiros mudaram, como a resposta de um commit. Se não houver nada novo no remoto, o `git pull` responde `Already up to date.`.
+Esta tabela segue o commit de casa até aos ficheiros da escola. Diz onde ele já está depois de cada comando:
 
-O `git fetch` é olhar antes de mexer: traz os commits e deixa-te ver o que vem. O `git pull` traz e mexe nos teus ficheiros. Quando não tens a certeza do que vem, começa pelo `git fetch`.
+| Depois de | No `main` de casa | No remoto | No `origin/main` da escola | No `main` e nos ficheiros da escola |
+| --- | --- | --- | --- | --- |
+| `git commit`, em casa | Sim | Não | Não | Não |
+| `git push`, em casa | Sim | Sim | Não | Não |
+| `git fetch`, na escola | Sim | Sim | Sim | Não |
+| `git pull`, na escola | Sim | Sim | Sim | Sim |
+
+O `git fetch` é olhar antes de mexer. Quando não tens a certeza do que vem, começa por ele.
 
 ### Antes de começar, pull; no fim, push
 
@@ -188,7 +211,7 @@ Para o histórico ser um só, há uma rotina para cada sessão de trabalho, em q
 2. Trabalhas e fazes os commits, como no tema 01.
 3. No fim, `git push`, para o remoto ficar com tudo.
 
-O que acontece se te esqueceres? A Ana fez um commit na escola e não o enviou. Em casa, sem o `pull` da escola, fez outro commit, noutro ficheiro, e enviou-o. De volta à escola, o `git push` responde isto:
+O que acontece se te esqueceres? A Ana fez um commit na escola e não o enviou. Em casa, fez outro, noutra página, e enviou-o. De volta à escola, o `git push` responde isto:
 
 ```text
 To ../github-de-treino.git
@@ -201,7 +224,7 @@ hint: 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
-O envio foi recusado, `rejected`. O remoto tem um commit que tu não tens, o de casa. Se o Git aceitasse o envio, o commit de casa desaparecia do remoto. O `(fetch first)` e as linhas `hint` dizem o que fazer: trazer primeiro o que lá está. Se já tivesses feito `git fetch`, a recusa dizia `(non-fast-forward)`, e resolvia-se da mesma maneira.
+O envio foi recusado, `rejected`. O remoto tem um commit que a escola não tem, o de casa. Se o Git aceitasse o envio, esse commit desaparecia. O `(fetch first)` diz o que fazer: trazer primeiro o que lá está.
 
 Para resolver, juntas as duas histórias e envias outra vez:
 
@@ -210,7 +233,7 @@ git pull --no-rebase --no-edit
 git push
 ```
 
-O `--no-rebase` diz ao `git pull` que junte as duas histórias com um commit novo, o **commit de junção**. Esse commit tem dois commits antes dele: o teu e o que veio do remoto. O `--no-edit` aceita a mensagem que o Git escreve, `Merge branch 'main' of`, seguida do endereço do remoto, sem abrir o editor. Depois disso, o teu `main` tem tudo o que o remoto tinha, e o `git push` já é aceite.
+O `--no-rebase` junta as duas histórias com um commit novo, o **commit de junção**. Tem dois commits antes dele: o teu e o que veio do remoto. O `--no-edit` aceita a mensagem que o Git escreve, `Merge branch 'main' of` e o endereço do remoto, sem abrir o editor.
 
 ```mermaid
 flowchart LR
@@ -220,11 +243,19 @@ flowchart LR
     C --> J
 ```
 
-O diagrama mostra as duas histórias. Separam-se depois do último commit que tinham em comum, uma com o commit da escola e outra com o de casa. O commit de junção volta a juntá-las.
+O diagrama mostra as duas histórias, que se separam depois do último commit em comum e se voltam a juntar.
 
-Na Internet vais encontrar o `git push --force`, que envia na mesma e apaga do remoto os commits que não tens. Nunca o uses para resolver um envio recusado.
+O mesmo problema tem três mensagens, conforme o momento em que dás por ele. A correção é sempre a mesma, com os dois comandos de cima:
 
-Com um remoto, o `git status` ganha uma linha que compara o teu `main` com o `origin/main`:
+| A mensagem | Quando aparece |
+| --- | --- |
+| `! [rejected]` com `(fetch first)` | No `git push`, quando o teu computador ainda não sabe do commit que lhe falta |
+| `! [rejected]` com `(non-fast-forward)` | No `git push`, quando já o sabe, porque fizeste `git fetch` |
+| `fatal: Need to specify how to reconcile divergent branches.` | No `git pull` sem opções. Nalguns computadores, em vez dela, abre-se um editor com a mensagem da junção já escrita: basta fechá-lo |
+
+O erro típico é copiar da Internet o `git push --force`. Ele envia na mesma e apaga do remoto os commits que não tens. Nunca o uses para resolver um envio recusado.
+
+Com um remoto, o `git status` ganha uma linha que diz o que fazer a seguir:
 
 | O que o `git status` diz | O que quer dizer | O que fazes |
 | --- | --- | --- |
@@ -236,18 +267,19 @@ Com um remoto, o `git status` ganha uma linha que compara o teu `main` com o `or
 <details>
 <summary>Para ires mais longe: o desenho do commit de junção</summary>
 
-O `git log --oneline --graph` desenha o histórico com linhas, como o diagrama. Depois da junção do exemplo guiado, mais abaixo, as primeiras linhas são estas:
+O `git log --oneline --graph` desenha o histórico com linhas, como o diagrama. Depois da junção do exemplo guiado, mais abaixo, é este:
 
 ```text
-*   e3d841f (HEAD -> main) Merge branch 'main' of ../github-de-treino
+*   0dbfb16 (HEAD -> main) Merge branch 'main' of ../github-de-treino
 |\  
-| * 04cc6fe (origin/main, origin/HEAD) Diz no README quando se revê a lista
-* | c35ee08 Muda o título da página inicial
+| * 08fce27 (origin/main, origin/HEAD) Diz que o Warden também sente o que atiras
+* | e91d2b8 Muda o título da página dos mobs
 |/  
-* 46b4339 Acrescenta a revisão do professor aos critérios
+* 20b2947 Acrescenta o que fazer sem cama
+* 3b70a38 Acrescenta à ficha do Warden que ele sente o toque
 ```
 
-As duas linhas separam-se depois do `46b4339`, uma com o commit da escola e outra com o de casa. Voltam a juntar-se no commit de junção. O tema 03 do Git explica as junções.
+As duas linhas separam-se depois do `20b2947` e voltam a juntar-se no commit de junção. O tema 03 do Git explica as junções.
 
 </details>
 
@@ -255,43 +287,44 @@ As duas linhas separam-se depois do `46b4339`, uma com o commit da escola e outr
 
 ### O git commit --amend substitui o último commit
 
-Acabaste de fazer um commit e reparas que a mensagem tem um erro, como "Acrescenta uma frase a pagina Sobre", sem acentos. Ou esqueceste-te de juntar um ficheiro que fazia parte da mesma alteração. Um commit novo só para isso deixava o histórico com dois commits para uma só alteração.
-
-O comando `git commit --amend` substitui o último commit por um novo, corrigido. Para mudar a mensagem:
+A Ana mudou a dica do Esqueleto e fez o commit com a mensagem "Muda a dica do Creeper". Um commit novo só para corrigir a mensagem deixava dois commits para uma só alteração. O comando `git commit --amend` substitui o último commit por um corrigido:
 
 ```bash
-git commit --amend -m "Acrescenta à página Sobre como se sugere um recurso"
+git commit --amend -m "Muda a dica do Esqueleto"
 ```
 
 ```text
-[main 6c7a028] Acrescenta à página Sobre como se sugere um recurso
- Date: Thu Dec 10 10:20:00 2026 +0000
+[main 6f05adf] Muda a dica do Esqueleto
+ Date: Thu Dec 10 10:45:00 2026 +0000
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
-O commit corrigido tem a mensagem nova e um identificador novo, `6c7a028`. A linha `Date` mostra a data do commit original, que se mantém. Para juntar um ficheiro esquecido, faz o `git add` dele antes do `git commit --amend`, e ele entra no commit corrigido.
+O commit corrigido tem a mensagem nova e um identificador novo. A linha `Date` mostra a data do commit original, que se mantém. Para juntares um ficheiro esquecido, fazes o `git add` dele e corres o mesmo comando, com o `-m` e a mensagem.
 
-O `--amend` só se usa num commit que ainda não enviaste. Antes do `git push`, o commit só existe no teu computador, e ninguém dá pela troca. Depois do `git push`, o remoto tem o commit antigo, e o teu repositório passa a ter outro no lugar dele. O envio seguinte é recusado, com `(non-fast-forward)`, porque as duas histórias deixaram de bater certo.
+O `--amend` só se usa num commit que ainda não enviaste. O `git status` diz-te se podes:
 
-Por isso, antes de um `--amend`, vê o `git status`. Se disser `Your branch is ahead of 'origin/main' by 1 commit`, o último commit ainda não foi enviado, e podes corrigi-lo. Se disser `up to date`, já foi enviado, e não se corrige com o `--amend`. Um erro nos ficheiros corrige-se num commit novo. Um erro só na mensagem fica como está.
+| O `git status` diz | O último commit | O que fazes |
+| --- | --- | --- |
+| `Your branch is ahead of 'origin/main' by 1 commit.` | Só existe no teu computador | `git commit --amend` |
+| `Your branch is up to date with 'origin/main'.` | Já foi enviado | Um commit novo com a correção. Se o erro for só na mensagem, fica como está |
+
+O erro típico é usá-lo depois do `git push`. O remoto fica com o commit antigo e tu com outro no lugar dele, e o envio seguinte é recusado, com `(non-fast-forward)`. Se só mudaste a mensagem, resolve-se como os outros, e o histórico fica com os dois commits. Se mudaste linhas já enviadas, pode dar um conflito: chama o professor.
 
 ## Parte 4: O GitHub
 
 ### A conta e o email privado
 
-O GitHub é o remoto que vais usar a sério. Cada aluno tem a sua conta, que cria na aula em `github.com`, com o email da escola, se o tiver, ou com um email seu.
+O GitHub é o remoto que vais usar a sério. Cada aluno cria a sua conta na aula, em `github.com`, com o email da escola, se o tiver, ou com um email seu. O GitHub pede:
 
-O GitHub pede um email, uma palavra-passe e um **nome de utilizador**, o nome que aparece em todos os endereços da tua conta, como `github.com/ana-exemplo`. É público, e por isso escolhe um que não te importes de ver num endereço, sem a data de nascimento nem a morada. A palavra-passe é só tua: não a dês a ninguém, nem a escrevas num ficheiro.
+| O que pede | Quem vê | O cuidado a ter |
+| --- | --- | --- |
+| O email | Só tu | Tem de ser um que consigas abrir na aula |
+| Uma palavra-passe | Só tu | Não a dás a ninguém, nem a escreves num ficheiro do portátil. Guarda-a no teu telemóvel ou num papel, em casa |
+| Um **nome de utilizador**, como `ana-exemplo` | Toda a gente: aparece no endereço da tua conta | Sem a data de nascimento, a escola nem a morada |
 
-Na escola, abre o GitHub numa janela privada do browser, com Ctrl+Shift+N no Chrome e no Edge. Quando a fechas, o browser esquece o início de sessão. Assim, o colega que usar o portátil a seguir não fica com a tua conta aberta.
+Na escola, abre o GitHub numa janela privada do browser, com Ctrl+Shift+N no Chrome e no Edge. Quando fechas todas as janelas privadas, o browser esquece o início de sessão, e o colega seguinte não fica com a tua conta aberta.
 
-Os commits que envias são públicos, com o nome e o email do autor. Para o teu email verdadeiro não ficar no histórico, o GitHub dá-te um **email privado**, que não recebe mensagens e só serve para os commits. Tem esta forma, com um número teu e o teu nome de utilizador:
-
-```text
-12345678+ana-exemplo@users.noreply.github.com
-```
-
-No repositório do teu site, trocas o email `example.com` do tema 01 por este, com o mesmo comando, sem `--global`:
+Os commits que envias são públicos, com o nome e o email do autor. Para o teu email verdadeiro não ficar no histórico, o GitHub dá-te um **email privado**. Não recebe mensagens e só serve para os commits. Tem um número teu e o teu nome de utilizador. No repositório do teu site, põe-no no lugar do email `example.com` do tema 01:
 
 ```bash
 git config user.email "12345678+ana-exemplo@users.noreply.github.com"
@@ -299,57 +332,67 @@ git config user.email "12345678+ana-exemplo@users.noreply.github.com"
 
 Os commits antigos ficam com o email `example.com`, porque um commit não muda depois de feito. Os novos levam o email privado, e o GitHub liga-os à tua conta.
 
+O erro típico é pôr aqui o email com que criaste a conta. O commit funciona na mesma, mas o teu email verdadeiro fica público, e num commit já enviado já não o tiras.
+
 ### A página pessoal
 
 A tua conta tem uma **página pessoal**, no endereço `github.com/` seguido do teu nome de utilizador. Mostra os teus repositórios públicos e os dias em que fizeste commits.
 
 Um repositório com o mesmo nome que o teu nome de utilizador, como `ana-exemplo/ana-exemplo`, é especial: o README dele aparece no topo da página pessoal. É aí que te apresentas, com o que estás a aprender e os sites que fizeste.
 
-A página pessoal é pública. Os commits do site já dizem o teu nome e apelido, como autor do trabalho. Na página, não acrescentas mais nada sobre ti: nem o nome completo, nem a escola, a localidade, a idade, uma fotografia tua ou contactos. Escreve sobre o teu trabalho.
+A página é pública. Os commits do site já dizem o teu nome e apelido, como autor do trabalho. Na página, não acrescentas mais nada sobre ti: nem o nome completo, nem a escola, a localidade, a idade, uma fotografia tua ou contactos. Escreve sobre o teu trabalho.
 
 ### Um repositório no GitHub
 
-No GitHub, cada projeto tem o seu repositório, criado no botão `+`, no canto de cima, com New repository. O GitHub pede o nome do repositório, que deve ser o da pasta do site, como `estante-digital`.
+No GitHub, cada projeto tem o seu repositório, criado no botão `+`, no canto de cima, com New repository. Escolhes isto:
 
-O repositório é público, Public: qualquer pessoa pode ver o código e o histórico, mas só tu podes enviar commits. O teu site vai ser publicado a partir dele no tema 09 de frontend.
+| O GitHub pergunta | O que escolhes | Porquê |
+| --- | --- | --- |
+| Repository name | O nome da pasta do site, como `sobrevive-a-noite` | É mais fácil saber qual é qual |
+| Public ou Private | Public | O teu site vai ser publicado a partir dele, no tema 09 de frontend. Toda a gente pode ver, mas só envia quem tu autorizares |
+| README, `.gitignore` e licença | Nada, tudo desligado | O teu site já tem os dois primeiros |
 
-O GitHub oferece-se para criar um README, um `.gitignore` e uma licença. Deixa estas três opções desligadas, porque o teu site já tem o README e o `.gitignore`. Com elas, o GitHub fazia um primeiro commit que o teu repositório local não tem, e o teu primeiro `git push` era recusado.
+O erro típico é ligar uma destas três opções. O GitHub faz um primeiro commit que o teu repositório local não tem, e o teu primeiro envio é recusado. Aqui, o `git pull` não resolve, porque os dois históricos não têm nenhum commit em comum. Apaga-se o repositório do GitHub e cria-se outro, vazio.
 
-Depois de criado, o repositório vazio mostra a página Quick setup, com o endereço dele. Deixa escolhido HTTPS, ao lado de SSH, e o endereço tem esta forma:
+Depois de criado, o repositório vazio mostra a página Quick setup, com o endereço dele. Deixa escolhido HTTPS, ao lado de SSH. O endereço tem esta forma:
 
 ```text
-https://github.com/ana-exemplo/estante-digital.git
+https://github.com/ana-exemplo/sobrevive-a-noite.git
 ```
 
 ### Entrar no GitHub no início da aula
 
-Quando envias commits, o GitHub tem de saber que és mesmo tu. Nos portáteis da escola, todos os alunos usam a mesma conta do Windows. Uma conta do GitHub que fica aberta no portátil serve a quem o usar a seguir. Por isso, na escola, entras no GitHub no início da aula e sais no fim, como no email.
+Quando envias commits, o GitHub tem de saber que és mesmo tu. Nos portáteis da escola, todos os alunos usam a mesma conta do Windows. Uma conta do GitHub que fica aberta serve a quem usar o portátil a seguir. Por isso, entras no início da aula e sais no fim, como no email.
 
-Entras com a **GitHub CLI**, o programa `gh`, a ferramenta oficial do GitHub para o terminal. O professor já a instalou nos portáteis. No terminal do VS Code, o comando é este:
+Entras com a **GitHub CLI**, o programa `gh`, a ferramenta oficial do GitHub para o terminal. O professor já a instalou nos portáteis:
 
 ```powershell
 gh auth login
 ```
 
-O `gh auth login` faz três perguntas, em inglês:
+Primeiro aparecem três perguntas, em inglês. A ordem pode mudar com a versão do `gh`. Em cada uma, a resposta certa já vem escolhida, e basta carregar em Enter:
 
-1. Onde tens a conta: GitHub.com.
-2. Como o Git fala com o GitHub: HTTPS, como no endereço do repositório.
-3. Como entras: pelo browser, a resposta com a palavra *browser*.
+| O que o `gh` pergunta | A resposta já escolhida |
+| --- | --- |
+| Onde tens a conta | GitHub.com |
+| Que endereços o Git usa com o GitHub | HTTPS |
+| Como entras | A que tem a palavra *browser* |
 
-Em cada uma, a resposta certa já vem escolhida, e basta carregar em Enter. Se aparecer mais uma pergunta, sobre o Git, o portátil não está preparado: não respondas e chama o professor.
+Se aparecer outra, como `Authenticate Git with your GitHub credentials?`, o portátil não está preparado: não respondas e chama o professor.
 
-A seguir, o `gh` mostra um **código de uso único**, que só serve desta vez, e espera que carregues em Enter para abrir o browser. O browser abre-se numa janela normal: fecha-a sem entrar na conta, porque na janela normal a conta ficava aberta para o colega seguinte. Abre `github.com/login/device` numa janela privada, ou no telemóvel, entra na tua conta, escreve lá o código e confirma.
+A seguir, o `gh` mostra um **código de uso único**, que só serve desta vez, e espera por um Enter. O browser abre-se numa janela normal: fecha-a sem entrar na conta, porque ali ela ficava aberta para o colega seguinte.
 
-Depois, confirma que a sessão é a tua:
+Depois, abre `github.com/login/device` numa janela privada, ou no telemóvel. Entra na tua conta, escreve lá o código e confirma.
+
+No fim, confirma que a sessão é a tua:
 
 ```powershell
 gh auth status
 ```
 
-O `gh auth status` mostra a conta com que o portátil está ligado ao GitHub, e tem de aparecer o teu nome de utilizador. Daí em diante, o `git push` e o painel Source Control do VS Code enviam com a tua conta, sem te pedirem mais nada.
+Tem de aparecer o teu nome de utilizador. Daí em diante, o `git push` e o painel Source Control enviam com a tua conta, sem te pedirem mais nada.
 
-Em casa, num computador só teu, a GitHub CLI instala-se a partir da página oficial, `cli.github.com`, e entras da mesma maneira. Aí aparece também a pergunta sobre o Git, e carregas em Enter, como nas outras.
+Em casa, num computador só teu, a GitHub CLI instala-se a partir da página oficial, `cli.github.com`, e entras da mesma maneira. Aí aparece também uma pergunta sobre o Git, e carregas em Enter, como nas outras.
 
 ### Sair do GitHub no fim da aula
 
@@ -362,20 +405,20 @@ gh auth status
 
 Se houver mais de uma conta ligada no portátil, o `gh auth logout` pergunta de qual sais: escolhe a tua. Depois, o `gh auth status` já não mostra o teu nome de utilizador.
 
-Sair é responsabilidade tua, como no email. Quem se esquece deixa a conta aberta a quem usar o portátil a seguir, que pode enviar commits para os teus repositórios e mudá-los. Na escola, a rotina da parte 2 fica entre a entrada e a saída: `gh auth login`, `git pull`, os commits, `git push` e `gh auth logout`.
+Sair é responsabilidade tua. Quem se esquece deixa a conta aberta a quem usar o portátil a seguir, que pode enviar commits para os teus repositórios e mudá-los. Na escola, a rotina completa é `gh auth login`, `git pull`, os commits, `git push` e `gh auth logout`.
 
-O nome e o email dos commits, que configuraste na pasta do site, são outra coisa. Ficam escritos em cada commit, mas não têm palavra-passe nem dão acesso ao GitHub. Entrar e sair não lhes mexe.
+O erro típico é confundir a sessão com a identidade dos commits. O nome e o email que configuraste na pasta ficam escritos em cada commit, mas não dão acesso ao GitHub. Entrar e sair não lhes mexe.
 
 ### O primeiro envio para o GitHub
 
-Com a sessão aberta, ligas o repositório do site ao GitHub, com o endereço que copiaste da página Quick setup, e envias, como no treino:
+Com a sessão aberta, ligas o repositório do site ao GitHub e envias, como no treino:
 
 ```bash
 git remote add origin https://github.com/UTILIZADOR/REPOSITORIO.git
 git push -u origin main
 ```
 
-No lugar de `UTILIZADOR` e de `REPOSITORIO` ficam o teu nome de utilizador e o nome do repositório, como no endereço da página Quick setup. O envio usa a conta com que entraste e acaba com `main -> main`, como no treino. No GitHub, ao recarregar a página do repositório, aparecem os teus ficheiros e os teus commits.
+No lugar de `UTILIZADOR` e de `REPOSITORIO` ficam o teu nome de utilizador e o nome do repositório, como no endereço da página Quick setup. O envio acaba com `main -> main`, como no treino. No GitHub, ao recarregar a página do repositório, aparecem os teus ficheiros e os teus commits.
 
 Das outras vezes, com a sessão aberta, basta `git push`.
 
@@ -383,52 +426,50 @@ Das outras vezes, com a sessão aberta, basta `git push`.
 
 ### O painel Source Control com um remoto
 
-Num repositório com remoto, o painel Source Control do VS Code também envia e traz commits, com o rato.
+Num repositório com remoto, o painel Source Control também envia e traz commits:
 
-Na barra do fundo da janela, à esquerda, aparece o nome do histórico, `main`, e ao lado um ícone com duas setas em círculo. É o botão de sincronizar, Synchronize Changes. Quando há commits por enviar ou por receber, mostra quantos são. A seta para cima conta os que vais enviar, e a seta para baixo os que vais receber. Depois de um commit no painel, aparece também um botão azul, Sync Changes, com o número de commits por enviar.
-
-Sincronizar faz um `git pull` e depois um `git push`. Na primeira vez, o VS Code pergunta `This action will pull and push commits from and to "origin/main".`, com os botões OK e OK, Don't Show Again. Carrega em OK. O outro botão grava a escolha no VS Code da conta dos alunos, para todos os colegas que usam o portátil.
+| No terminal | No VS Code |
+| --- | --- |
+| `git pull`, e a seguir `git push` | Synchronize Changes, o ícone das duas setas em círculo, na barra do fundo, ao lado de `main` |
+| O mesmo, depois de um commit no painel | O botão azul Sync Changes, com o número de commits por enviar |
+| `ahead` e `behind`, no `git status` | Os números ao lado desse ícone: a seta para cima conta os que vais enviar, e a seta para baixo os que vais receber |
+| `git log --oneline` | A secção Graph, com as etiquetas `main` e `origin/main` |
 
 Com o GitHub, o VS Code envia com a conta com que entraste no `gh auth login`, sem pedir nada.
 
-O VS Code pode perguntar também `Would you like Visual Studio Code to periodically run "git fetch"?`. Carrega em No. O `git fetch` fazes tu, quando quiseres ver o que há de novo no remoto.
+Quatro perguntas e botões pedem cuidado, porque a escolha fica no VS Code para todos os colegas que usam o portátil:
 
-A secção Graph, no painel Source Control, mostra o histórico desenhado, com etiquetas como `main` e `origin/main` ao lado dos commits, como o `git log --oneline`.
+| O que aparece | O que fazes |
+| --- | --- |
+| `This action will pull and push commits from and to "origin/main".` | OK, e nunca OK, Don't Show Again |
+| `Would you like Visual Studio Code to periodically run "git fetch"?` | No. O `git fetch` fazes tu, quando quiseres ver o que há de novo |
+| Publish Branch, num repositório sem remoto | Não carregues. Abre outro início de sessão no GitHub, dentro do VS Code, e o `gh auth logout` não sai dele |
+| Uma janela a pedir para entrares no GitHub, depois de um envio | Cancel. É o mesmo início de sessão. Falta o `gh auth login` |
 
-Num repositório sem remoto, o painel mostra um botão Publish Branch, que começa o início de sessão no GitHub dentro do VS Code. Não carregues nele. Na escola, entras no GitHub com o `gh auth login`. O início de sessão do VS Code é outro, fica guardado para o colega seguinte, e o `gh auth logout` não sai dele.
+## Exemplo guiado: o Sobrevive à Noite em dois computadores
 
-## Exemplo guiado: a Estante Digital em dois computadores
+Neste exemplo, a Ana trabalha na escola e em casa, e resolve um envio recusado. Começa na pasta `sobrevive-a-noite` do exemplo guiado do tema 01, com os três commits. Uma pasta faz de GitHub, e um clone dela faz de computador de casa. Cada computador é uma janela do VS Code.
 
-Neste exemplo, a Ana continua a cópia de treino da Estante Digital do guia 01, com três commits. Treina com uma pasta que faz de GitHub e um clone, como se trabalhasse na escola e em casa. As duas pastas estão no mesmo computador, cada uma aberta numa janela do VS Code.
+### Passo 1: O remoto e o primeiro envio
 
-### Passo 1: A pasta que faz de GitHub
-
-A cópia de treino está na pasta Documentos, aberta no VS Code, com o terminal na pasta dela. O primeiro comando cria o remoto de treino, ao lado:
+Na escola, com a pasta `sobrevive-a-noite` aberta:
 
 ```bash
 git init --bare -b main ../github-de-treino.git
-```
-
-A resposta é `Initialized empty Git repository in`, com o caminho de `github-de-treino.git`. A pasta Documentos passa a ter, lado a lado, a cópia de treino, com a pasta de trabalho, e o remoto, só com o histórico.
-
-### Passo 2: Ligar e enviar
-
-```bash
 git remote add origin ../github-de-treino.git
-git remote -v
 git push -u origin main
 git status
 ```
 
-O `git remote -v` mostra o `origin`, com `../github-de-treino.git` duas vezes. O `git push` acaba em `main -> main` e `branch 'main' set up to track 'origin/main'.`. O `git status` responde `Your branch is up to date with 'origin/main'.`, e o `git log --oneline` mostra `(HEAD -> main, origin/main)` no commit `d318864`, o mais recente.
+O envio acaba em `branch 'main' set up to track 'origin/main'.`, e o `git status` responde `Your branch is up to date with 'origin/main'.`. O remoto tem os três commits.
 
-### Passo 3: O computador de casa
+### Passo 2: O computador de casa
 
 ```bash
-git clone ../github-de-treino.git ../estante-casa
+git clone ../github-de-treino.git ../sobrevive-casa
 ```
 
-A Ana abre uma janela nova do VS Code, com New Window, no menu File, e abre lá a pasta `estante-casa`. Esta janela faz de computador de casa. No terminal dela, configura a identidade, porque o clone não a leva:
+A Ana abre uma janela nova do VS Code, com New Window, no menu File, e abre lá a pasta `sobrevive-casa`. No terminal dela, configura a identidade, que o clone não traz:
 
 ```bash
 git config user.name "Ana Exemplo"
@@ -436,188 +477,112 @@ git config user.email "ana.exemplo@example.com"
 git log --oneline
 ```
 
-O `git log --oneline` mostra os mesmos três commits, com `(HEAD -> main, origin/main, origin/HEAD)` no mais recente. O clone tem o histórico inteiro.
+O `git log` mostra os mesmos três commits, com `(HEAD -> main, origin/main, origin/HEAD)` no mais recente.
 
-### Passo 4: Uma alteração em casa
+### Passo 3: Um commit em casa
 
-Em casa, em `sobre.html`, a Ana acrescenta um quinto critério à lista "Como escolhemos os recursos":
+Em `primeira-noite.html`, por baixo da lista "Antes de escurecer", a Ana acrescenta:
 
 ```html
-<li>Foram vistos pelo professor antes de entrarem na estante.</li>
+<p>Se não encontrares ovelhas, passa a noite debaixo de terra.</p>
 ```
 
-Depois faz o commit, vê o estado e envia:
+Depois guarda num commit e envia:
 
 ```bash
-git add sobre.html
-git commit -m "Acrescenta a revisão do professor aos critérios"
+git add primeira-noite.html
+git commit -m "Acrescenta o que fazer sem cama"
 git status
 git push
 ```
 
-O commit responde `[main 46b4339]` e `1 file changed, 1 insertion(+)`. Antes do envio, o `git status` diz `Your branch is ahead of 'origin/main' by 1 commit.`. O `git push` acaba em `d318864..46b4339  main -> main`: o `main` do remoto avançou de um commit para o outro.
+Antes do envio, o `git status` diz `Your branch is ahead of 'origin/main' by 1 commit.`. O `git push` acaba em `3b70a38..20b2947  main -> main`: o remoto avançou de um commit para o outro.
 
-### Passo 5: De volta à escola
-
-Na janela da escola, a da pasta `estante-digital`, a Ana vê o estado, traz o que há no remoto e vê outra vez:
+### Passo 4: De volta à escola
 
 ```bash
 git status
 git fetch
 git status
-```
-
-O primeiro `git status` diz `up to date`, porque ainda não falou com o remoto. O `git fetch` responde `d318864..46b4339  main       -> origin/main`. O segundo `git status` diz `Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.`.
-
-Antes de juntar, a Ana vê o que vem:
-
-```bash
 git diff main origin/main
-```
-
-O `git diff` mostra a linha do quinto critério, com `+` à frente, no `sobre.html`. É o que ela fez em casa, e por isso junta-o:
-
-```bash
 git pull
 ```
 
-A resposta é a da secção do `git pull`: `Fast-forward` e `sobre.html | 1 +`. No VS Code, o `sobre.html` da escola já tem o quinto critério, e o `git log --oneline` mostra `(HEAD -> main, origin/main, origin/HEAD)` no `46b4339`.
+O primeiro `git status` diz `up to date`, porque o portátil ainda não falou com o remoto. Depois do `git fetch`, diz `behind 'origin/main' by 1 commit`. O `git diff` mostra a frase da Ana, com `+` à frente. Era o que ela esperava, e o `git pull` junta-a com um `Fast-forward`. A `primeira-noite.html` da escola já tem a frase.
 
-### Passo 6: Um envio recusado
+### Passo 5: Um envio recusado
 
-Na escola, a Ana muda o `h1` do `index.html`, de "Recomendados pela turma" para "Escolhidos pela turma". Faz o commit, sem enviar:
+Na escola, a Ana muda o `h1` do `index.html` para "Quem te pode encontrar esta noite". Faz o commit e esquece-se de o enviar:
 
 ```bash
 git add index.html
-git commit -m "Muda o título da página inicial"
+git commit -m "Muda o título da página dos mobs"
 ```
 
-Em casa, o `git pull` responde `Already up to date.`, porque o commit da escola não foi enviado. A Ana acrescenta ao `README.md`, num parágrafo novo, a frase "A lista dos recursos é revista no início de cada período." Faz o commit e envia:
+Em casa, o `git pull` responde `Already up to date.`, porque o remoto não sabe do commit da escola. A Ana muda o primeiro item de "Como te encontra", em `warden.html`, e envia:
+
+```html
+<li>É cego, mas sente as vibrações dos teus passos e do que atiras.</li>
+```
 
 ```bash
-git add README.md
-git commit -m "Diz no README quando se revê a lista"
+git add warden.html
+git commit -m "Diz que o Warden também sente o que atiras"
 git push
 ```
 
-De volta à escola, o `git push` é recusado, com `! [rejected]        main -> main (fetch first)`, como na secção da rotina. A Ana junta as duas histórias e envia:
+De volta à escola, o `git push` é recusado, com `(fetch first)`. A Ana junta as duas histórias e envia:
 
 ```bash
 git pull --no-rebase --no-edit
 git push
+```
+
+```text
+Merge made by the 'ort' strategy.
+ warden.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+A escola fica com o título novo e com a frase do Warden, e o remoto também. O histórico ganhou o commit de junção `0dbfb16`, `Merge branch 'main' of ../github-de-treino`.
+
+### Passo 6: Um commit corrigido
+
+Na escola, a Ana muda a dica do Esqueleto, no `index.html`, para "Acerta-te de longe. Põe um bloco entre os dois.". Faz o commit e repara que escreveu o nome do mob errado:
+
+```bash
+git add index.html
+git commit -m "Muda a dica do Creeper"
 git status
 ```
 
-O `git pull` traz o commit de casa e responde `Merge made by the 'ort' strategy.` e `README.md | 2 ++`. O commit de junção chama-se `Merge branch 'main' of ../github-de-treino`. O `git push` acaba em `04cc6fe..e3d841f  main -> main`, e o `git status` volta a `up to date`. A escola tem agora o título novo e a frase do README, e o remoto também.
-
-### Passo 7: Um commit corrigido
-
-Na escola, a Ana acrescenta a frase "Qualquer aluno pode sugerir um recurso novo." no fim do parágrafo da secção "Porque existe", na página Sobre. Faz o commit e repara no erro da mensagem:
+O `git status` diz `ahead of 'origin/main' by 1 commit`. O commit ainda não saiu do portátil, e por isso pode ser corrigido:
 
 ```bash
-git add sobre.html
-git commit -m "Acrescenta uma frase a pagina Sobre"
-git status
-```
-
-O `git status` diz `Your branch is ahead of 'origin/main' by 1 commit.`. O commit ainda não foi enviado, e por isso pode ser corrigido:
-
-```bash
-git commit --amend -m "Acrescenta à página Sobre como se sugere um recurso"
+git commit --amend -m "Muda a dica do Esqueleto"
 git log --oneline -2
 git push
 ```
 
-O `git log --oneline -2` mostra só os dois últimos commits:
+O `-2` mostra só os dois últimos commits:
 
 ```text
-6c7a028 (HEAD -> main) Acrescenta à página Sobre como se sugere um recurso
-e3d841f (origin/main, origin/HEAD) Merge branch 'main' of ../github-de-treino
+6f05adf (HEAD -> main) Muda a dica do Esqueleto
+0dbfb16 (origin/main, origin/HEAD) Merge branch 'main' of ../github-de-treino
 ```
 
-O commit com a mensagem errada desapareceu e deu lugar ao `6c7a028`. O `git push` envia-o, e o remoto nunca teve o commit errado.
+O commit com a mensagem errada desapareceu, e o remoto nunca o teve.
 
 ## Erros frequentes
 
-### error: remote origin already exists.
+As mensagens de erro que aparecem no terminal enquanto trabalhas estão no laboratório, em [Se alguma coisa falhar](laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md#se-alguma-coisa-falhar). Estes não parecem erros, ou só se notam mais tarde:
 
-O que se vê: o `git remote add origin` responde `error: remote origin already exists.`.
-
-Porque acontece: o repositório já tem um remoto com o nome `origin`. Correste o comando duas vezes, ou o repositório veio de um clone.
-
-Como se corrige: vê o endereço com `git remote -v`. Se estiver errado, troca-o com `git remote set-url origin`, seguido do endereço certo.
-
-### O git push pede um nome de utilizador ou uma palavra-passe
-
-O que se vê: em vez de enviar, o `git push` pede-te um nome de utilizador ou uma palavra-passe.
-
-Porque acontece: não entraste no GitHub com o `gh auth login`, ou já saíste.
-
-Como se corrige: não escrevas nada, e carrega em Ctrl+C para cancelar. Corre o `gh auth status` e, se o teu nome de utilizador não aparecer, entra com `gh auth login`. Depois repete o envio. Se o teu nome aparecer e o Git pedir na mesma, o portátil não está preparado: chama o professor.
-
-### O gh auth login pergunta sobre o Git
-
-O que se vê: depois da pergunta do HTTPS, o `gh auth login` faz mais uma, sobre o Git.
-
-Porque acontece: o portátil ainda não foi preparado para a GitHub CLI. Mesmo que respondas, o envio ia pedir-te depois o nome de utilizador.
-
-Como se corrige: não respondas. Cancela com Ctrl+C e chama o professor, que prepara o portátil.
-
-### O gh auth status mostra a conta de outra pessoa
-
-O que se vê: o `gh auth status` mostra um nome de utilizador que não é o teu. Ou o `git push` é recusado, com o nome de utilizador de outra pessoa na mensagem.
-
-Porque acontece: quem usou o portátil antes de ti não saiu do GitHub no fim da aula, e a sessão dessa pessoa ficou aberta.
-
-Como se corrige: sai da conta dessa pessoa com `gh auth logout`, entra com a tua, com `gh auth login`, e repete o envio. Avisa o professor, para quem se esqueceu de sair saber que deixou a conta aberta.
-
-### Repository not found
-
-O que se vê: o `git push` responde com uma linha que diz `Repository not found`, e a seguinte começa por `fatal:`.
-
-Porque acontece: o endereço do remoto tem um erro no nome de utilizador ou no do repositório. Ou o repositório ainda não foi criado no GitHub.
-
-Como se corrige: compara o endereço do `git remote -v` com o da página Quick setup do repositório, letra a letra, e corrige-o com `git remote set-url origin`.
-
-### O envio é recusado com (fetch first)
-
-O que se vê: o `git push` responde `! [rejected]` e `(fetch first)`.
-
-Porque acontece: o remoto tem commits que tu não tens, enviados de outro computador ou feitos no GitHub.
-
-Como se corrige: `git pull --no-rebase --no-edit` e depois `git push`, como na secção da rotina.
-
-### fatal: Need to specify how to reconcile divergent branches.
-
-O que se vê: o `git pull` responde com várias linhas `hint` e acaba em `fatal: Need to specify how to reconcile divergent branches.`.
-
-Porque acontece: o teu `main` e o do remoto têm commits diferentes, e o `git pull` sem opções não sabe como os juntar.
-
-Como se corrige: repete com `git pull --no-rebase --no-edit`. As linhas `hint` sugerem comandos `git config`, e dizem que podem levar `--global`. Não corras nenhum: basta o `--no-rebase` no próprio comando.
-
-### O envio é recusado com (non-fast-forward)
-
-O que se vê: o `git push` responde `! [rejected]` e `(non-fast-forward)`.
-
-Porque acontece: o remoto tem commits que o teu `main` não tem, e o teu computador já os conhece, porque fizeste `git fetch`. Acontece também depois de um `git commit --amend` num commit que já tinhas enviado: o remoto tem o antigo, e tu tens o corrigido no lugar dele.
-
-Como se corrige: junta as duas histórias, como num envio recusado, com `git pull --no-rebase --no-edit` e `git push`. Depois de um `--amend`, o histórico fica com os dois commits, o antigo e o corrigido, e não se perde nada.
-
-### O git pull diz CONFLICT
-
-O que se vê: o `git pull` responde com uma linha que começa por `CONFLICT`, e a última começa por `Automatic merge failed`.
-
-Porque acontece: a tua alteração e a que veio do remoto mudaram as mesmas linhas do mesmo ficheiro. O Git não sabe qual escolher. Os conflitos são o assunto do tema 04 do Git.
-
-Como se corrige: desfaz a junção com `git merge --abort`, que põe tudo como estava antes do `git pull`, e chama o professor.
-
-### O código do gh auth login não é aceite
-
-O que se vê: em `github.com/login/device`, o GitHub não aceita o código que o `gh` mostrou.
-
-Porque acontece: o código só serve uma vez, e por pouco tempo. O tempo pode ter passado, ou o código foi escrito com um erro.
-
-Como se corrige: no terminal, carrega em Ctrl+C e corre outra vez o `gh auth login`. Escreve o código novo assim que aparecer, letra a letra.
+| O que vês | Porque acontece | Como se corrige |
+| --- | --- | --- |
+| O `git push` responde `Everything up-to-date`, e a mudança não chegou ao GitHub | A mudança não está num commit | Vê o `git status`, faz o commit e envia outra vez |
+| O `git status` diz `up to date`, mas no GitHub há commits que não tens | O `git status` não vai ao remoto | `git fetch`, e depois o `git status` |
+| No GitHub, os teus commits aparecem sem ligação à tua conta | O email da pasta não é o teu email privado | Configura o email privado. Os commits novos já ficam ligados |
+| O `gh auth status` mostra o nome de outra pessoa | Quem usou o portátil antes de ti não saiu | `gh auth logout`, e entras com a tua conta. Avisa o professor |
 
 ## Palavras novas deste guia
 
@@ -643,9 +608,7 @@ Os comandos novos e o que fazem:
 - `git diff main origin/main`: mostra o que os commits trazidos mudam.
 - `git pull`: traz os commits do remoto e junta-os ao teu `main` e aos teus ficheiros. `git pull --no-rebase --no-edit`: junta duas histórias com um commit de junção.
 - `git commit --amend -m "mensagem"`: substitui o último commit, ainda não enviado, por um corrigido.
-- `gh auth login`: entra no GitHub com a tua conta, no início da aula.
-- `gh auth status`: mostra com que conta o portátil está ligado ao GitHub.
-- `gh auth logout`: sai do GitHub, no fim da aula.
+- `gh auth login`: entra no GitHub com a tua conta, no início da aula. `gh auth status`: mostra com que conta o portátil está ligado. `gh auth logout`: sai do GitHub, no fim da aula.
 
 ## O que vem a seguir
 
