@@ -1,0 +1,207 @@
+/* estilos.css: a folha de estilos do canal "Falhei Outra Vez".
+   As classes "escondido", "novo" e "quase" só fazem efeito quando um
+   elemento as tem, no HTML ou porque o JavaScript lhas pôs. */
+
+/* As cores do canal, cada uma com um nome. */
+:root {
+  --cor-fundo: #bfe9da;
+  --cor-tinta: #20263a;
+  --cor-vermelho: #c81f2d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* O corpo da página: a letra e as cores. */
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--cor-tinta);
+  background-color: var(--cor-fundo);
+}
+
+/* O cabeçalho: o nome do canal de um lado e o quadro do outro. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+/* O nome do canal e os títulos, na letra dos memes. */
+h1,
+h2 {
+  margin: 0;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-weight: normal;
+  line-height: 1;
+}
+
+h1 {
+  max-width: 5em;
+  font-size: 5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  margin: 0.5rem 0;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+/* O penso rápido, colado de lado no nome. A largura vai em em, para
+   acompanhar o tamanho da letra. */
+h1 img {
+  width: 1.4em;
+  transform: rotate(-18deg);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Os botões: redondos, com a borda grossa. */
+button {
+  padding: 0.45rem 1.1rem;
+  border: 3px solid var(--cor-tinta);
+  border-radius: 2rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--cor-tinta);
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+/* O "Seguir" é o botão principal da página. */
+#botao-seguir {
+  border-color: var(--cor-vermelho);
+  color: #ffffff;
+  background-color: var(--cor-vermelho);
+}
+
+/* Um botão desativado fica apagado, e o cursor deixa de ser a mão. */
+button:disabled {
+  border-color: #7d8797;
+  color: #4d566b;
+  background-color: #dfe5ea;
+  cursor: default;
+}
+
+/* O foco do teclado bem visível: uma moldura afastada do botão. */
+button:focus-visible {
+  outline: 4px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+/* O quadro dos dias sem falhar, um pouco torto, como um papel na parede. */
+.quadro {
+  align-self: center;
+  width: 17rem;
+  padding: 1rem;
+  border: 5px solid var(--cor-tinta);
+  border-radius: 0.5rem;
+  text-align: center;
+  background-color: #ffffff;
+  transform: rotate(2deg);
+}
+
+.quadro h2 {
+  font-size: 1.5rem;
+}
+
+.quadro p {
+  margin: 0;
+}
+
+.quadro button {
+  margin-top: 0.75rem;
+}
+
+.quadro .numero {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 6rem;
+  line-height: 1.1;
+  color: var(--cor-vermelho);
+}
+
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+}
+
+/* A parede de clips: tantas colunas quantas couberem. */
+.clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 1rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.clips img {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+/* Um clip novo: a miniatura com a borda vermelha e a palavra "Novo:" antes
+   do título, para o sinal não depender só da cor. */
+.clips .novo img {
+  border: 5px solid var(--cor-vermelho);
+}
+
+.clips .novo h3::before {
+  content: "Novo: ";
+  color: #9c1420;
+}
+
+/* A caixa do direto. */
+.caixa {
+  max-width: 34rem;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+}
+
+/* O aviso de que o direto está quase a começar: a negrito, com uma barra. */
+.quase {
+  padding-left: 0.75rem;
+  border-left: 0.5rem solid var(--cor-vermelho);
+  font-weight: bold;
+}
+
+/* Um elemento com esta classe não aparece na página. */
+.escondido {
+  display: none;
+}
+
+footer {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+/* No ecrã estreito, o nome fica mais pequeno e o quadro ocupa a largura toda. */
+@media (max-width: 40rem) {
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  .quadro {
+    width: 100%;
+    transform: none;
+  }
+}

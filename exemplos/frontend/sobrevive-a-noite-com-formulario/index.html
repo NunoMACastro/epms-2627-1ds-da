@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Página inicial do Sobrevive à Noite, o site de exemplo dos guias de
+     Desenvolvimento de Aplicações: os mobs que se podem encontrar na primeira
+     noite de um mundo de Minecraft. Os desenhos são próprios, e não do jogo.
+     Os cartões não estão aqui: o noite.js desenha-os a partir de uma lista. O
+     campo filtra-os pelo nome, o formulário acrescenta um mob, e os dois
+     botões fazem cair a noite e escondem as dicas. -->
+<html lang="pt-PT">
+  <head>
+    <!-- A primeira linha do head diz ao browser como ler os acentos. -->
+    <meta charset="utf-8">
+    <!-- Sem esta linha, um telemóvel mostra a página como se fosse um ecrã largo e encolhe-a. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- O título aparece no separador do browser: primeiro a página, depois o site. -->
+    <title>Mobs | Sobrevive à Noite</title>
+    <!-- A folha de estilos: o mesmo ficheiro dá o aspeto às duas páginas. -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- O comportamento da página. É um módulo, porque importa os mobs e as
+         regras do dados.js: por isso, a página só abre por um servidor. -->
+    <script type="module" src="noite.js"></script>
+  </head>
+  <body>
+    <!-- Cabeçalho do site: nas duas páginas, só muda a ligação com o aria-current. -->
+    <header>
+      <!-- O nome do site é um desenho, e o alt diz o que lá está escrito. -->
+      <p><img src="imagens/nome.svg" alt="Sobrevive à Noite" width="368" height="44"></p>
+      <!-- A navegação principal é uma lista de ligações. -->
+      <nav>
+        <ul>
+          <!-- O aria-current diz ao leitor de ecrã que esta é a página onde se está. -->
+          <li><a href="index.html" aria-current="page">Mobs</a></li>
+          <li><a href="primeira-noite.html">A primeira noite</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- O conteúdo principal: só existe um main por página. -->
+    <main>
+      <!-- O céu: o título, o aviso, os dois botões e o Sol ou a Lua. -->
+      <section class="ceu">
+        <div>
+          <h1>Quem podes encontrar esta noite</h1>
+          <p id="aviso">O dia dura 10 minutos, e tu tens 10 corações.</p>
+
+          <!-- Os dois botões da página. São button, e não div nem ligações,
+               porque fazem uma ação na página e não levam a outro sítio.
+               O id de cada um é o nome por onde o noite.js o encontra. -->
+          <div class="opcoes">
+            <button id="botao-noite">Anoitecer</button>
+            <button id="botao-dicas">Esconder as dicas</button>
+          </div>
+        </div>
+
+        <!-- Os dois desenhos estão sempre no HTML, e o CSS mostra só um.
+             O alt é vazio porque o aviso já diz se é de dia ou de noite. -->
+        <img class="sol" src="imagens/sol.svg" alt="" width="128" height="128">
+        <img class="lua" src="imagens/lua.svg" alt="" width="128" height="128">
+      </section>
+
+      <!-- O campo de pesquisa. O for do label liga-o ao campo pelo id. -->
+      <p class="pesquisa">
+        <label for="pesquisa">Procurar um mob pelo nome</label>
+        <input type="search" id="pesquisa">
+      </p>
+
+      <!-- A lista está vazia: é o noite.js que desenha lá dentro um cartão por mob. -->
+      <ul id="mobs" class="cartoes"></ul>
+
+      <!-- Fica escondido enquanto houver mobs para mostrar. -->
+      <p id="sem-resultados" class="sem-resultados escondido">Nenhum mob tem esse texto no nome. Podes dormir descansado.</p>
+
+      <!-- O formulário. O HTML recusa os campos vazios, os nomes e as dicas
+           compridos de mais e os corações fora de 1 a 20. O noite.js recusa os
+           textos só com espaços e os nomes repetidos, e escreve as mensagens
+           nos span com a classe "erro". -->
+      <section class="painel avistamento">
+        <h2>Viste outro mob?</h2>
+        <form id="formulario-mob">
+          <p>
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" required maxlength="20" aria-describedby="erro-nome">
+            <span id="erro-nome" class="erro"></span>
+          </p>
+          <p>
+            <label for="tipo">Tipo</label>
+            <select id="tipo" required>
+              <option value="">Escolhe o tipo</option>
+              <option value="hostil">hostil</option>
+              <option value="neutro">neutro</option>
+              <option value="pacífico">pacífico</option>
+            </select>
+          </p>
+          <p>
+            <label for="coracoes">Corações, de 1 a 20</label>
+            <input type="number" id="coracoes" required min="1" max="20">
+          </p>
+          <p>
+            <label for="dica">Dica</label>
+            <textarea id="dica" rows="3" required maxlength="80" aria-describedby="erro-dica"></textarea>
+            <span id="erro-dica" class="erro"></span>
+          </p>
+          <button type="submit">Acrescentar</button>
+        </form>
+        <!-- O resultado do envio, que o leitor de ecrã lê quando muda. -->
+        <output id="confirmacao"></output>
+      </section>
+    </main>
+
+    <!-- Rodapé do site: também se repete igual nas duas páginas. -->
+    <footer>
+      <p>
+        Site feito por fãs. Não é um produto oficial do Minecraft, nem foi aprovado
+        pela Mojang ou pela Microsoft, nem está ligado a elas.
+      </p>
+    </footer>
+  </body>
+</html>

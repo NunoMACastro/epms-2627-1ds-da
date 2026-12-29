@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- A inscrição no próximo direto do canal "Falhei Outra Vez", um canal
+     inventado. As regras do formulário e o JavaScript escreves tu. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscrições | Falhei Outra Vez</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="inscricoes.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="ideias.html"><img src="imagens/penso.svg" alt="Falhei Outra Vez, a caixa das ideias" width="96" height="35"></a>
+      <nav>
+        <ul>
+          <li><a href="ideias.html">Ideias</a></li>
+          <li><a href="inscricoes.html" aria-current="page">Inscrições</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Falhar em direto</h1>
+      <p>Quarta, às 18h: sushi, sem nunca ter feito sushi. Há cinco lugares na cozinha e uma só câmara.</p>
+
+      <form id="formulario-inscricao">
+        <p>
+          <label for="nome">O teu nome</label>
+          <input type="text" id="nome" aria-describedby="erro-nome">
+          <span id="erro-nome" class="erro"></span>
+        </p>
+        <p>
+          <label for="tarefa">O que vais fazer</label>
+          <select id="tarefa" aria-describedby="erro-tarefa">
+            <option>Escolhe uma tarefa</option>
+            <option value="cozinhar">cozinhar</option>
+            <option value="provar">provar</option>
+            <option value="filmar">filmar</option>
+            <option value="limpar">limpar</option>
+          </select>
+          <span id="erro-tarefa" class="erro"></span>
+        </p>
+        <p>
+          <label for="idade">A tua idade</label>
+          <input type="number" id="idade">
+        </p>
+        <button type="submit" id="botao-inscrever">Inscrever</button>
+        <output id="confirmacao"></output>
+      </form>
+
+      <h2>Quem vai falhar</h2>
+      <p id="lugares">Ainda não há inscritos.</p>
+      <ol id="lista-dos-inscritos" class="folhas"></ol>
+    </main>
+
+    <footer>
+      <p>Canal inventado. Ninguém se magoou, só o orgulho.</p>
+    </footer>
+  </body>
+</html>

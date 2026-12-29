@@ -1,0 +1,123 @@
+/* estilos.css: a folha de estilos do canal "Falhei Outra Vez", com a página dos
+   clips e a dos diretos. Tem problemas de acessibilidade de propósito. */
+
+/* As cores do canal, cada uma com um nome. */
+:root {
+  --cor-fundo: #bfe9da;
+  --cor-tinta: #20263a;
+  --cor-vermelho: #c81f2d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* O corpo da página: a letra e as cores. */
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--cor-tinta);
+  background-color: var(--cor-fundo);
+}
+
+/* Nenhuma imagem passa da largura da caixa onde está. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* O cabeçalho: o penso do canal e o menu, sobre a cor da tinta. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--cor-tinta);
+}
+
+/* O penso, colado de lado. */
+header img {
+  display: block;
+  transform: rotate(-8deg);
+}
+
+/* O menu: os itens lado a lado, sem bolinhas nem recuo. */
+nav ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* As ligações do cabeçalho ficam brancas. */
+header a {
+  color: #ffffff;
+}
+
+/* O foco do teclado, com uma moldura clara. */
+a:focus-visible {
+  outline: 4px solid #eeeeee;
+  outline-offset: 3px;
+}
+
+/* Os títulos grandes, na letra dos memes. */
+h1,
+h2 {
+  margin: 0;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 4rem;
+}
+
+h2 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+h3 {
+  margin: 0.5rem 0;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+/* O conteúdo ao centro, sem passar de uma largura confortável. */
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+/* A parede de clips: tantas colunas quantas couberem. */
+.clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clips img {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+/* O rodapé: letra mais pequena e mais clara. */
+footer {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 1.5rem;
+  font-size: 0.9375rem;
+  color: #999999;
+}

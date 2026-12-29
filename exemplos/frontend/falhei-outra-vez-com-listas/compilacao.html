@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- A compilação do canal "Falhei Outra Vez", um canal inventado. A lista está
+     vazia: és tu que a desenhas, no compilacao.js. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Compilação | Falhei Outra Vez</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="compilacao.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html"><img src="imagens/penso.svg" alt="Falhei Outra Vez, página dos clips" width="96" height="35"></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Clips</a></li>
+          <li><a href="compilacao.html" aria-current="page">Compilação</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>O melhor do pior</h1>
+      <p id="duracao" class="duracao">Duração total: 0 minutos</p>
+
+      <p>
+        <input type="checkbox" id="so-curtos">
+        <label for="so-curtos">Mostrar só os clips curtos, de 3 minutos ou menos</label>
+      </p>
+
+      <!-- O compilacao.js desenha aqui dentro um item por clip. -->
+      <ol id="compilacao" class="compilacao"></ol>
+
+      <p id="compilacao-vazia" class="escondido">Não há clips para mostrar.</p>
+    </main>
+
+    <footer>
+      <p>Canal inventado. Ninguém se magoou, só o orgulho.</p>
+    </footer>
+  </body>
+</html>

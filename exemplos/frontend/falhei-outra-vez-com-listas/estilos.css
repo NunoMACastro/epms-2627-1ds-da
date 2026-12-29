@@ -1,0 +1,198 @@
+/* estilos.css: a folha de estilos do canal "Falhei Outra Vez", com a parede dos
+   clips e a compilação. A classe "escondido" só faz efeito quando o
+   JavaScript a põe ou tira num elemento. */
+
+/* As cores do canal, cada uma com um nome. */
+:root {
+  --cor-fundo: #bfe9da;
+  --cor-tinta: #20263a;
+  --cor-vermelho: #c81f2d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* O corpo da página: a letra e as cores. */
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--cor-tinta);
+  background-color: var(--cor-fundo);
+}
+
+/* Nenhuma imagem passa da largura da caixa onde está. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* O cabeçalho: o penso do canal e o menu, sobre a cor da tinta. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--cor-tinta);
+}
+
+/* O penso, colado de lado. */
+header img {
+  display: block;
+  transform: rotate(-8deg);
+}
+
+/* O menu: os itens lado a lado, sem bolinhas nem recuo. */
+nav ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* As ligações do cabeçalho ficam brancas. */
+header a {
+  color: #ffffff;
+}
+
+/* A ligação da página onde se está, a negrito. */
+nav a[aria-current="page"] {
+  font-weight: bold;
+}
+
+/* O foco do teclado, com uma moldura escura. No cabeçalho, que é escuro, a
+   moldura passa a branca. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+header a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* O título da página, na letra dos memes. */
+h1 {
+  margin: 0;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 4rem;
+}
+
+/* O título de cada clip, por baixo da miniatura. */
+.clips h2 {
+  margin: 0.5rem 0;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+/* O conteúdo ao centro, sem passar de uma largura confortável. */
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+/* O campo de pesquisa, com o rótulo por cima. */
+.pesquisa {
+  margin-bottom: 0.25rem;
+}
+
+.pesquisa label {
+  display: block;
+  font-weight: bold;
+}
+
+.pesquisa input {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem 1rem;
+  border: 3px solid var(--cor-tinta);
+  border-radius: 2rem;
+  font: inherit;
+  color: var(--cor-tinta);
+  background-color: #ffffff;
+}
+
+/* A duração da compilação, em letra grande. */
+.duracao {
+  margin: 0.5rem 0;
+  font-size: 1.375rem;
+  font-weight: bold;
+}
+
+/* Os clips da compilação, um por linha, numa folha branca. */
+.compilacao {
+  max-width: 44rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.compilacao li {
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+}
+
+/* Os botões: redondos, com a borda grossa. */
+button {
+  margin-left: 0.75rem;
+  padding: 0.2rem 0.9rem;
+  border: 3px solid var(--cor-tinta);
+  border-radius: 2rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--cor-tinta);
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+/* Um botão desativado fica apagado, e o cursor deixa de ser a mão. */
+button:disabled {
+  border-color: #7d8797;
+  color: #4d566b;
+  background-color: #dfe5ea;
+  cursor: default;
+}
+
+/* Um elemento com esta classe não aparece na página. */
+.escondido {
+  display: none;
+}
+
+/* A parede de clips: tantas colunas quantas couberem. */
+.clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clips img {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+/* O rodapé: letra mais pequena. */
+footer {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 1.5rem;
+  font-size: 0.9375rem;
+}

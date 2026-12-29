@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Página do canal "Falhei Outra Vez", um canal inventado de clips de coisas
+     que correm mal. Tem o HTML e o CSS, e os botões ainda não fazem nada: o
+     JavaScript escreve-se nos exercícios das fichas. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Falhei Outra Vez</title>
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Falhei <img src="imagens/penso.svg" alt="" width="120" height="44"> Outra Vez</h1>
+        <p id="ola">Um clip novo sempre que corre mal. Ou seja, muitos.</p>
+        <button id="botao-seguir">Seguir</button>
+        <p id="secreto" class="escondido">Só para quem segue: o ovo estrelado no passeio. Ainda lá está.</p>
+      </div>
+
+      <!-- O quadro dos dias sem falhar. -->
+      <section class="quadro">
+        <h2>Dias sem falhar</h2>
+        <p id="dias" class="numero">4</p>
+        <p id="recorde">Recorde: 6 dias</p>
+        <button id="botao-dia">Passou um dia</button>
+        <button id="botao-falhar">Falhei outra vez</button>
+      </section>
+    </header>
+
+    <main>
+      <h2 id="titulo-clips">Os clips</h2>
+      <ul class="clips">
+        <li>
+          <img src="imagens/telemovel.svg" alt="Durei 3." width="320" height="180">
+          <h3>24 horas sem telemóvel (durei 3)</h3>
+        </li>
+        <li>
+          <img src="imagens/as-escuras.svg" alt="Não vejo nada." width="320" height="180">
+          <h3>Acabei o nível às escuras</h3>
+        </li>
+        <li>
+          <img src="imagens/gato.svg" alt="Ele é melhor." width="320" height="180">
+          <h3>O meu gato jogou por mim e ganhou</h3>
+          <button id="botao-final">Mostrar o final</button>
+          <p id="final" class="escondido">Ganhou sentado em cima do comando.</p>
+        </li>
+        <li>
+          <img src="imagens/panquecas.svg" alt="Está no teto." width="320" height="180">
+          <h3>Fiz panquecas sem receita</h3>
+        </li>
+        <li>
+          <img src="imagens/skate.svg" alt="Mais ou menos." width="320" height="180">
+          <h3>Aprendi a andar de skate num dia</h3>
+        </li>
+        <li id="clip-computador">
+          <img src="imagens/computador.svg" alt="E liga!" width="320" height="180">
+          <h3>Montei um computador e sobrou uma peça</h3>
+        </li>
+      </ul>
+
+      <section class="caixa">
+        <h2>Falhar em direto</h2>
+        <p id="direto">Quarta, às 18h: sushi, sem nunca ter feito sushi.</p>
+        <p id="chamada">Na chamada: 0 de 5</p>
+        <button id="botao-chamada">Entrou mais um</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>Canal inventado. Ninguém se magoou, só o orgulho.</p>
+    </footer>
+  </body>
+</html>

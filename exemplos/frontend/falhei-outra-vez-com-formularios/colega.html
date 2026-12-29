@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- A página do colega: a inscrição no direto das panquecas. Os scripts,
+     colega.js e regras-colega.js, têm três erros de propósito, para o último
+     exercício. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panquecas | Falhei Outra Vez</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script type="module" src="colega.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="ideias.html"><img src="imagens/penso.svg" alt="Falhei Outra Vez, a caixa das ideias" width="96" height="35"></a>
+      <nav>
+        <ul>
+          <li><a href="ideias.html">Ideias</a></li>
+          <li><a href="inscricoes.html">Inscrições</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Panquecas no teto</h1>
+      <p>Quem tem 12 anos, a idade mais nova que pode entrar, traz um adulto.</p>
+
+      <form id="formulario-panquecas">
+        <p>
+          <label for="nome">O teu nome</label>
+          <input type="text" id="nome" required maxlength="40" aria-describedby="erro-nome">
+          <span id="erro-nome" class="erro"></span>
+        </p>
+        <p>
+          <label for="idade">A tua idade</label>
+          <input type="number" id="idade" required min="12" max="18">
+        </p>
+        <button type="submit" id="botao-inscrever">Inscrever</button>
+        <output id="confirmacao"></output>
+      </form>
+
+      <h2>Quem vai falhar</h2>
+      <p id="lugares"></p>
+      <ol id="lista-dos-inscritos" class="folhas"></ol>
+    </main>
+
+    <footer>
+      <p>Canal inventado. Ninguém se magoou, só o orgulho.</p>
+    </footer>
+  </body>
+</html>

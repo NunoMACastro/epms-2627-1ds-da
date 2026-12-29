@@ -1,0 +1,34 @@
+/* convidado.css: a folha de estilos da página do convidado da semana. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.45;
+  color: #20263a;
+  background-color: #ffe27a;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1,
+h2 {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+/* A ficha do convidado, numa folha branca. */
+.ficha {
+  width: 26rem;
+  padding: 0.5rem 1rem;
+  border: 3px solid #20263a;
+  background-color: #ffffff;
+}

@@ -1,0 +1,49 @@
+/* bastidores.css: a folha de estilos da página dos bastidores.
+   O que ela devia fazer:
+   - as miniaturas em tantas colunas quantas couberem, com pelo menos 9rem;
+   - a partir de 40rem, as miniaturas à esquerda e o material à direita, com
+     as miniaturas no dobro da largura. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.45;
+  color: #20263a;
+  background-color: #bfe9da;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.miniaturas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bancada {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .bancada {
+    grid-template-columns: 2fr 1fr;
+  }
+}

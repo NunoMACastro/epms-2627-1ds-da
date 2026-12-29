@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Página inicial do Sobrevive à Noite, o site de exemplo dos guias de
+     Desenvolvimento de Aplicações: os mobs que se podem encontrar na primeira
+     noite de um mundo de Minecraft. Os desenhos são próprios, e não do jogo. -->
+<html lang="pt-PT">
+  <head>
+    <!-- A primeira linha do head diz ao browser como ler os acentos. -->
+    <meta charset="utf-8">
+    <!-- Sem esta linha, um telemóvel mostra a página como se fosse um ecrã largo e encolhe-a. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- O título aparece no separador do browser: primeiro a página, depois o site. -->
+    <title>Mobs | Sobrevive à Noite</title>
+    <!-- A folha de estilos: o mesmo ficheiro dá o aspeto às duas páginas. -->
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+  <body>
+    <!-- Cabeçalho do site: repete-se igual nas duas páginas. -->
+    <header>
+      <!-- O nome do site é um desenho, e o alt diz o que lá está escrito. -->
+      <p><img src="imagens/nome.svg" alt="Sobrevive à Noite" width="368" height="44"></p>
+      <!-- A navegação principal é uma lista de ligações. -->
+      <nav>
+        <ul>
+          <li><a href="index.html">Mobs</a></li>
+          <li><a href="primeira-noite.html">A primeira noite</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- O conteúdo principal: só existe um main por página. -->
+    <main>
+      <!-- O céu: o título, um aviso e o Sol. -->
+      <section class="ceu">
+        <div>
+          <h1>Quem podes encontrar esta noite</h1>
+          <p>O dia dura 10 minutos, e tu tens 10 corações.</p>
+        </div>
+
+        <!-- O alt é vazio, porque o Sol só enfeita. -->
+        <img src="imagens/sol.svg" alt="" width="128" height="128">
+      </section>
+
+      <!-- Um cartão por mob. O desenho é o que cada um larga quando morre, e
+           os corações são a vida dele. Os dois têm o alt vazio, porque o
+           texto ao lado diz o mesmo. -->
+      <ul class="cartoes">
+        <li>
+          <img class="casa" src="imagens/polvora.svg" alt="" width="96" height="96">
+          <h2>Creeper</h2>
+          <p>Hostil, 10 corações. Larga pólvora.</p>
+          <img src="imagens/coracoes-10.svg" alt="" width="158" height="14">
+          <p>Quando o ouves silvar, já é tarde. Corre.</p>
+        </li>
+        <li>
+          <img class="casa" src="imagens/osso.svg" alt="" width="96" height="96">
+          <h2>Esqueleto</h2>
+          <p>Hostil, 10 corações. Larga ossos e flechas.</p>
+          <img src="imagens/coracoes-10.svg" alt="" width="158" height="14">
+          <p>Acerta-te de longe. Põe um bloco à tua frente.</p>
+        </li>
+        <li>
+          <img class="casa" src="imagens/perola.svg" alt="" width="96" height="96">
+          <h2>Enderman</h2>
+          <p>Neutro, 20 corações. Às vezes, larga uma pérola.</p>
+          <img src="imagens/coracoes-20.svg" alt="" width="158" height="30">
+          <p>Não lhe olhes para a cara.</p>
+        </li>
+        <li>
+          <img class="casa" src="imagens/nada.svg" alt="" width="96" height="96">
+          <h2>Lobo</h2>
+          <p>Neutro, 4 corações. Não larga nada.</p>
+          <img src="imagens/coracoes-4.svg" alt="" width="158" height="14">
+          <p>Dá-lhe ossos até ele ficar contigo.</p>
+        </li>
+        <li>
+          <img class="casa" src="imagens/la.svg" alt="" width="96" height="96">
+          <h2>Ovelha</h2>
+          <p>Pacífica, 4 corações. Larga lã e carne.</p>
+          <img src="imagens/coracoes-4.svg" alt="" width="158" height="14">
+          <p>Três blocos de lã da mesma cor e três tábuas dão uma cama.</p>
+        </li>
+        <li>
+          <img class="casa" src="imagens/catalisador.svg" alt="" width="96" height="96">
+          <h2>Warden</h2>
+          <p>Hostil, 250 corações. Larga um catalisador de sculk.</p>
+          <img src="imagens/coracoes-250.svg" alt="" width="279" height="111">
+          <p>Vive muito fundo. É cego, mas ouve-te: sai dali agachado.</p>
+        </li>
+      </ul>
+    </main>
+
+    <!-- Rodapé do site: também se repete igual nas duas páginas. -->
+    <footer>
+      <p>
+        Site feito por fãs. Não é um produto oficial do Minecraft, nem foi aprovado
+        pela Mojang ou pela Microsoft, nem está ligado a elas.
+      </p>
+    </footer>
+  </body>
+</html>

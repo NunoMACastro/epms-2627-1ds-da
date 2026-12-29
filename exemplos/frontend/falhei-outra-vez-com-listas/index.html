@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- A parede dos clips do canal "Falhei Outra Vez", um canal inventado. A lista
+     está vazia: és tu que a desenhas, no clips.js. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clips | Falhei Outra Vez</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="clips.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html"><img src="imagens/penso.svg" alt="Falhei Outra Vez, página dos clips" width="96" height="35"></a>
+      <nav>
+        <ul>
+          <li><a href="index.html" aria-current="page">Clips</a></li>
+          <li><a href="compilacao.html">Compilação</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Falhei Outra Vez</h1>
+
+      <p class="pesquisa">
+        <label for="pesquisa">Procurar um clip pelo título</label>
+        <input type="search" id="pesquisa">
+      </p>
+      <p id="procura">Escreve uma palavra do título.</p>
+
+      <!-- O clips.js desenha aqui dentro um item por clip. -->
+      <ul id="clips" class="clips"></ul>
+
+      <p id="sem-clips" class="escondido">Nunca falhei nisso. Ainda.</p>
+    </main>
+
+    <footer>
+      <p>Canal inventado. Ninguém se magoou, só o orgulho.</p>
+    </footer>
+  </body>
+</html>

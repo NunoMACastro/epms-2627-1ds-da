@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Página "A primeira noite" do Sobrevive à Noite: o que fazer antes de
+     escurecer, por ordem, e quanto dura cada parte de um dia. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A primeira noite | Sobrevive à Noite</title>
+    <!-- A folha de estilos: o mesmo ficheiro dá o aspeto às duas páginas. -->
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+  <body>
+    <header>
+      <p><img src="imagens/nome.svg" alt="Sobrevive à Noite" width="368" height="44"></p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Mobs</a></li>
+          <!-- Nesta página, a ligação atual é a segunda. -->
+          <li><a href="primeira-noite.html" aria-current="page">A primeira noite</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="ceu">
+        <div>
+          <h1>A primeira noite, sem morrer</h1>
+          <p>Tens 10 minutos de dia. Isto é o que fazer com eles.</p>
+        </div>
+        <img src="imagens/sol.svg" alt="" width="128" height="128">
+      </section>
+
+      <!-- Esta caixa só serve para o CSS pôr os dois painéis lado a lado nos ecrãs largos. -->
+      <div class="paineis">
+        <section class="painel">
+          <h2>Antes de escurecer</h2>
+          <!-- A ordem importa, e por isso é uma lista ordenada. -->
+          <ol>
+            <li>Parte uns troncos e faz tábuas.</li>
+            <li>Com as tábuas, faz uma bancada e uma picareta. Com a picareta, arranja pedra e carvão.</li>
+            <li>Procura três ovelhas: a lã delas dá a cama.</li>
+            <li>Faz tochas com o carvão e ilumina o sítio onde vais dormir.</li>
+            <li>Fecha a entrada e deita-te. Com um mob hostil por perto, a cama não te deixa.</li>
+          </ol>
+          <p>Antes de saíres de dia, vê <a href="index.html">que mobs podes encontrar</a>.</p>
+        </section>
+
+        <section class="painel">
+          <h2>Quanto tempo tens</h2>
+          <table>
+            <caption>As quatro partes de 20 minutos de jogo</caption>
+            <thead>
+              <tr>
+                <th scope="col">Parte</th>
+                <th scope="col">Quanto dura</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Dia</th><td>10 minutos</td></tr>
+              <tr><th scope="row">Pôr do sol</th><td>50 segundos</td></tr>
+              <tr><th scope="row">Noite</th><td>8 minutos e 20 segundos</td></tr>
+              <tr><th scope="row">Nascer do sol</th><td>50 segundos</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        Site feito por fãs. Não é um produto oficial do Minecraft, nem foi aprovado
+        pela Mojang ou pela Microsoft, nem está ligado a elas.
+      </p>
+    </footer>
+  </body>
+</html>

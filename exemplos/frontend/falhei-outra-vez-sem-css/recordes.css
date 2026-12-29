@@ -1,0 +1,38 @@
+/* recordes.css: a folha de estilos da página dos recordes.
+   O que ela devia fazer:
+   - o título com 2.5rem;
+   - cada recorde numa caixa branca, com o texto escuro;
+   - os recordes batidos esta semana a vermelho. */
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.45;
+  color: #20263a;
+  background-color: #ffe27a;
+}
+
+main {
+  width: 100%;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2.5 rem;
+}
+
+.recordes {
+  padding: 0;
+  list-style: none;
+}
+
+.recordes li {
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: #20263a;
+  background-color: #ffffff;
+}
+
+.batido {
+  color: #c81f2d;
+}

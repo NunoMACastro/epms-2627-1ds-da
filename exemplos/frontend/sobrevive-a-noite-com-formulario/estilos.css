@@ -1,0 +1,375 @@
+/* estilos.css: a folha de estilos do Sobrevive à Noite.
+   As páginas ligam-se a ela com <link rel="stylesheet" href="estilos.css">.
+   As regras vão do geral, o corpo da página, para o particular, os cartões.
+   As regras da noite, das dicas e do "escondido" só valem quando o noite.js
+   põe essas classes na página. */
+
+/* As cores e o espaço do site, cada um com um nome. */
+:root {
+  --cor-texto: #1f1d2b;
+  --cor-ceu: #a9d6f5;
+  --cor-texto-ceu: #1f1d2b;
+  --cor-terra: #7a5230;
+  --cor-painel: #c9c9c9;
+  --cor-luz: #f7f7f7;
+  --cor-sombra: #6b6b6b;
+  --cor-escura: #1f1d2b;
+  --cor-foco: #ffd34d;
+  --cor-erro: #8a0f1a;
+  --espaco: 1rem;
+}
+
+/* Em todos os elementos, a largura passa a incluir o padding e a borda. */
+* {
+  box-sizing: border-box;
+}
+
+/* O corpo da página: a letra, as cores de base e a terra, uma imagem
+   pequena que se repete até encher o fundo. */
+body {
+  margin: 0;
+  font-family: Verdana, "DejaVu Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background-color: var(--cor-terra);
+  background-image: url("imagens/terra.svg");
+  /* Uma palavra que não cabe na caixa parte-se, em vez de sair pelo lado. */
+  overflow-wrap: anywhere;
+}
+
+/* Nenhuma imagem passa da largura da caixa onde está. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* O cabeçalho: o nome do site de um lado e o menu do outro. O flex-wrap
+   deixa o menu passar para baixo do nome quando não cabe ao lado. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco);
+  padding: var(--espaco);
+  color: #ffffff;
+  background-color: var(--cor-escura);
+}
+
+header p {
+  margin: 0;
+}
+
+/* Sem o display: block, sobrava um espaço por baixo do desenho do nome. */
+header img {
+  display: block;
+}
+
+/* O menu: os itens da lista lado a lado, sem as bolinhas nem o recuo da lista. */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* As ligações do cabeçalho ficam brancas, porque a regra do browser para o a
+   ganha à cor herdada do header. */
+header a {
+  color: #ffffff;
+}
+
+/* A ligação da página onde se está: a negrito e com o sublinhado grosso. */
+nav a[aria-current="page"] {
+  font-weight: bold;
+  text-decoration-thickness: 4px;
+}
+
+/* O céu, a toda a largura da página, com a relva no fundo: uma linha que se
+   repete só para os lados. O padding de baixo deixa espaço para ela. */
+.ceu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--espaco) * 2);
+  padding: calc(var(--espaco) * 2) var(--espaco) calc(var(--espaco) * 4);
+  color: var(--cor-texto-ceu);
+  background-color: var(--cor-ceu);
+  background-image: url("imagens/relva.svg");
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+
+h1 {
+  max-width: 28rem;
+  margin: 0 0 var(--espaco);
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+
+h2,
+h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+/* A caixa dos botões: os dois lado a lado, com espaço entre eles. */
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco);
+}
+
+/* Os botões: blocos com luz em cima e à esquerda e sombra em baixo e à
+   direita. As quatro cores vão por esta ordem: cima, direita, baixo, esquerda. */
+button {
+  padding: 0.6rem 1.1rem;
+  border: 4px solid;
+  border-color: #8d8fa3 #0c0b12 #0c0b12 #8d8fa3;
+  font: inherit;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #484a5c;
+  cursor: pointer;
+}
+
+/* Um botão desativado fica cinzento, e o cursor deixa de ser a mão. */
+button:disabled {
+  color: #4a4a4a;
+  background-color: #a9a9a9;
+  cursor: default;
+}
+
+/* O foco do teclado fica bem visível: uma moldura amarela com uma linha
+   escura por dentro, para se ver tanto de dia como de noite. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 4px solid var(--cor-foco);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cor-escura);
+}
+
+/* A pesquisa: um painel com o rótulo e o campo, alinhado com os cartões. */
+.pesquisa {
+  width: calc(100% - var(--espaco) * 2);
+  max-width: 64rem;
+  margin: calc(var(--espaco) * 2) auto 0;
+}
+
+/* Cada rótulo por cima do seu campo, na pesquisa e no formulário. */
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+/* Os campos são escuros e parecem fundos, como os do jogo. */
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem;
+  border: 4px solid;
+  border-color: #4a4a4a var(--cor-luz) var(--cor-luz) #4a4a4a;
+  font: inherit;
+  color: #ffffff;
+  background-color: var(--cor-escura);
+}
+
+/* A lista de mobs: uma grelha com tantas colunas quantas couberem, cada uma
+   com pelo menos 17rem, ao centro da página. */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--espaco);
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: calc(var(--espaco) * 2) var(--espaco);
+  list-style: none;
+}
+
+/* Cada cartão é um painel do jogo: cinzento, com luz em cima e à esquerda e
+   sombra em baixo e à direita, como os botões. A pesquisa, a mensagem e os
+   painéis da outra página têm o mesmo aspeto. */
+.cartoes li,
+.painel,
+.pesquisa,
+.sem-resultados {
+  padding: var(--espaco);
+  border: 4px solid;
+  border-color: var(--cor-luz) var(--cor-sombra) var(--cor-sombra) var(--cor-luz);
+  background-color: var(--cor-painel);
+}
+
+.cartoes p {
+  margin: 0.25rem 0 0.5rem;
+}
+
+/* A casa do inventário, com o que o mob larga. A luz e a sombra estão ao
+   contrário das do cartão, e por isso parece funda. */
+.casa {
+  float: right;
+  width: 5rem;
+  margin-left: var(--espaco);
+  padding: 0.5rem;
+  border: 4px solid;
+  border-color: #4a4a4a var(--cor-luz) var(--cor-luz) #4a4a4a;
+  background-color: #8f8f8f;
+}
+
+/* A mensagem de quando a pesquisa não encontra nada. */
+.sem-resultados {
+  width: calc(100% - var(--espaco) * 2);
+  max-width: 64rem;
+  margin: 0 auto calc(var(--espaco) * 2);
+}
+
+/* Um elemento com esta classe não aparece na página. */
+.escondido {
+  display: none;
+}
+
+/* A caixa dos dois painéis da página "A primeira noite": uma grelha com uma só
+   coluna, um painel por baixo do outro. A media query do fim dá-lhe duas. */
+.paineis {
+  display: grid;
+  gap: var(--espaco);
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 2rem var(--espaco);
+}
+
+/* O painel do formulário, na página inicial. */
+.avistamento {
+  width: calc(100% - var(--espaco) * 2);
+  max-width: 44rem;
+  margin: calc(var(--espaco) * 2) auto;
+}
+
+.painel p {
+  margin-bottom: 0;
+}
+
+/* O espaço por cima do botão do formulário e da confirmação do envio. */
+.avistamento button {
+  margin-top: var(--espaco);
+}
+
+output {
+  display: block;
+  margin-top: var(--espaco);
+  font-weight: bold;
+}
+
+/* Um campo com erro fica com a borda vermelha. O seletor de atributo escolhe
+   só os campos que o noite.js marcou com aria-invalid="true". */
+.avistamento [aria-invalid="true"] {
+  border-color: var(--cor-erro);
+}
+
+/* A mensagem de erro, por baixo do campo. Diz por palavras o que está mal, e
+   por isso a informação não depende só da cor. */
+.erro {
+  display: block;
+  color: var(--cor-erro);
+}
+
+/* As ligações do conteúdo, num azul mais escuro do que o do browser, para se
+   lerem bem no painel cinzento. Continuam sublinhadas. */
+main a {
+  color: #12308a;
+}
+
+table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.5rem 0.5rem 0.5rem 0;
+  border-bottom: 2px solid var(--cor-sombra);
+  text-align: left;
+}
+
+/* O rodapé: texto mais pequeno, na faixa escura. */
+footer {
+  padding: var(--espaco);
+  font-size: 0.875rem;
+  color: #ffffff;
+  background-color: var(--cor-escura);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* De dia, a Lua não se vê. */
+.lua {
+  display: none;
+}
+
+/* A noite: o noite.js põe a classe "noite" no body. As cores do céu estão em
+   variáveis, e por isso basta dar-lhes outros valores. */
+.noite {
+  --cor-ceu: #141a3d;
+  --cor-texto-ceu: #ffffff;
+}
+
+/* De noite, a Lua troca com o Sol. */
+.noite .lua {
+  display: block;
+}
+
+.noite .sol {
+  display: none;
+}
+
+/* De noite, os cartões dos mobs hostis ficam com a borda vermelha. O noite.js
+   escreve o tipo de cada mob no atributo data-tipo do cartão dele. */
+.noite .cartoes [data-tipo="hostil"] {
+  border-color: #ff3b3b;
+}
+
+/* Sem dicas: o noite.js põe a classe "sem-dicas" na lista, e esta regra
+   esconde todas as dicas que estão lá dentro. Com uma só classe na caixa de
+   fora, mudam os cartões todos de uma vez. */
+.sem-dicas .dica {
+  display: none;
+}
+
+/* A partir de 51rem, cada painel tem pelo menos 24rem, e as linhas da tabela
+   cabem sem partir: 2 x 24rem, mais 1rem entre os dois e 2rem do padding da
+   caixa, são 51rem. Os painéis passam a ficar lado a lado. */
+@media (min-width: 51rem) {
+  .paineis {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A partir de 66rem, a lista dos cartões deixa de crescer, e sobra espaço dos
+   dois lados. O calc faz uma conta: tira 64rem, a largura dos cartões, à largura da página e divide o resto
+   pelos dois lados. Assim, o céu, o cabeçalho e o rodapé começam onde os cartões
+   começam. */
+@media (min-width: 66rem) {
+  header,
+  .ceu,
+  footer {
+    padding-left: calc((100% - 64rem) / 2);
+    padding-right: calc((100% - 64rem) / 2);
+  }
+}
