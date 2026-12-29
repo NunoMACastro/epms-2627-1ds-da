@@ -2,35 +2,53 @@
 
 # Ficha de exercícios: Guardar versões com o Git
 
-Praticas os comandos do Git e a leitura das respostas dele, sempre num repositório de treino. Os exercícios 1 a 7 são obrigatórios. Cria uma pasta para esta ficha, fora da pasta do teu site. Escreve as respostas lá, num ficheiro `respostas.md`, com o número do exercício e a letra da alínea. O exercício 5 faz-se numa pasta `banda-da-escola`, dentro da pasta da ficha. Entrega a pasta da ficha onde o professor indicar. Para rever: o [guia do tema](../01-guardar-versoes-com-o-git.md) e o [laboratório](../laboratorios/01-guardar-versoes-com-o-git-laboratorio.md).
+Nesta ficha, pões o site de um canal de clips no Git e resolves os enganos que aparecem pelo caminho. Os exercícios 1 a 18 são obrigatórios. Trabalha numa pasta `ficha-git`, fora do teu site: lá dentro ficam o repositório de treino e, ao lado dele, um `respostas.md`. Para rever: o [guia do tema](../01-guardar-versoes-com-o-git.md) e o [laboratório](../laboratorios/01-guardar-versoes-com-o-git-laboratorio.md).
 
 ## O cenário
 
-A Banda da Escola é um site imaginário, com uma página inicial, `index.html`, e uma página dos concertos, `concertos.html`. Os exercícios passam-se neste site.
+O Falhei Outra Vez é um canal inventado, da Bia e do Dinis, com clips de coisas que correm mal. O site tem três páginas: os clips, os diretos e os recordes. Nenhuma está no Git, e a Bia já perdeu uma versão boa.
 
-## Exercício 1: Git, GitHub ou cópia de segurança
+O repositório de treino é uma cópia da pasta [falhei-outra-vez-sem-css](../../exemplos/frontend/falhei-outra-vez-sem-css/README.md), com o nome `canal`:
+
+```text
+ficha-git/
+├── canal/
+│   ├── imagens/
+│   ├── README.md
+│   ├── diretos.html
+│   ├── index.html
+│   ├── recordes.css
+│   └── recordes.html
+└── respostas.md
+```
+
+No VS Code, abre a pasta `canal`, e não a `ficha-git`, porque é na `canal` que o Git vai trabalhar. O `respostas.md` abre-se com Open File..., no menu File.
+
+## Perceber o Git
+
+### Exercício 1: Git, GitHub ou cópia de segurança
 
 Para cada situação, diz se é o Git, o GitHub ou uma cópia de segurança, e justifica numa frase.
 
-**a)** A Rita copia a pasta do site para uma pen, antes das férias.
+**a)** A Bia copia a pasta do site para uma pen, antes das férias.
 
-**b)** No computador dele, na pasta do site, o Tiago vê o que mudou na semana passada na página dos concertos, e quem e porquê.
+**b)** Na pasta do site, no computador dele, o Dinis vê quem mudou a hora do direto na semana passada, e quando.
 
-**c)** A turma abre no browser a página dos materiais da disciplina e descarrega-os em ZIP.
+**c)** A Rita abre no browser a página de um projeto de outra pessoa e descarrega-o em ZIP.
 
-**d)** No comboio, sem Internet, o Duarte guarda uma versão da página dos concertos com a mensagem "Acrescenta o concerto de Natal".
+**d)** No comboio, sem Internet, a Bia guarda uma versão da página dos recordes, com a mensagem "Acrescenta o recorde do grito".
 
 Rever: [Guardar cópias não chega](../01-guardar-versoes-com-o-git.md#guardar-cópias-não-chega) e [O Git e o GitHub não são a mesma coisa](../01-guardar-versoes-com-o-git.md#o-git-e-o-github-não-são-a-mesma-coisa).
 
-## Exercício 2: Ler o git status
+### Exercício 2: Ler o git status
 
-Esta é a resposta do `git status` no repositório da Banda da Escola, a meio de uma tarde de trabalho:
+Esta é a resposta do `git status` no computador do Dinis, a meio de uma tarde:
 
 ```text
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-	modified:   concertos.html
+	modified:   diretos.html
 
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
@@ -39,130 +57,104 @@ Changes not staged for commit:
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-	musicos.html
+	convidados.html
 ```
 
 **a)** Em que zona está a alteração de cada um dos três ficheiros?
 
-**b)** Se agora fizeres um commit, que ficheiros entram nele?
+**b)** Se ele fizer agora um commit, que ficheiros entram?
 
-**c)** Escreve o comando que junta ao próximo commit a página nova dos músicos, sem o `index.html`.
+**c)** Escreve o comando que junta ao próximo commit a página dos convidados, sem o `index.html`.
 
 Rever: [O comando git status diz em que zona está cada ficheiro](../01-guardar-versoes-com-o-git.md#o-comando-git-status-diz-em-que-zona-está-cada-ficheiro).
 
-## Exercício 3: Prever o git status
+## Criar o repositório
 
-O repositório da Banda da Escola acabou de receber um commit, e o `git status` diz `nothing to commit, working tree clean`. A seguir, fazes isto, por esta ordem:
+### Exercício 3: O canal ganha memória
 
-1. crias o ficheiro `contactos.html`;
-2. mudas o título do `index.html` e guardas;
-3. escreves `git add contactos.html`.
+Transforma a pasta `canal` num repositório, com o histórico chamado `main`. Os commits são assinados por Bia Exemplo, com o email `bia.exemplo@example.com`, e só nesta pasta. Cola no `respostas.md` os comandos que usaste e a resposta do último, que mostra o nome guardado.
 
-**a)** Em que grupo do `git status` aparece cada um dos dois ficheiros, e com que palavra à frente?
+Rever: [Um repositório é uma pasta com memória](../01-guardar-versoes-com-o-git.md#um-repositório-é-uma-pasta-com-memória) e [A identidade do autor](../01-guardar-versoes-com-o-git.md#a-identidade-do-autor).
 
-**b)** A seguir, fazes `git commit -m "Acrescenta a página dos contactos"`. O que diz o `git status` agora?
+### Exercício 4: O que não entra
 
-Rever: [O comando git add escolhe o que entra no commit](../01-guardar-versoes-com-o-git.md#o-comando-git-add-escolhe-o-que-entra-no-commit).
+A Bia guarda na pasta do site um ficheiro `ideias.txt`, com ideias para clips que ainda são segredo. Cria-o, com uma linha qualquer. Faz com que o Git ignore esse ficheiro e os três do sistema operativo. No fim, o `git status` não mostra o `ideias.txt`, que continua na pasta.
 
-## Exercício 4: Mensagens de commit
+Rever: [O .gitignore diz o que fica de fora](../01-guardar-versoes-com-o-git.md#o-gitignore-diz-o-que-fica-de-fora).
 
-Para cada alteração, escreve a mensagem do commit. Se achares que devia ser dividida em mais do que um commit, escreve uma mensagem para cada um e diz porquê.
+## Guardar versões
 
-**a)** Trocaste a fotografia da banda na página inicial por uma mais recente.
+### Exercício 5: O primeiro commit
 
-**b)** No menu das duas páginas, corrigiste "Musicos" para "Músicos".
+Faz o primeiro commit, só com o `.gitignore`, a página dos clips e a pasta `imagens`. A mensagem é tua. Depois do commit, o `git status` ainda mostra quatro ficheiros em `Untracked files`.
 
-**c)** Na página inicial, vais mudar o título e, já que lá estás, acrescentar ao rodapé o ano de fundação da banda.
+Rever: [O comando git add escolhe o que entra no commit](../01-guardar-versoes-com-o-git.md#o-comando-git-add-escolhe-o-que-entra-no-commit) e [Um commit guarda uma alteração com sentido](../01-guardar-versoes-com-o-git.md#um-commit-guarda-uma-alteração-com-sentido).
 
-**d)** Um colega fez um commit com a mensagem "update". Diz o que falta a esta mensagem.
+### Exercício 6: As outras páginas
+
+Guarda a página dos diretos e a dos recordes. Decide em quantos commits, e que ficheiros vão em cada um. No fim, só o `README.md` fica por guardar. Cola no `respostas.md` o `git log --oneline` e justifica a divisão numa frase.
+
+Rever: [Um commit guarda uma alteração com sentido](../01-guardar-versoes-com-o-git.md#um-commit-guarda-uma-alteração-com-sentido) e [O comando git log mostra o histórico](../01-guardar-versoes-com-o-git.md#o-comando-git-log-mostra-o-histórico).
+
+### Exercício 7: Mensagens de commit
+
+Para cada alteração, escreve a mensagem do commit no `respostas.md`. Se achares que devia ser dividida, escreve uma mensagem para cada commit e diz porquê.
+
+**a)** Trocaste a miniatura do clip das panquecas por uma mais recente.
+
+**b)** Nas três páginas, corrigiste "diretos" onde estava "directos".
+
+**c)** Na página dos clips, tiraste um clip repetido e, já que lá estavas, acrescentaste ao rodapé o ano em que o canal começou.
+
+**d)** O Dinis fez um commit com a mensagem "update". Diz o que falta a esta mensagem.
 
 Rever: [Um commit guarda uma alteração com sentido](../01-guardar-versoes-com-o-git.md#um-commit-guarda-uma-alteração-com-sentido).
 
-## Exercício 5: Um histórico com três commits
+## Ver o que mudou
 
-Dentro da pasta da ficha, cria a pasta `banda-da-escola`, com estes dois ficheiros, copiados tal como estão.
+### Exercício 8: O direto mudou de hora
 
-O `index.html`:
+O direto do sushi passa das 18h para as 19h. Muda a hora em `diretos.html` e guarda o ficheiro, sem fazeres o `git add`. Cola no `respostas.md` as duas linhas do `git diff` que mostram a mudança, com os sinais.
 
-```html
-<!doctype html>
-<!-- Página inicial da Banda da Escola. Conteúdo fictício. -->
-<html lang="pt-PT">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Início | Banda da Escola</title>
-  </head>
-  <body>
-    <main>
-      <h1>A banda da nossa escola</h1>
-      <p>Tocamos nas festas da escola e ensaiamos às sextas-feiras.</p>
-      <p><a href="concertos.html">Os próximos concertos</a></p>
-    </main>
-  </body>
-</html>
-```
+Rever: [O comando git diff mostra o que mudou](../01-guardar-versoes-com-o-git.md#o-comando-git-diff-mostra-o-que-mudou).
 
-O `concertos.html`:
+### Exercício 9: Duas mudanças, dois commits
 
-```html
-<!doctype html>
-<!-- Página dos concertos da Banda da Escola. Conteúdo fictício. -->
-<html lang="pt-PT">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Concertos | Banda da Escola</title>
-  </head>
-  <body>
-    <main>
-      <h1>Próximos concertos</h1>
-      <ul>
-        <li>Festa de Natal, 12 de dezembro, no ginásio.</li>
-        <li>Dia da Escola, 15 de março, no pátio.</li>
-      </ul>
-      <p><a href="index.html">Voltar à página inicial</a></p>
-    </main>
-  </body>
-</html>
-```
+Sem fazeres ainda o commit da mudança da hora, muda também o recorde do grito, em `recordes.html`, para 13 segundos. As duas mudanças vão em commits separados. Antes do primeiro commit, corre os comandos que mostram o que vai entrar nele e o que fica de fora. Cola no `respostas.md` os comandos e o ficheiro que cada um mostrou.
 
-Põe a pasta `banda-da-escola` no Git, com uma identidade inventada e o mesmo `.gitignore` do laboratório. Faz o `git init` com a pasta `banda-da-escola` aberta no VS Code, e não a pasta da ficha. O histórico tem de contar esta história, do commit mais antigo para o mais recente:
+Rever: [O comando git diff mostra o que mudou](../01-guardar-versoes-com-o-git.md#o-comando-git-diff-mostra-o-que-mudou).
 
-1. entram o `.gitignore` e a página inicial;
-2. entra a página dos concertos;
-3. o `h1` da página inicial passa a "A Banda da Escola".
+### Exercício 10: O mesmo ficheiro, duas vezes
 
-As mensagens são tuas. No fim, o `git status` diz `nothing to commit, working tree clean`. Cola no `respostas.md` a resposta do `git log --oneline`.
+Em `index.html`, muda o título "Os clips" para "Os clips que correram mal", e faz o `git add`. Depois, muda o título "Antes de comentares" para "Antes de escreveres". Guarda o ficheiro e corre o `git status`.
 
-Rever: [O .gitignore diz o que fica de fora](../01-guardar-versoes-com-o-git.md#o-gitignore-diz-o-que-fica-de-fora) e [Exemplo guiado: a Estante Digital no Git](../01-guardar-versoes-com-o-git.md#exemplo-guiado-a-estante-digital-no-git).
+**a)** Porque é que o `index.html` aparece em dois grupos?
 
-<details>
-<summary>Pista</summary>
+**b)** Faz um commit sem mais nenhum `git add`. Que título ficou guardado? Como o confirmas, sem olhares para o ficheiro?
 
-Antes de cada commit, o `git status` tem de mostrar em `Changes to be committed` só os ficheiros desse passo da história. Se aparecer lá mais algum, ainda o podes tirar da área de preparação.
+**c)** Guarda o outro título noutro commit.
 
-</details>
+Rever: [O comando git add escolhe o que entra no commit](../01-guardar-versoes-com-o-git.md#o-comando-git-add-escolhe-o-que-entra-no-commit).
 
-## Exercício 6: Ler um git diff
+### Exercício 11: Ler um git diff
 
-Mais tarde, alguém mudou a página dos concertos. O `git diff` responde isto:
+No computador do Dinis, o `git diff` responde isto:
 
 ```text
-diff --git a/concertos.html b/concertos.html
-index bf85c3b..6e1f071 100644
---- a/concertos.html
-+++ b/concertos.html
-@@ -10,8 +10,9 @@
-     <main>
-       <h1>Próximos concertos</h1>
-       <ul>
--        <li>Festa de Natal, 12 de dezembro, no ginásio.</li>
-+        <li>Festa de Natal, 13 de dezembro, no ginásio.</li>
-         <li>Dia da Escola, 15 de março, no pátio.</li>
-+        <li>Concerto de fim de ano, 5 de junho, no auditório.</li>
+diff --git a/recordes.html b/recordes.html
+index 68e21ac..f59f7bd 100644
+--- a/recordes.html
++++ b/recordes.html
+@@ -15,8 +15,9 @@
+       <ul class="recordes">
+         <li>Mais quedas de skate num só clip: 14.</li>
+         <li class="batido">Mais tempo sem telemóvel: 3 horas.</li>
+-        <li>Panquecas coladas no teto: 2.</li>
++        <li>Panquecas coladas no teto: 3.</li>
+         <li class="batido">Grito mais comprido: 11 segundos.</li>
++        <li>Mais vezes a dizer que é a última: 27.</li>
        </ul>
-       <p><a href="index.html">Voltar à página inicial</a></p>
+       <p><a href="index.html">Voltar aos clips</a></p>
      </main>
 ```
 
@@ -174,28 +166,106 @@ index bf85c3b..6e1f071 100644
 
 Rever: [O comando git diff mostra o que mudou](../01-guardar-versoes-com-o-git.md#o-comando-git-diff-mostra-o-que-mudou).
 
-## Exercício 7: Desfazer o engano certo
+## Desfazer
 
-Para cada situação, escreve o comando, ou os comandos, que resolvem o engano, e diz se alguma alteração se perde.
+### Exercício 12: Ainda não
 
-**a)** Fizeste `git add index.html` por engano. As alterações do ficheiro estão boas, mas são para o commit seguinte.
-
-**b)** Apagaste sem querer metade da página dos concertos e guardaste. Ainda não fizeste `git add`, e queres a página como estava no último commit.
-
-**c)** Mudaste a data do concerto de Natal para 13 de dezembro, que está certa, e fizeste `git add concertos.html`. Depois, apagaste sem querer metade da página e guardaste. Queres ficar com a data nova e recuperar o resto.
+Muda uma frase em `recordes.html` e faz o `git add`. Afinal, a mudança está boa, mas só a queres no commit de amanhã. Tira-a da área de preparação, sem a perder. No fim, o `git status` mostra o ficheiro em `Changes not staged for commit`.
 
 Rever: [Desfazer antes do commit](../01-guardar-versoes-com-o-git.md#desfazer-antes-do-commit).
 
+### Exercício 13: Metade da página
+
+Afinal, a mudança do exercício 12 também não era boa. E entretanto apagaste sem querer metade do `recordes.html`, e guardaste. Põe a página como estava no último commit. Cola no `respostas.md` o que correste antes de deitares a alteração fora, e diz porque o correste.
+
+Rever: [Desfazer antes do commit](../01-guardar-versoes-com-o-git.md#desfazer-antes-do-commit).
+
+### Exercício 14: Só o estrago
+
+Em `diretos.html`, muda o direto da tenda de domingo para segunda. Está certo, e fazes o `git add`. A seguir, apagas sem querer a lista dos diretos toda, e guardas. Recupera a lista sem perderes a segunda-feira. Depois, guarda a mudança num commit. No `respostas.md`, escreve o comando que recuperou a lista, e o que tinha acontecido se tivesses corrido primeiro o outro `git restore`.
+
+Rever: [Desfazer antes do commit](../01-guardar-versoes-com-o-git.md#desfazer-antes-do-commit).
+
+<details>
+<summary>Pista</summary>
+
+Onde está, neste momento, a versão que tem a segunda-feira e a lista?
+
+</details>
+
+## No VS Code
+
+### Exercício 15: O README, com o rato
+
+Guarda o `README.md` num commit, só com o painel Source Control. No fim, o `git status` diz `nothing to commit, working tree clean`.
+
+Rever: [O painel Source Control](../01-guardar-versoes-com-o-git.md#o-painel-source-control).
+
+### Exercício 16: Uma página nova e uma mudança
+
+Cria uma página `sobre.html`, com o esqueleto e um título, e muda uma frase do rodapé do `index.html`. Só com o painel, guarda a página nova num commit e deita fora a mudança do rodapé. No `respostas.md`, diz que letra tinha cada ficheiro no painel, e porque é que não podias deitar fora os dois com o mesmo botão. Cola também o histórico do canal, com um commit por linha.
+
+Rever: [O painel Source Control](../01-guardar-versoes-com-o-git.md#o-painel-source-control).
+
+## Enganos que não dão erro
+
+### Exercício 17: O ficheiro que entrou cedo demais
+
+Um colega fez o primeiro commit do site sem `.gitignore`, e o `desktop.ini` entrou no histórico. Repete o engano numa pasta nova, `engano`, ao lado da `canal`:
+
+1. um repositório de treino, com o autor que quiseres, inventado;
+2. um `index.html` e um `desktop.ini`, com uma linha qualquer em cada um, no mesmo commit;
+3. só depois, um `.gitignore` com o `desktop.ini` lá escrito;
+4. uma mudança na linha do `desktop.ini`.
+
+Agora o Git ignora o `desktop.ini`? Mostra-o com a resposta do `git status`, explica porquê e diz quando é que o colega devia ter criado o `.gitignore`.
+
+Rever: [O .gitignore diz o que fica de fora](../01-guardar-versoes-com-o-git.md#o-gitignore-diz-o-que-fica-de-fora).
+
+### Exercício 18: O commit que levou a mais
+
+A Bia queria guardar só a mudança da hora de um direto. Este é o terminal dela. Não apareceu nenhum erro, mas o commit não ficou como ela queria:
+
+```text
+PS C:\Users\bia\Documents\canal> git add diretos.html
+PS C:\Users\bia\Documents\canal> git commit -m "Muda a hora do direto do sushi"
+[main 042e2e3] Muda a hora do direto do sushi
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+PS C:\Users\bia\Documents\canal> git status
+On branch main
+nothing to commit, working tree clean
+```
+
+No `respostas.md`, escreve três linhas:
+
+```text
+Caso: o que o commit devia ter e o que tem.
+Causa: porque é que isso aconteceu.
+Mudava: os comandos que a Bia devia ter corrido antes do commit, um para ver o engano e outro para o desfazer.
+```
+
+Depois, na pasta `engano`, muda o `index.html` e junta-o à área de preparação, com o `.gitignore`. Com os dois comandos que escreveste, faz um commit que leve só o `index.html`. Cola a resposta do commit no `respostas.md`.
+
+Rever: [A pasta de trabalho, a área de preparação e o histórico](../01-guardar-versoes-com-o-git.md#a-pasta-de-trabalho-a-área-de-preparação-e-o-histórico).
+
+<details>
+<summary>Pista</summary>
+
+Compara o número de ficheiros da resposta do commit com o que ela juntou nesse dia.
+
+</details>
+
 ## Desafios
 
-1. Na pasta `banda-da-escola`, cria um ficheiro vazio chamado `desktop.ini` e outro chamado `notas.txt`. Mostra, com o `git status`, que só um deles aparece, e explica porquê no `respostas.md`. No fim, apaga os dois ficheiros.
-2. Um colega fez o primeiro commit do site sem `.gitignore`, e o `Thumbs.db` entrou no histórico. Ele acrescentou depois o `.gitignore`, com o `Thumbs.db` lá escrito. Explica no `respostas.md` porque é que o ficheiro continua no histórico e continua a ser seguido.
+1. Na pasta `engano`, faz com que o Git deixe de seguir o `desktop.ini`, sem o apagares da pasta. Pista: antes do primeiro commit, o `git status` sugere um comando que tira ficheiros da área de preparação. Experimenta-o agora.
+2. No repositório `canal`, descobre em que commit entrou a hora 19h, sem abrires nenhuma página. Pista: o `git log` aceita a opção `-p`, que mostra o `git diff` de cada commit, e o nome de um ficheiro no fim.
 
 ## Critérios de conclusão
 
-- O `respostas.md` tem as respostas aos exercícios 1 a 4, 6 e 7, com o número do exercício e a letra da alínea.
-- A pasta `banda-da-escola` é um repositório com três commits, pela ordem pedida, e o `git status` diz `nothing to commit, working tree clean`.
-- O `respostas.md` tem a resposta do `git log --oneline` da pasta `banda-da-escola`.
+- O `respostas.md` tem as respostas de todos os exercícios, menos o 4, o 5, o 12 e o 15, que se veem no repositório `canal`.
+- O repositório `canal` tem um histórico em que cada commit leva uma só alteração, com mensagens que dizem o que mudou.
+- O `git status` diz `nothing to commit, working tree clean`, e o `ideias.txt` nunca entrou num commit.
 - Nenhum commit tem o teu email verdadeiro.
+- Entregaste a pasta `ficha-git`, como o professor indicou.
 
 ![Rodapé](../../imagens/rodape.png)

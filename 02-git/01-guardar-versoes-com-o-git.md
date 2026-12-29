@@ -2,7 +2,7 @@
 
 # Guardar versões com o Git
 
-Neste guia aprendes a guardar versões do teu site com o Git. Cada versão tem a data, o autor e uma frase que diz o que mudou. Vês por onde passa uma alteração até ficar guardada e como desfazer um engano antes de a guardar. No fim, fazes o mesmo com os botões do VS Code. O exemplo é a Estante Digital.
+Neste guia aprendes a guardar versões do teu site com o Git, cada uma com uma frase que diz o que mudou. Vês por onde passa uma alteração até ficar guardada, e como desfazer um engano antes disso. No fim, fazes o mesmo com os botões do VS Code. O exemplo é o Sobrevive à Noite.
 
 Usa a pasta do teu site e os caminhos entre pastas. Rever: [Caminhos relativos](../01-frontend/02-html-e-semantica.md#caminhos-relativos) e [Passo 2: A pasta e os nomes dos ficheiros](../01-frontend/02-html-e-semantica.md#passo-2-a-pasta-e-os-nomes-dos-ficheiros). Para praticar: [laboratório](laboratorios/01-guardar-versoes-com-o-git-laboratorio.md) e [ficha de exercícios](exercicios/01-guardar-versoes-com-o-git-exercicios.md).
 
@@ -14,7 +14,7 @@ Usa a pasta do teu site e os caminhos entre pastas. Rever: [Caminhos relativos](
 4. [Parte 4: O primeiro commit](#parte-4-o-primeiro-commit)
 5. [Parte 5: Depois do primeiro commit](#parte-5-depois-do-primeiro-commit)
 6. [Parte 6: O Git no VS Code](#parte-6-o-git-no-vs-code)
-7. [Exemplo guiado: a Estante Digital no Git](#exemplo-guiado-a-estante-digital-no-git)
+7. [Exemplo guiado: o Sobrevive à Noite no Git](#exemplo-guiado-o-sobrevive-à-noite-no-git)
 
 ## Parte 1: O controlo de versões
 
@@ -30,42 +30,47 @@ trabalho/
 └── site-final-2-corrigido-pelo-joao.html
 ```
 
-Qual é a versão boa? O que mudou entre a segunda e a terceira? Quem apagou o horário, e porquê? Os nomes não respondem a nada disto. E se o João corrigiu uma cópia antiga, as correções dos colegas perderam-se.
+Qual é a versão boa? O que mudou entre a segunda e a terceira? E se o João corrigiu uma cópia antiga, as correções dos outros perderam-se.
 
-Para isto existe o **controlo de versões**: um programa que guarda as versões de uma pasta. Sempre que lhe pedes, guarda os ficheiros como estão nesse momento, com a data, o autor e uma frase que diz o que mudou. Cada versão guardada chama-se um **commit**, uma palavra inglesa que se usa como está: "fazer um commit".
+Para isto existe o **controlo de versões**: guardar as versões de uma pasta com um programa próprio. Sempre que lhe pedes, ele guarda os ficheiros como estão, com a data, o autor e uma frase que diz o que mudou. Cada versão guardada chama-se um **commit**, uma palavra inglesa que se usa como está. É como gravar um jogo antes do boss: se correr mal, sabes de onde partiste.
 
-Com o controlo de versões, cada ficheiro tem um só nome, `site.html`. As versões antigas ficam todas guardadas, e podes sempre ver o que mudou, quando, quem o mudou e porquê.
+O ficheiro tem sempre o mesmo nome, `site.html`, e as versões antigas ficam todas guardadas.
 
-Uma cópia de segurança serve para outra coisa. Guarda a pasta noutro sítio, como uma pen, para o caso de o computador avariar, mas não diz o que mudou. O controlo de versões não a substitui. As versões ficam dentro da pasta, e se o disco avariar perdem-se com ela.
+O erro típico é achar que isto substitui uma cópia de segurança. As versões ficam dentro da própria pasta, e se o disco avariar perdem-se com ela. Para isso serve uma cópia numa pen, que guarda a pasta noutro sítio.
 
 ### O Git e o GitHub não são a mesma coisa
 
-O **Git** é o programa de controlo de versões que usamos. Instala-se no computador e trabalha na tua pasta, sem precisar de Internet.
+| | Git | GitHub |
+| --- | --- | --- |
+| O que é | Um programa, instalado no computador | Um site |
+| Para que serve | Guarda as versões da tua pasta | Guarda cópias de pastas com Git, para as partilhar e trabalhar em equipa |
+| Precisa de Internet? | Não | Sim |
+| Quando o usas | Neste tema | No tema 02 do Git |
 
-O **GitHub** é um site onde se guardam cópias de pastas com Git, para as partilhar e trabalhar em equipa. Já lá estiveste: os materiais da disciplina, de onde descarregaste a Estante Digital, estão no GitHub.
-
-Pensa numa máquina fotográfica e num álbum partilhado na Internet. O Git é a máquina: guarda as fotografias no teu computador. O GitHub é o álbum: recebe as fotografias que lhe envias, para outras pessoas as verem. Neste tema só usas o Git, e o GitHub fica para o tema seguinte do Git.
+Os materiais da disciplina, de onde descarregaste os exemplos, estão no **GitHub**. O **Git** é o programa que vais usar agora, e trabalha na tua pasta mesmo sem rede.
 
 ## Parte 2: O Git no teu computador
 
 ### O terminal recebe comandos
 
-Já usaste o terminal em Fundamentos de Programação, para correr os programas de Python. O Git usa-se da mesma maneira: escreves um comando, carregas em Enter e lês a resposta.
+O Git usa-se no terminal, como os programas de Python em Fundamentos de Programação: escreves um comando, carregas em Enter e lês a resposta.
 
-O terminal do VS Code abre-se no menu Terminal, com New Terminal, já dentro da pasta que tens aberta. No Windows, a linha onde escreves começa por `PS`, de PowerShell, o terminal do Windows, e pelo caminho da pasta, como `PS C:\Users\aluno\Documents\estante-digital>`. No Mac, acaba num sinal `%`.
+O terminal do VS Code abre-se no menu Terminal, com New Terminal, já dentro da pasta que tens aberta. No Windows, a linha onde escreves começa por `PS` e pelo caminho da pasta, como `PS C:\Users\aluno\Documents\sobrevive-a-noite>`. No Mac, acaba num sinal `%`.
 
-Um comando do Git começa sempre pela palavra `git`, seguida do que queres que ele faça. Este pergunta-lhe a versão:
+Um comando do Git começa pela palavra `git`, seguida do que queres que ele faça. Este pergunta-lhe a versão:
 
 ```bash
 git --version
 ```
 
-A resposta é uma linha como `git version 2.51.0.windows.1`, com os números da versão instalada. As palavras que começam por hífens, como `--version`, são opções, que dizem ao comando como trabalhar. Os comandos escrevem-se exatamente assim, em minúsculas e com os espaços no sítio. As respostas do Git vêm em inglês.
+A resposta é uma linha como `git version 2.51.0.windows.1`. As palavras que começam por hífens, como `--version`, são opções. Os comandos escrevem-se em minúsculas e com os espaços no sítio, e as respostas vêm em inglês.
 
-Nos portáteis da escola, o professor já instalou o Git, e confirmas que ele lá está com este comando.
+O erro típico é escrever um comando com o terminal noutra pasta. O Git trabalha na pasta que está no fim dessa linha: lê-a antes de carregares em Enter.
 
 <details>
 <summary>Para ires mais longe: instalar o Git no teu computador</summary>
+
+Nos portáteis da escola, o professor já instalou o Git.
 
 No Windows, abre `https://git-scm.com/downloads/win`, descarrega a versão mais recente e abre o instalador. As respostas que já vêm escolhidas servem, e por isso basta carregar em Next em todos os ecrãs. Há uma que ajuda mudar: no ecrã "Choosing the default editor used by Git", escolhe "Use Visual Studio Code as Git's default editor".
 
@@ -77,48 +82,45 @@ Nos dois, confirmas que ficou instalado com `git --version`.
 
 ### Um repositório é uma pasta com memória
 
-Para o Git guardar as versões de uma pasta, tens de lhe dizer qual. Abres a pasta no VS Code, abres o terminal e escreves:
+Para o Git guardar as versões de uma pasta, abres a pasta no VS Code, abres o terminal e escreves:
 
 ```bash
 git init -b main
 ```
 
-A resposta é uma linha como esta, com o caminho da tua pasta:
-
 ```text
-Initialized empty Git repository in C:/Users/aluno/Documents/estante-digital/.git/
+Initialized empty Git repository in C:/Users/aluno/Documents/sobrevive-a-noite/.git/
 ```
 
-Quer dizer "criei um repositório vazio". Um **repositório** é uma pasta com memória. É a pasta de sempre, com uma pasta escondida lá dentro, chamada `.git`, onde o Git guarda todas as versões:
+A resposta quer dizer "criei um repositório vazio" e diz onde. Um **repositório** é a pasta de sempre, com uma pasta escondida lá dentro, a `.git`, onde o Git guarda todas as versões:
 
 ```text
-estante-digital/
+sobrevive-a-noite/
 ├── .git/                 a memória do Git, escondida
 ├── imagens/
+├── README.md
 ├── index.html
-├── primeiros-passos-na-web.html
-└── sobre.html
+├── primeira-noite.html
+└── warden.html
 ```
 
-O `init` (de *initialize*, iniciar) cria a pasta `.git`. O `-b main` dá o nome `main` ao histórico desta pasta, o mesmo nome que o GitHub usa.
+O `init` (de *initialize*, iniciar) cria a pasta `.git`. O `-b main` dá o nome `main` ao histórico, o mesmo nome que o GitHub usa.
 
-Três regras evitam os problemas mais comuns:
+O `git init` faz-se uma só vez em cada pasta. Na `.git` nunca se mexe: apagá-la apaga todas as versões, e a pasta volta a ser uma pasta normal.
 
-- faz o `git init` uma só vez em cada pasta, no início;
-- fá-lo com a pasta do site aberta no VS Code, e nunca com outra pasta aberta, como a dos materiais da disciplina, ou com nenhuma;
-- não mexas na pasta `.git` nem a apagues, porque apagá-la apaga todas as versões. O Windows e o VS Code escondem-na para não lhe tocares por engano.
+O erro típico é fazer o `git init` com outra pasta aberta no VS Code, como a dos materiais da disciplina, ou com nenhuma. O repositório fica no sítio errado, com ficheiros que não são do site.
 
 ## Parte 3: As três zonas
 
 ### A pasta de trabalho, a área de preparação e o histórico
 
-Imagina que corrigiste um erro na página Sobre e começaste a mudar o rodapé da página inicial, que ainda não acabaste. Queres guardar a correção, mas não o rodapé a meio. Se o Git guardasse tudo o que mudou, guardava as duas coisas juntas.
+Acrescentaste uma dica à ficha do Warden e começaste a mudar a página dos mobs, que ainda está a meio. Queres guardar a dica, mas não a outra página. Se o Git guardasse tudo o que mudou, guardava as duas coisas juntas.
 
-Por isso, o Git funciona como uma fotografia de grupo: primeiro escolhes quem entra no enquadramento e só depois carregas no botão. Cada alteração passa por três zonas:
+Por isso, cada alteração passa por três zonas:
 
-- A **pasta de trabalho** é a pasta que vês e editas no VS Code, onde mudas os ficheiros.
-- A **área de preparação** é a lista do que vai entrar no próximo commit. É o enquadramento da fotografia.
-- O **histórico** é a sequência dos commits guardados, dentro da pasta `.git`.
+- a pasta de trabalho é a pasta que vês e editas no VS Code;
+- a **área de preparação** guarda uma cópia do que vai entrar no próximo commit;
+- o **histórico** é a sequência dos commits guardados, dentro da pasta `.git`.
 
 ```mermaid
 flowchart LR
@@ -126,15 +128,21 @@ flowchart LR
     P -- "git commit" --> H["Histórico<br>os commits guardados"]
 ```
 
-O diagrama mostra o caminho de uma alteração. O comando `git add` copia-a da pasta de trabalho para a área de preparação. O comando `git commit` guarda no histórico o que está na área de preparação.
+É como tirar uma fotografia de grupo. O `git add` escolhe quem entra no enquadramento, e o `git commit` carrega no botão. No caso de cima, pões só a ficha do Warden na área de preparação e guardas:
 
-No caso do início, pões só a página Sobre na área de preparação e guardas. O rodapé fica na pasta de trabalho, à espera de estar pronto.
+| Depois de | `warden.html` | `index.html` |
+| --- | --- | --- |
+| Mudar os dois ficheiros | Só na pasta de trabalho | Só na pasta de trabalho |
+| `git add warden.html` | Na área de preparação | Só na pasta de trabalho |
+| `git commit` | No histórico | Só na pasta de trabalho |
+
+O erro típico é achar que o `git add` já pôs a alteração no histórico. Só a preparou: enquanto não fizeres o commit, o histórico não muda.
 
 ### O comando git status diz em que zona está cada ficheiro
 
-Para saberes em que zona está cada ficheiro, pergunta ao Git com `git status`. É o comando que mais vais usar: antes de cada comando, para saberes de onde partes, e depois, para confirmares o que mudou.
+O `git status` diz em que zona está cada ficheiro. É o comando que mais vais usar: antes de cada comando, para saberes de onde partes, e depois, para confirmares o que mudou.
 
-Logo a seguir ao `git init` na pasta da Estante Digital, a resposta é esta:
+Logo a seguir ao `git init`, a resposta é esta:
 
 ```text
 On branch main
@@ -146,61 +154,54 @@ Untracked files:
 	README.md
 	imagens/
 	index.html
-	primeiros-passos-na-web.html
-	sobre.html
+	primeira-noite.html
+	warden.html
 
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-`On branch main` quer dizer que estás no histórico chamado `main`. `No commits yet` quer dizer que ainda não há commits. Depois vem a lista dos ficheiros que o Git ainda não segue. A última linha diz que ainda não puseste nada na área de preparação. As linhas entre parênteses são sugestões do Git, com o comando que muda os ficheiros de grupo.
+`On branch main` quer dizer que estás no histórico chamado `main`. `No commits yet` quer dizer que ainda não há commits. Depois vêm os ficheiros, em grupos. As linhas entre parênteses são sugestões do Git, com o comando que muda os ficheiros de grupo.
 
-Um ficheiro passa a ser **seguido** pelo Git quando o juntas pela primeira vez com `git add`. Daí em diante, o Git compara-o sempre com o último commit, e diz-te quando ele muda.
-
-A resposta do `git status` arruma os ficheiros em grupos, cada um com um título em inglês:
-
-| O que o Git escreve | O que quer dizer | Em que zona está a alteração |
+| O que o Git escreve | O que quer dizer | Onde está a alteração |
 | --- | --- | --- |
 | `Untracked files` | Ficheiros novos, que o Git ainda não segue | Só na pasta de trabalho |
 | `Changes to be committed` | O que vai entrar no próximo commit | Na área de preparação |
-| `Changes not staged for commit` | Ficheiros seguidos, mudados depois do último commit e ainda não preparados | Só na pasta de trabalho |
-| `nothing to commit, working tree clean` | Nada mudou desde o último commit | A pasta de trabalho é igual ao último commit |
+| `Changes not staged for commit` | Ficheiros seguidos, mudados e ainda não preparados | Só na pasta de trabalho |
+| `nothing to commit, working tree clean` | Nada mudou desde o último commit | Está tudo no histórico |
 
-Dentro dos grupos, `new file` é um ficheiro novo, e `modified` é um ficheiro mudado.
+Um ficheiro passa a ser **seguido** quando o juntas pela primeira vez com o `git add`. Daí em diante, o Git diz-te sempre que ele muda. Dentro dos grupos, `new file` é um ficheiro novo, e `modified` é um ficheiro mudado.
+
+O erro típico é não ler a resposta até ao fim. O último grupo é muitas vezes o do ficheiro que te esqueceste de juntar.
 
 ## Parte 4: O primeiro commit
 
 ### A identidade do autor
 
-Cada commit guarda quem o fez, com um nome e um email. Antes do primeiro commit numa pasta, dizes ao Git quem és, com dois comandos:
+Cada commit guarda quem o fez. Antes do primeiro commit numa pasta, dizes ao Git quem és:
 
 ```bash
 git config user.name "Ana Exemplo"
 git config user.email "ana.exemplo@example.com"
 ```
 
-O `config` muda uma configuração do Git, e o valor vai entre aspas, por causa do espaço. Para confirmares, `git config user.name`, sem valor, mostra o nome guardado. Se não mostrar nada, ainda não há nome.
+O Git não responde nada quando corre bem. O valor vai entre aspas, por causa do espaço. Para confirmares, `git config user.name`, sem valor, mostra o nome guardado.
 
-Escritos assim, os comandos guardam a identidade só nesta pasta. Os portáteis da escola são partilhados, e uma identidade guardada para o portátil inteiro ia parar aos commits do colega que o usasse a seguir. Por isso, configuras a identidade em cada repositório novo.
+| Na pasta | O nome | O email |
+| --- | --- | --- |
+| De um repositório de treino | Inventado, como no exemplo | Inventado, a acabar em `@example.com` |
+| Do teu site | O teu nome e apelido | `nome.apelido@example.com`, com o teu nome e apelido sem acentos |
 
-A identidade que usas depende da pasta:
+Um **repositório de treino** é uma cópia de uma pasta só para experimentar, que podes estragar à vontade. O domínio `example.com` existe só para exemplos. Assim, o teu email verdadeiro não fica no histórico, que mais tarde vai ser público no GitHub.
 
-- num repositório de treino, uma cópia de uma pasta só para experimentar, que podes estragar à vontade, usa uma identidade inventada, como a do exemplo;
-- no repositório do teu site, usa o teu nome e apelido e o email `nome.apelido@example.com`. No lugar de `nome.apelido`, escreve o teu nome e apelido, sem acentos.
+Sem identidade, o commit falha. Num Mac, o Git pode usar o nome da conta do computador, sem te perguntar nada. Por isso, a identidade configura-se sempre antes do primeiro commit.
 
-O domínio `example.com` existe só para exemplos e não recebe emails. Assim, o teu email verdadeiro não fica no histórico, que mais tarde vai ser público no GitHub. No tema do GitHub, trocas este email pelo que o GitHub te der.
-
-<details>
-<summary>Para ires mais longe: a identidade para o computador todo</summary>
-
-Na documentação vais encontrar `git config --global user.name "..."`. Com a opção `--global`, a identidade fica guardada para todos os repositórios do computador, e não precisas de a repetir em cada pasta. Num computador só teu, em casa, é prático. Num portátil partilhado, como os da escola, não se usa.
-
-</details>
+Escritos assim, os comandos guardam a identidade só nesta pasta, e por isso repetem-se em cada repositório novo. O erro típico é copiar da Internet, ou da própria mensagem de erro do Git, a forma com `--global`. Essa guarda a identidade para o computador inteiro, e num portátil partilhado o teu nome ia parar aos commits do colega seguinte.
 
 ### O .gitignore diz o que fica de fora
 
-O sistema operativo cria às vezes ficheiros nas pastas que não são teus: o Windows cria `Thumbs.db` e `desktop.ini`, e o Mac cria `.DS_Store`. Não fazem parte do site e não devem entrar no histórico.
+O sistema operativo cria às vezes ficheiros que não são teus: o Windows cria `Thumbs.db` e `desktop.ini`, e o Mac cria `.DS_Store`. Não devem entrar no histórico.
 
-O ficheiro `.gitignore`, na pasta do repositório, diz ao Git que ficheiros deve ignorar, um nome por linha. Um ficheiro ignorado não aparece no `git status` e não entra nos commits, mesmo que exista na pasta. As linhas que começam por `#` são comentários:
+O ficheiro `.gitignore`, na pasta do repositório, diz ao Git o que ignorar, um nome por linha. As linhas que começam por `#` são comentários:
 
 ```text
 # Ficheiros que o sistema operativo cria sozinho e que não fazem parte do site.
@@ -209,25 +210,42 @@ Thumbs.db
 desktop.ini
 ```
 
-O `.gitignore` faz-se antes do primeiro commit, porque só vale para os ficheiros que o Git ainda não segue. Um ficheiro que já entrou num commit fica no histórico, e o Git continua a segui-lo, mesmo que depois o escrevas no `.gitignore`.
+Um ficheiro ignorado não aparece no `git status` e não entra nos commits, mesmo que exista na pasta.
 
-O nome começa por um ponto e não tem extensão. Cria-o no VS Code, porque o Windows esconde às vezes as extensões, e um `.gitignore.txt` não serve.
+O erro típico é fazê-lo tarde. O `.gitignore` só vale para os ficheiros que o Git ainda não segue: um que já entrou num commit continua a ser seguido. Por isso, faz-se antes do primeiro commit. O outro engano é o nome. Começa por um ponto e não tem extensão, e um `.gitignore.txt` não serve. Cria-o no VS Code, que mostra o nome todo.
 
 ### O comando git add escolhe o que entra no commit
 
-O comando `git add` põe ficheiros na área de preparação. Escreves a seguir os nomes dos ficheiros, separados por espaços. O nome de uma pasta junta todos os ficheiros que ela tem:
+O `git add` põe ficheiros na área de preparação. A seguir vão os nomes, separados por espaços, e o nome de uma pasta junta tudo o que ela tem:
 
 ```bash
-git add .gitignore index.html primeiros-passos-na-web.html sobre.html imagens
+git add .gitignore index.html primeira-noite.html warden.html imagens
 ```
 
-A pasta tem também o `README.md`, o ficheiro que diz o que está na pasta. Antes de leres a resposta, prevê: depois deste comando, em que grupo do `git status` aparece o `index.html`, e em que grupo fica o `README.md`?
+A pasta tem também um `README.md`, que não está no comando. Antes de leres a tabela, prevê: em que grupo do `git status` fica ele?
 
-O `index.html` passa para `Changes to be committed`, com `new file` à frente. O `README.md` fica em `Untracked files`, porque não estava no comando. Nada foi guardado ainda: escolheste quem entra na fotografia, mas ainda não carregaste no botão.
+| Ficheiro | Grupo no `git status` | Onde está |
+| --- | --- | --- |
+| `index.html` e os outros do comando | `Changes to be committed`, com `new file` | Na área de preparação |
+| `README.md` | `Untracked files` | Só na pasta de trabalho |
 
-O `git add` copia o ficheiro como está nesse momento. Se o mudares depois do `git add`, a mudança nova fica só na pasta de trabalho, e tens de o juntar outra vez.
+O `git add` copia o ficheiro como está nesse momento. Se o mudares depois, a mudança nova não entra. Neste exemplo, mudou-se a frase do `index.html`, fez-se o `git add` e só depois se mudou o título:
 
-Junta os ficheiros pelo nome e confirma com o `git status`. Assim escolhes o que entra, em vez de levares tudo o que estiver na pasta.
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   index.html
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   index.html
+```
+
+O mesmo ficheiro aparece nos dois grupos: a frase está preparada, e o título não. Um commit feito agora levava só a frase. Para levar as duas, repete-se o `git add`.
+
+O erro típico é juntar tudo sem olhar. Junta os ficheiros pelo nome e confirma com o `git status`.
 
 <details>
 <summary>Para ires mais longe: o git add com um ponto</summary>
@@ -238,202 +256,183 @@ O comando `git add .`, com um ponto, junta de uma vez todos os ficheiros novos e
 
 ### Um commit guarda uma alteração com sentido
 
-Com a área de preparação pronta, o commit guarda-a no histórico:
+O `git commit` guarda no histórico o que está na área de preparação. O `-m` (de *message*) dá a mensagem, entre aspas:
 
 ```bash
-git commit -m "Guarda a primeira versão da Estante Digital"
+git commit -m "Guarda a primeira versão do site"
 ```
-
-O `-m` (de *message*, mensagem) dá a mensagem do commit, entre aspas. A resposta diz o que ficou guardado:
 
 ```text
-[main (root-commit) 96b4445] Guarda a primeira versão da Estante Digital
- 6 files changed, 332 insertions(+)
+[main (root-commit) a5adcd0] Guarda a primeira versão do site
+ 16 files changed, 267 insertions(+)
  create mode 100644 .gitignore
- create mode 100644 imagens/capa-primeiros-passos-na-web.svg
- create mode 100644 imagens/logotipo.svg
+ create mode 100644 imagens/catalisador.svg
+ ...
+ create mode 100644 imagens/sol.svg
  create mode 100644 index.html
- create mode 100644 primeiros-passos-na-web.html
- create mode 100644 sobre.html
+ create mode 100644 primeira-noite.html
+ create mode 100644 warden.html
 ```
 
-O `main` é o histórico onde o commit entrou, e `root-commit` diz que é o primeiro. O `96b4445` é o início do código que identifica o commit, e o teu vai ser outro. A segunda linha diz que mudaram 6 ficheiros, com 332 linhas acrescentadas. Cada `create mode` é um ficheiro que entrou no histórico pela primeira vez.
+O `main` é o histórico, e `root-commit` diz que é o primeiro commit. O código a seguir identifica-o, e o teu vai ser outro. A segunda linha conta os ficheiros e as linhas. Depois vem um `create mode` por cada ficheiro novo. As reticências são nossas, no lugar de dez dos desenhos.
 
-A mensagem diz o que a alteração faz, para quem ler o histórico daqui a um mês, que podes ser tu. Segue três regras:
+A mensagem é para quem ler o histórico daqui a um mês, que podes ser tu:
 
-- começa por um verbo, como "Acrescenta", "Corrige", "Muda" ou "Tira";
-- diz o quê e onde: "Corrige o título da página Sobre", e não "Correções";
-- nunca é "update", "alterações", "teste" ou "asdf", que não dizem nada.
+| Não diz nada | Diz o que mudou, e onde |
+| --- | --- |
+| "update" | "Corrige a vida do Enderman na página dos mobs" |
+| "alterações" | "Acrescenta a ficha do Warden" |
+| "agora é que é" | "Tira o som da página dos mobs" |
 
-Cada commit leva uma só alteração com sentido. Uma correção na página Sobre e um rodapé novo na página inicial são duas alterações, e por isso dois commits. O número de commits não mede o trabalho. Um commit por cada linha é tão difícil de ler como um só commit no fim do ano.
+Começa por um verbo, como "Acrescenta", "Corrige", "Muda" ou "Tira".
+
+Cada commit leva uma só alteração com sentido. Uma dica na ficha do Warden e um rodapé novo na página inicial são dois commits. O erro típico é o commit do fim do dia, que leva tudo o que se fez. O contrário também não serve: um commit por cada linha é igualmente difícil de ler.
 
 ## Parte 5: Depois do primeiro commit
 
 ### O comando git diff mostra o que mudou
 
-Depois do primeiro commit, acrescentas um critério à lista da página Sobre. O `git status` diz que o `sobre.html` foi mudado, mas não diz o quê. Para ver exatamente o que mudou, usa `git diff` (de *difference*, diferença):
+O `git status` diz que um ficheiro mudou, mas não diz o quê. Isso diz o `git diff` (de *difference*, diferença). Aqui, a ficha do Warden ganhou uma linha:
 
 ```text
-diff --git a/sobre.html b/sobre.html
-index b07bb82..f764e56 100644
---- a/sobre.html
-+++ b/sobre.html
-@@ -37,6 +37,7 @@
-           <li>Estão em português.</li>
-           <li>Começam do início, sem saltar passos.</li>
-           <li>Um aluno da turma usou-os e recomenda-os.</li>
-+          <li>São gratuitos, ou estão na biblioteca da escola.</li>
-         </ul>
-       </section>
+diff --git a/warden.html b/warden.html
+index e2a3ec8..04514be 100644
+--- a/warden.html
++++ b/warden.html
+@@ -43,6 +43,7 @@
+             <li>É cego, mas sente as vibrações dos teus passos.</li>
+             <li>De perto, também te cheira.</li>
+             <li>Se andares agachado, não fazes vibrações.</li>
++            <li>Se lhe tocares, sabe logo onde estás.</li>
+           </ul>
+         </section>
  
 ```
 
-Para ler, começa pelas linhas `---` e `+++`, que dizem o ficheiro. A linha com `@@` diz onde está a mudança, perto da linha 40. As linhas sem sinal à frente não mudaram e estão lá para dar contexto. Uma linha com `+` à frente foi acrescentada, e uma linha com `-` foi apagada. Uma linha alterada aparece duas vezes: a antiga, com `-`, e a nova, com `+`.
+As duas primeiras linhas não precisas de as ler. As linhas `---` e `+++` dizem o ficheiro, e a linha com `@@` diz onde está a mudança, perto da linha 43. As linhas sem sinal não mudaram: estão lá para dar contexto. Uma linha com `+` foi acrescentada, e uma com `-` foi apagada. Uma linha alterada aparece duas vezes, a antiga com `-` e a nova com `+`.
 
-O `git diff` tem duas formas, uma para cada zona:
+O `git diff` tem duas formas, uma para cada zona. Na segunda, `--staged` quer dizer preparado:
 
-- `git diff` compara a pasta de trabalho com a área de preparação: mostra o que mudaste e ainda não preparaste;
-- `git diff --staged` compara a área de preparação com o último commit: mostra o que vai entrar no próximo commit.
+| Depois de | `git diff` mostra | `git diff --staged` mostra |
+| --- | --- | --- |
+| Mudar e guardar o `warden.html` | A linha nova | Nada |
+| `git add warden.html` | Nada | A linha nova |
+| `git commit` | Nada | Nada |
 
-Depois de um `git add sobre.html`, o `git diff` fica vazio, porque já não há nada por preparar, e o `git diff --staged` mostra a alteração. Vê sempre o `git diff --staged` antes de um commit, porque é a última vez que confirmas o que vai ficar guardado.
+O `git diff` mostra o que mudaste e ainda não preparaste. O `git diff --staged` mostra o que vai entrar no próximo commit. Vê sempre este antes de um commit, porque é a última vez que confirmas o que vai ficar guardado.
 
-Um ficheiro novo, que o Git ainda não segue, não aparece no `git diff`, porque o Git só compara ficheiros que já conhece. Para esses, o `git status` é que diz que existem.
+Quando a resposta não cabe no terminal, a última linha é `:` ou `(END)`. As setas mostram o resto, e a tecla `q` sai.
+
+O erro típico é ver o `git diff` vazio depois do `git add` e achar que a alteração se perdeu. Está na área de preparação. Um ficheiro novo, que o Git ainda não segue, também não aparece no `git diff`: só no `git status`.
 
 ### O comando git log mostra o histórico
 
-O `git log` mostra os commits do histórico, do mais recente para o mais antigo:
+O `git log` mostra os commits, do mais recente para o mais antigo:
 
 ```text
-commit 43cdb51ffd5f7bc46bca279082f671980beecd8a (HEAD -> main)
+commit 96cc6d489b88db55570e7034a33c176eeea7bf2f (HEAD -> main)
 Author: Ana Exemplo <ana.exemplo@example.com>
-Date:   Thu Nov 12 13:14:20 2026 +0000
+Date:   Thu Nov 26 10:11:00 2026 +0000
 
     Acrescenta o README da pasta
 
-commit 96b44454c52c58b4e27d0b08bfa793f75d299266
+commit a5adcd0f98c9b35d4123f1f9978962aa7b1f33b8
 Author: Ana Exemplo <ana.exemplo@example.com>
-Date:   Thu Nov 12 13:14:20 2026 +0000
+Date:   Thu Nov 26 10:09:00 2026 +0000
 
-    Guarda a primeira versão da Estante Digital
+    Guarda a primeira versão do site
 ```
 
-Cada commit tem um **identificador**, o código de 40 letras e números que vem depois de `commit`. Não há dois commits com o mesmo identificador. A seguir vêm o autor, com o email, a data e, numa linha à parte, mais abaixo, a mensagem. O `(HEAD -> main)` marca o commit mais recente, aquele onde estás.
+Cada commit tem um **identificador**, o código de 40 letras e números, que é só dele. A seguir vêm o autor, a data e a mensagem. O `(HEAD -> main)` marca o commit mais recente, aquele onde estás.
 
-Para ver uma linha por commit, junta a opção `--oneline`:
-
-```bash
-git log --oneline
-```
+Com `git log --oneline`, cada commit ocupa uma linha:
 
 ```text
-43cdb51 (HEAD -> main) Acrescenta o README da pasta
-96b4445 Guarda a primeira versão da Estante Digital
+96cc6d4 (HEAD -> main) Acrescenta o README da pasta
+a5adcd0 Guarda a primeira versão do site
 ```
 
-Na versão curta, o identificador tem só os primeiros 7 caracteres, que chegam para o distinguir dos outros. É esta versão que copias quando te pedirem o histórico, porque mostra as mensagens sem o email.
+O identificador fica com os primeiros 7 caracteres, que chegam para o distinguir. É esta versão que copias quando te pedirem o histórico, porque cabe um commit em cada linha.
+
+O erro típico é procurar o último commit no fim da lista. Está em cima.
 
 ### Desfazer antes do commit
 
-Há dois enganos que se desfazem antes do commit, com o comando `git restore`. O próprio `git status` sugere-o, nas linhas entre parênteses.
+O `git restore` desfaz dois enganos diferentes, e um deles não tem volta:
 
-O primeiro engano é juntar à área de preparação um ficheiro que não querias:
-
-```bash
-git restore --staged index.html
-```
-
-Este comando tira o `index.html` da área de preparação, e o ficheiro volta ao grupo onde estava antes do `git add`. O conteúdo do ficheiro não muda: só deixa de estar preparado.
-
-O segundo engano é estragar um ficheiro sem querer, como apagar o rodapé, e querer que ele volte ao que estava:
-
-```bash
-git restore index.html
-```
-
-Este comando deita fora as alterações do ficheiro que não estão na área de preparação. O ficheiro volta à versão da área de preparação ou, se não preparaste nada dele, à do último commit. O Git não guarda as alterações que deitou fora.
+| O engano | O comando | O que acontece ao ficheiro |
+| --- | --- | --- |
+| Juntaste um ficheiro que não querias neste commit | `git restore --staged index.html` | Sai da área de preparação. O conteúdo não muda |
+| Estragaste um ficheiro, como apagar o rodapé | `git restore index.html` | Volta à versão que preparaste ou, se não preparaste nenhuma, à do último commit. As alterações perdem-se |
 
 ```mermaid
 flowchart LR
     T["Pasta de trabalho"] -- "git add" --> P["Área de preparação"]
     P -- "git commit" --> H["Histórico"]
-    P -- "git restore --staged" --> T
-    H -- "git restore, que perde as alterações" --> T
+    H -- "git restore --staged" --> P
+    P -- "git restore, se fizeste git add" --> T
+    H -- "git restore, se não fizeste" --> T
 ```
 
-O diagrama junta as setas de ida e as de volta. O `git restore --staged` tira o ficheiro da área de preparação, sem lhe mexer. O `git restore` põe na pasta de trabalho a versão guardada, por cima das tuas alterações.
+Cada seta diz de onde vem a versão que fica. O `git restore --staged` repõe a área de preparação como no último commit, e não toca na pasta de trabalho. O `git restore` escreve por cima do ficheiro que estás a editar:
 
-Por isso, antes de um `git restore` sem `--staged`, vê com o `git diff` o que vais perder. E experimenta-o primeiro num repositório de treino, e nunca no teu site.
+| Antes | Depois do `git restore index.html` |
+| --- | --- |
+| Estragaste o ficheiro, e não fizeste `git add` | Fica como no último commit |
+| Mudaste a frase, fizeste `git add`, e depois estragaste o ficheiro | Fica com a frase nova, e sem o estrago |
+
+O erro típico é trocar os dois. O Git não guarda as alterações que deita fora. Por isso, antes de um `git restore` sem `--staged`, vê com o `git diff` o que vais perder.
 
 ## Parte 6: O Git no VS Code
 
 ### O painel Source Control
 
-Tudo o que fizeste no terminal também se faz no VS Code, com o rato. Na barra da esquerda, o ícone Source Control, com três círculos ligados por linhas, abre o painel do Git. Também se abre com Ctrl+Shift+G, no Windows e no Mac.
-
-O painel mostra as mesmas zonas, com outros nomes:
+Quase tudo o que fizeste no terminal também se faz com o rato. O ícone Source Control, na barra da esquerda, abre o painel do Git. Também se abre com Ctrl+Shift+G, no Windows e no Mac.
 
 | No terminal | No painel Source Control |
 | --- | --- |
 | `Untracked files` e `Changes not staged for commit` | O grupo Changes |
 | `Changes to be committed` | O grupo Staged Changes |
 | `git add` | O botão `+`, Stage Changes, ao lado do ficheiro |
-| `git restore --staged` | O botão `-`, Unstage Changes, ao lado do ficheiro |
+| `git restore --staged` | O botão `-`, Unstage Changes |
 | `git commit -m` | A caixa Message, para a mensagem, e o botão Commit |
+| `git diff` e `git diff --staged` | Carregar no nome do ficheiro, em Changes ou em Staged Changes: as duas versões aparecem lado a lado |
 | `git restore` | O botão da seta curva, Discard Changes |
 
-Ao lado de cada ficheiro há uma letra:
+Ao lado de cada ficheiro há uma letra. O `U` (de *untracked*) é um ficheiro que o Git ainda não segue. O `A` (de *added*) é um ficheiro novo, já preparado. O `M` (de *modified*) é um ficheiro mudado.
 
-- `U` (de *untracked*): um ficheiro que o Git ainda não segue;
-- `A` (de *added*): um ficheiro novo, já preparado;
-- `M` (de *modified*): um ficheiro mudado.
+O terminal e o painel mexem no mesmo repositório. O que fazes num aparece logo no outro, e podes misturá-los.
 
-Carregar no nome de um ficheiro mudado mostra as duas versões lado a lado, como o `git diff`. O terminal e o painel mexem no mesmo repositório: o que fazes num aparece logo no outro, e podes misturá-los.
+Há três botões que pedem cuidado:
 
-Há três cuidados a ter:
+| O botão | O que faz | O que fazes |
+| --- | --- | --- |
+| Discard Changes, num ficheiro com `M` | O mesmo que o `git restore`: as alterações perdem-se | Vê primeiro as duas versões lado a lado |
+| Discard Changes, num ficheiro com `U` | Apaga o ficheiro, que vai para a Reciclagem. Não há nenhum commit dele para onde voltar | Não o uses num ficheiro novo que queres |
+| Commit, sem nada em Staged Changes | O VS Code pergunta se quer preparar tudo, com os botões Yes, Always e Never | Carrega em Cancel. O Always e o Never ficam a valer para todos os que usam o portátil |
 
-- Num ficheiro com `M`, o Discard Changes faz o mesmo que o `git restore`. O VS Code pergunta "Are you sure you want to discard changes", e, se carregares em Discard File, as alterações perdem-se.
-- Num ficheiro com `U`, o Discard Changes apaga o ficheiro. O VS Code pergunta se o queres apagar e, se carregares em Move to Recycle Bin, manda-o para a Reciclagem. É assim que se perde uma página que ainda não tem nenhum commit.
-- Se carregares em Commit sem nada em Staged Changes, o VS Code pergunta se queres preparar todas as alterações e fazer o commit. Os botões são Yes, Always e Never. Fecha a pergunta e prepara os ficheiros um a um. Nunca carregues em Always, porque o VS Code passa a fazê-lo sempre, para todos os alunos que usam o portátil.
+## Exemplo guiado: o Sobrevive à Noite no Git
 
-## Exemplo guiado: a Estante Digital no Git
+Neste exemplo, o Sobrevive à Noite entra no Git, com três commits e um engano desfeito. Faz-se numa cópia da pasta `exemplos/frontend/sobrevive-a-noite-so-com-html`, na pasta Documentos, com o nome `sobrevive-a-noite`. É um repositório de treino.
 
-Neste exemplo, a Estante Digital entra no Git, com três commits e um engano desfeito. Faz-se numa cópia da pasta, que serve de repositório de treino, e a pasta original, nos materiais da disciplina, fica como está.
+### Passo 1: Criar o repositório
 
-### Passo 1: Uma cópia para treinar
-
-Nos materiais da disciplina descarregados no laboratório do tema 01 de frontend, a Estante Digital está em `exemplos/frontend/estante-digital`. Copia-se a pasta `estante-digital` inteira para a pasta Documentos, no Explorador de Ficheiros. Depois abre-se a cópia no VS Code, com Open Folder, no menu File, e abre-se o terminal, com New Terminal, no menu Terminal. O primeiro comando, `git --version`, confirma que o Git está instalado.
-
-### Passo 2: Criar o repositório
+Com a cópia aberta no VS Code, no terminal:
 
 ```bash
 git init -b main
-git status
-```
-
-O `git init` responde `Initialized empty Git repository in` e o caminho da pasta. O `git status` dá a resposta da secção do `git status`: `No commits yet` e cinco ficheiros e pastas em `Untracked files`. A pasta de trabalho tem tudo, e a área de preparação e o histórico estão vazios.
-
-### Passo 3: A identidade
-
-É um repositório de treino, e por isso a identidade é inventada:
-
-```bash
 git config user.name "Ana Exemplo"
 git config user.email "ana.exemplo@example.com"
-git config user.name
 ```
 
-O último comando responde `Ana Exemplo`, e a identidade está guardada nesta pasta.
+Cria-se também o `.gitignore`, com as quatro linhas da secção dele. O `git status` mostra seis nomes em `Untracked files`: as três páginas, a pasta `imagens`, o `README.md` e o `.gitignore`.
 
-### Passo 4: O .gitignore
+### Passo 2: O primeiro commit
 
-No painel Explorer do VS Code, cria-se um ficheiro novo, com New File, chamado `.gitignore`. Lá dentro ficam as quatro linhas da secção do `.gitignore`: o comentário, `.DS_Store`, `Thumbs.db` e `desktop.ini`. O `git status` passa a mostrar também o `.gitignore` em `Untracked files`, porque é um ficheiro novo como os outros.
-
-### Passo 5: O primeiro commit
-
-O primeiro commit guarda o site como está: as três páginas, as imagens e o `.gitignore`. O `README.md` não é uma página do site e fica para um commit à parte.
+O primeiro commit guarda o site como está. O `README.md` não é uma página do site, e fica para um commit à parte:
 
 ```bash
-git add .gitignore index.html primeiros-passos-na-web.html sobre.html imagens
+git add .gitignore index.html primeira-noite.html warden.html imagens
 git status
 ```
 
@@ -445,26 +444,25 @@ No commits yet
 Changes to be committed:
   (use "git rm --cached <file>..." to unstage)
 	new file:   .gitignore
-	new file:   imagens/capa-primeiros-passos-na-web.svg
-	new file:   imagens/logotipo.svg
+	new file:   imagens/catalisador.svg
+	...
+	new file:   imagens/sol.svg
 	new file:   index.html
-	new file:   primeiros-passos-na-web.html
-	new file:   sobre.html
+	new file:   primeira-noite.html
+	new file:   warden.html
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
 	README.md
 ```
 
-Os seis ficheiros estão na área de preparação, e a pasta `imagens` deu lugar aos dois ficheiros que tem. O `README.md` ficou de fora, como se queria. Segue-se o commit:
+A pasta `imagens` deu lugar aos doze desenhos que tem. O `README.md` ficou de fora, como se queria. Segue-se o commit, com a resposta que já viste:
 
 ```bash
-git commit -m "Guarda a primeira versão da Estante Digital"
+git commit -m "Guarda a primeira versão do site"
 ```
 
-A resposta é a da secção do commit: `root-commit`, 6 ficheiros e 332 linhas.
-
-### Passo 6: O README num commit à parte
+### Passo 3: O README num commit à parte
 
 ```bash
 git add README.md
@@ -472,165 +470,99 @@ git commit -m "Acrescenta o README da pasta"
 git status
 ```
 
-O commit responde `1 file changed, 29 insertions(+)`. O `git status` responde `nothing to commit, working tree clean`: a pasta de trabalho é igual ao último commit.
+O commit responde `1 file changed`, e o `git status` responde `nothing to commit, working tree clean`. Está tudo guardado.
 
-### Passo 7: Uma alteração, do diff ao commit
+### Passo 4: Uma alteração, do diff ao commit
 
-Na página Sobre, a lista "Como escolhemos os recursos" ganha um quarto critério. Em `sobre.html`, a seguir ao terceiro item da lista, acrescenta-se:
+Falta uma coisa na ficha do Warden. Em `warden.html`, no fim da lista "Como te encontra", acrescenta-se:
 
 ```html
-<li>São gratuitos, ou estão na biblioteca da escola.</li>
+<li>Se lhe tocares, sabe logo onde estás.</li>
 ```
 
-O `git diff` mostra a linha nova com um `+`, como na secção do `git diff`. É só isso que mudou, e por isso prepara-se, confirma-se e guarda-se:
+O `git diff` mostra a linha nova com um `+`, e mais nada. Prepara-se, confirma-se e guarda-se:
 
 ```bash
-git add sobre.html
+git add warden.html
 git diff --staged
-git commit -m "Acrescenta um critério de escolha dos recursos"
+git commit -m "Acrescenta à ficha do Warden que ele sente o toque"
 ```
 
-A tabela mostra o caminho do `sobre.html` pelas três zonas, comando a comando:
-
-| Depois de | O `git status` mostra o `sobre.html` em | A alteração está |
+| Depois de | O `git status` mostra o `warden.html` em | A alteração está |
 | --- | --- | --- |
-| Editar e guardar o ficheiro | `Changes not staged for commit` | Só na pasta de trabalho |
-| `git add sobre.html` | `Changes to be committed` | Na área de preparação |
-| `git commit` | Não aparece: `nothing to commit, working tree clean` | No histórico |
+| Mudar e guardar o ficheiro | `Changes not staged for commit` | Só na pasta de trabalho |
+| `git add warden.html` | `Changes to be committed` | Na área de preparação |
+| `git commit` | Não aparece | No histórico |
 
-### Passo 8: Ler o histórico
+### Passo 5: Um engano desfeito
 
-```bash
-git log --oneline
-```
-
-```text
-d318864 (HEAD -> main) Acrescenta um critério de escolha dos recursos
-43cdb51 Acrescenta o README da pasta
-96b4445 Guarda a primeira versão da Estante Digital
-```
-
-Três commits, do mais recente para o mais antigo, e cada mensagem diz o que mudou. Os identificadores do teu repositório vão ser outros.
-
-### Passo 9: Um engano desfeito
-
-Em `index.html`, apaga-se por engano o rodapé inteiro, do `<footer>` ao `</footer>`, e guarda-se. O `git status` mostra o `index.html` em `Changes not staged for commit`, e o `git diff` mostra as cinco linhas do rodapé com `-` à frente:
+Em `index.html`, apaga-se por engano o rodapé inteiro e guarda-se. O `git diff` mostra as linhas perdidas, com `-` à frente:
 
 ```text
 diff --git a/index.html b/index.html
-index cbb40b3..2f32274 100644
+index 27c619c..555b46e 100644
 --- a/index.html
 +++ b/index.html
-@@ -75,10 +75,5 @@
+@@ -85,11 +85,5 @@
      </main>
  
      <!-- Rodapé do site: também se repete igual em todas as páginas. -->
 -    <footer>
 -      <p>
--        Estante Digital, site de exemplo do DA. Conteúdo fictício.
+-        Site feito por fãs. Não é um produto oficial do Minecraft, nem foi aprovado
+-        pela Mojang ou pela Microsoft, nem está ligado a elas.
 -      </p>
 -    </footer>
    </body>
  </html>
 ```
 
-O `git diff` confirma que a única mudança é o rodapé apagado, e por isso pode deitar-se fora sem perder mais nada:
+Só mudou o rodapé, e por isso pode deitar-se fora sem perder mais nada:
 
 ```bash
 git restore index.html
 git status
 ```
 
-O `git status` volta a `nothing to commit, working tree clean`, e no VS Code o rodapé reaparece no ficheiro. No painel Source Control, os grupos Changes e Staged Changes estão vazios, pela mesma razão.
+O `git status` volta a `nothing to commit, working tree clean`, e no VS Code o rodapé reaparece.
+
+### Passo 6: O histórico
+
+```bash
+git log --oneline
+```
+
+```text
+3b70a38 (HEAD -> main) Acrescenta à ficha do Warden que ele sente o toque
+96cc6d4 Acrescenta o README da pasta
+a5adcd0 Guarda a primeira versão do site
+```
+
+São três commits, e o engano não está lá, porque nunca foi guardado. Quem não conhecer o site percebe, só pelas mensagens, o que lhe aconteceu.
 
 ## Erros frequentes
 
-### O terminal diz que git não é reconhecido
+Os erros que aparecem no terminal enquanto trabalhas estão no laboratório, em [Se alguma coisa falhar](laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#se-alguma-coisa-falhar). Estes são os que não dão mensagem nenhuma, ou dão uma que não parece um erro:
 
-O que se vê: depois de escreveres um comando do Git, aparece uma mensagem que começa por `git : The term 'git' is not recognized`.
-
-Porque acontece: o Git não está instalado, ou o VS Code já estava aberto quando o Git foi instalado e ainda não o encontra.
-
-Como se corrige: fecha o VS Code e volta a abri-lo. Se continuar, o Git não está instalado: num computador teu, instala-o, e na escola chama o professor.
-
-### fatal: not a git repository
-
-O que se vê: `fatal: not a git repository (or any of the parent directories): .git`.
-
-Porque acontece: o terminal está numa pasta que não é um repositório. Ou abriste outra pasta no VS Code, ou ainda não fizeste o `git init`.
-
-Como se corrige: vê na linha do terminal em que pasta estás. Abre no VS Code a pasta certa, com Open Folder, e abre um terminal novo. Só faz o `git init` se a pasta ainda não for um repositório.
-
-### O commit não guarda nada
-
-O que se vê: o `git commit` responde `nothing added to commit but untracked files present` ou `no changes added to commit`, e o `git log` não mostra o commit novo.
-
-Porque acontece: a área de preparação está vazia, porque esqueceste o `git add`.
-
-Como se corrige: vê o `git status`, faz o `git add` dos ficheiros que queres e repete o commit.
-
-### O commit não leva a última alteração
-
-O que se vê: o commit fez-se, mas, logo a seguir, o `git status` ainda mostra o ficheiro em `Changes not staged for commit`.
-
-Porque acontece: mudaste o ficheiro depois do `git add`. O commit guardou a versão que estava na área de preparação, e a mudança nova ficou na pasta de trabalho.
-
-Como se corrige: vê com o `git diff` o que ficou de fora, faz o `git add` outra vez e um commit novo.
-
-### O commit abre um ecrã estranho
-
-O que se vê: depois do `git commit`, o terminal enche-se de linhas começadas por `~` e deixa de responder como antes. Ou abre-se no VS Code um separador chamado `COMMIT_EDITMSG`.
-
-Porque acontece: escreveste o `git commit` sem o `-m` e a mensagem, ou carregaste no botão Commit do VS Code com a caixa Message vazia. O Git abriu um editor para escreveres a mensagem.
-
-Como se corrige: no terminal com as linhas `~`, carrega em Esc, escreve `:q!` e carrega em Enter. No separador `COMMIT_EDITMSG`, fecha-o sem escrever nada. Nos dois casos, o commit é cancelado. Repete-o com o `-m "mensagem"`, ou com a mensagem escrita na caixa Message.
-
-### Author identity unknown
-
-O que se vê: o commit falha, com `Author identity unknown` e `Please tell me who you are`.
-
-Porque acontece: a identidade não está configurada nesta pasta.
-
-Como se corrige: a mensagem do Git sugere os comandos com `--global`. Não os copies, porque num portátil partilhado a identidade ficava para o colega seguinte. Escreve-os sem `--global`, como diz a linha `Omit --global to set the identity only in this repository`, e repete o commit.
-
-### O terminal mostra : ou (END) e não deixa escrever
-
-O que se vê: depois de um `git diff` ou de um `git log` comprido, a última linha do terminal é `:` ou `(END)`. O que escreves não aparece.
-
-Porque acontece: a resposta não cabia no terminal, e o Git está a mostrá-la aos bocados.
-
-Como se corrige: anda com as setas, ou com a barra de espaços, e sai com a tecla `q`.
-
-### fatal: could not resolve HEAD
-
-O que se vê: o `git restore --staged` responde `fatal: could not resolve HEAD`.
-
-Porque acontece: ainda não há nenhum commit, e o `git restore --staged` não tem um commit para onde voltar.
-
-Como se corrige: antes do primeiro commit, usa o comando que o `git status` sugere nesse momento, `git rm --cached`, seguido do nome do ficheiro. Faz o mesmo: tira o ficheiro da área de preparação, sem o apagar da pasta.
-
-### O git status mostra ficheiros que não são do site
-
-O que se vê: o `git status` mostra pastas que não são do teu site, como `01-frontend/` e `exemplos/`, ou `Desktop/` e `Downloads/`.
-
-Porque acontece: o `git init` foi feito com outra pasta aberta no VS Code, como a dos materiais da disciplina, ou com nenhuma.
-
-Como se corrige: não faças nenhum commit e chama o professor, que tira o repositório criado por engano. Depois abre a pasta do site no VS Code e faz lá o `git init`.
+| O que vês | Porque acontece | Como se corrige |
+| --- | --- | --- |
+| O `git commit` responde `nothing added to commit` ou `no changes added to commit` | A área de preparação está vazia: faltou o `git add` | Faz o `git add` dos ficheiros que queres e repete o commit |
+| O commit fez-se, mas o `git status` ainda mostra o ficheiro como mudado | Mudaste-o depois do `git add` | Faz o `git add` outra vez e um commit novo |
+| O `git status` mostra pastas que não são do site, como `01-frontend/` ou `Desktop/` | O `git init` foi feito com outra pasta aberta no VS Code | Não faças nenhum commit e chama o professor |
 
 ## Palavras novas deste guia
 
-- Controlo de versões: um programa que guarda as versões de uma pasta, com o que mudou, quando, quem e porquê.
+- Controlo de versões: guardar as versões de uma pasta, cada uma com a data, o autor e uma frase que diz o que mudou.
 - Commit: uma versão guardada, com a data, o autor e uma mensagem que diz o que mudou.
 - Git: o programa de controlo de versões que trabalha na tua pasta, no teu computador.
 - GitHub: o site onde se guardam cópias de pastas com Git, para as partilhar e trabalhar em equipa.
 - Repositório: uma pasta com uma pasta `.git` lá dentro, onde o Git guarda todas as versões.
 - Repositório de treino: uma cópia de uma pasta, só para experimentar, que se pode estragar à vontade.
 - Pasta de trabalho: a pasta que vês e editas, onde mudas os ficheiros.
-- Área de preparação: a lista do que vai entrar no próximo commit.
+- Área de preparação: a zona com a cópia do que vai entrar no próximo commit.
 - Histórico: a sequência dos commits guardados, dentro da pasta `.git`.
-- Ficheiro seguido: um ficheiro que já foi juntado com `git add`, e que o Git compara sempre com o último commit.
-- Ficheiro ignorado: um ficheiro escrito no `.gitignore`, que o Git não segue nem guarda.
-- Identificador: o código de letras e números que identifica um commit, como `96b4445`.
+- Ficheiro seguido: um ficheiro que já foi juntado com `git add`. O Git diz-te sempre que ele muda.
+- Identificador: o código de letras e números que é só de um commit, como `a5adcd0`.
 
 Os comandos deste guia, e o que cada um faz:
 
@@ -647,7 +579,7 @@ Os comandos deste guia, e o que cada um faz:
 
 ## O que vem a seguir
 
-No tema 03 de frontend, CSS e Flexbox, dás aspeto ao teu site e guardas cada passo num commit.
+Nos temas seguintes, cada mudança no teu site fica num commit. No tema 02 do Git, o teu histórico vai para o GitHub.
 
 ## Para saber mais
 

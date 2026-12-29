@@ -4,17 +4,17 @@
 
 ## O que vais construir
 
-Pões o teu site no Git, com os primeiros commits do histórico. Primeiro treinas todos os comandos numa cópia da pasta do site, que podes estragar à vontade, e no fim fazes o mesmo na pasta verdadeira. Os exemplos usam o site do clube de xadrez do laboratório de HTML: escreve os teus nomes e as tuas mensagens. No fim, a pasta onde tens o site fica assim:
+Pões o teu site no Git, com os primeiros commits do histórico. Primeiro treinas todos os comandos numa cópia da pasta do site, que podes estragar à vontade. No fim, fazes o mesmo na pasta verdadeira. O exemplo é a tier list da primeira noite, do laboratório de HTML: os teus nomes e as tuas mensagens são outros. No fim, ficas com isto:
 
 ```text
-clube-de-xadrez/        o teu site, agora um repositório
-├── .git/               escondida
+tier-list-da-primeira-noite/   o teu site, agora um repositório
+├── .git/                      escondida
 ├── .gitignore
 ├── README.md
 ├── index.html
-├── torneios.html
+├── duelo.html
 └── imagens/
-treino-git/             a cópia de treino, com o histórico do treino
+treino-git/                    a cópia de treino, com o histórico do treino
 registo.md
 ```
 
@@ -32,25 +32,22 @@ registo.md
 
 ## O que precisas
 
-- O VS Code, o editor das aulas.
-- O Git. Confirmas que está instalado na fase 1, com `git --version`.
-- A pasta do teu site, do [laboratório de HTML](../../01-frontend/laboratorios/02-html-e-semantica-laboratorio.md), com as páginas e o plano, e o `registo.md` ao lado dela. Se não a tens, cria a pasta `clube-de-xadrez`, com as páginas das paragens 4 e 6 desse laboratório. Junta-lhe a pasta `imagens`, com a [imagem provisória](../../01-frontend/laboratorios/02-html-e-semantica-laboratorio/imagem-provisoria.svg), e cria o `registo.md` ao lado.
+- O VS Code e o Git. Na fase 1, confirmas que o Git está instalado.
+- A pasta do teu site, do [laboratório de HTML](../../01-frontend/laboratorios/02-html-e-semantica-laboratorio.md), com as páginas e o plano, e o `registo.md` ao lado dela. Se não a tens, copia a pasta `tier-list-da-primeira-noite` do [material de apoio do laboratório 03](../../01-frontend/laboratorios/03-css-e-flexbox-laboratorio/README.md). Põe lá dentro uma cópia do [modelo do brief](../../projeto/modelos/brief-e-wireframe.md) e cria um `registo.md` ao lado dela.
 
 ## Preparar o projeto
 
-1. Confirma os nomes dos ficheiros da pasta do teu site, também as fotografias e a cópia do brief do plano, se as guardaste lá. Todos têm de estar em minúsculas, sem espaços e sem acentos, com hífenes entre as palavras, porque vais escrevê-los nos comandos do Git. Um nome como `Foto do mapa (1).jpg` muda-se para `mapa.jpg`: carrega no ficheiro, no Explorador de Ficheiros, e na tecla F2, no Windows, ou em Enter, no Mac.
+1. Confirma os nomes dos ficheiros da pasta do teu site, também as fotografias do plano e a cópia do brief. Todos têm de estar em minúsculas, sem espaços e sem acentos, porque os vais escrever nos comandos do Git. Um nome como `Foto do mapa (1).jpg` muda-se para `mapa.jpg`.
 
-2. Faz a cópia de treino. No Explorador de Ficheiros, abre a pasta onde tens a pasta do teu site e o `registo.md`. Carrega na pasta do site, depois em Ctrl+C e em Ctrl+V. Aparece uma pasta com o mesmo nome e a palavra "Copy" ou "Cópia". No Mac, no Finder, carrega com o botão direito na pasta e escolhe Duplicar.
+2. Faz uma cópia da pasta do teu site, ao lado dela, e dá-lhe o nome `treino-git`. É nela que vais trabalhar até à fase 10.
 
-3. Muda o nome da cópia para `treino-git`. Carrega nela e na tecla F2, no Windows, ou em Enter, no Mac, escreve o nome e carrega em Enter. O que deves ver: ao lado da pasta do teu site, a pasta `treino-git`, com os mesmos ficheiros lá dentro.
-
-4. Abre a cópia no VS Code: no menu File, escolhe Open Folder... e depois a pasta `treino-git`. Se o VS Code perguntar se confias nos autores dos ficheiros, carrega em "Yes, I trust the authors". O que deves ver: no painel Explorer, à esquerda, o nome `TREINO-GIT`, com as tuas páginas e a pasta `imagens`.
+3. Abre a pasta `treino-git` no VS Code. O que deves ver: no painel Explorer, o nome `TREINO-GIT`, com as tuas páginas e a pasta `imagens`.
 
 ## Fase 1: O terminal recebe comandos
 
 Abres o terminal dentro da cópia de treino e confirmas que o Git está instalado. Rever: [O terminal recebe comandos](../01-guardar-versoes-com-o-git.md#o-terminal-recebe-comandos).
 
-1. Abre o terminal: no menu Terminal, escolhe New Terminal. O que deves ver: um painel em baixo, com uma linha que acaba no caminho da pasta, como `PS C:\Users\aluno\Documents\treino-git>`. O caminho acaba em `treino-git`, e por isso os comandos vão trabalhar na cópia. Se acabar noutra pasta, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+1. No menu Terminal, escolhe New Terminal. O que deves ver: um painel em baixo, com uma linha que acaba no caminho da pasta, como `PS C:\Users\aluno\Documents\treino-git>`. No Mac, acaba em `treino-git %`. Os comandos do Git mexem na pasta que está no fim desta linha, e por isso olha para ela antes de cada um. Se acabar noutra pasta, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 2. Escreve este comando e carrega em Enter:
 
@@ -58,25 +55,23 @@ Abres o terminal dentro da cópia de treino e confirmas que o Git está instalad
    git --version
    ```
 
-   O que deves ver: uma linha como `git version 2.51.0.windows.1`. Isto quer dizer que o Git está instalado, e os números são os da versão. Se aparecer uma mensagem que começa por `git : The term 'git' is not recognized`, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O que deves ver: uma linha como `git version 2.51.0.windows.1`. O Git está instalado.
 
 ### Paragem 1
 
 O terminal está aberto na pasta `treino-git` e responde ao `git --version`.
 
-Pensa antes de continuares: porque é que, antes de cada comando do Git, convém olhar para o fim da linha do terminal? A resposta: os comandos do Git trabalham na pasta onde o terminal está. Se ela não for a que querias, o comando mexe noutra pasta.
-
 ## Fase 2: Um repositório é uma pasta com memória
 
 Transformas a cópia num repositório e vês o que o Git encontra lá dentro. Rever: [Um repositório é uma pasta com memória](../01-guardar-versoes-com-o-git.md#um-repositório-é-uma-pasta-com-memória).
 
-1. Antes de criares o repositório, prevê o que responde o `git status` numa pasta que ainda não é um repositório. Depois corre:
+1. Pergunta ao Git o estado de uma pasta que ainda não é um repositório:
 
    ```bash
    git status
    ```
 
-   O que deves ver: `fatal: not a git repository (or any of the parent directories): .git`. Isto quer dizer que esta pasta ainda não é um repositório, e o Git não tem nada para dizer sobre ela.
+   O que deves ver: `fatal: not a git repository (or any of the parent directories): .git`. O Git não tem nada para dizer sobre esta pasta.
 
 2. Cria o repositório:
 
@@ -84,31 +79,29 @@ Transformas a cópia num repositório e vês o que o Git encontra lá dentro. Re
    git init -b main
    ```
 
-   O que deves ver: `Initialized empty Git repository in` e o caminho da pasta, acabado em `treino-git/.git/`. A pasta `.git` foi criada, escondida.
+   O que deves ver: `Initialized empty Git repository in` e o caminho da pasta, acabado em `treino-git/.git/`.
 
 3. Corre outra vez o `git status`. O que deves ver, no exemplo:
 
    ```text
    On branch main
-
+   
    No commits yet
-
+   
    Untracked files:
      (use "git add <file>..." to include in what will be committed)
+   	duelo.html
    	imagens/
    	index.html
-   	torneios.html
-
+   
    nothing added to commit but untracked files present (use "git add" to track)
    ```
 
-   Os teus ficheiros estão todos em `Untracked files`: existem na pasta de trabalho, mas o Git ainda não os segue. No teu site, a lista tem também os ficheiros do plano, se os guardaste nesta pasta.
+   Os teus ficheiros estão todos em `Untracked files`: o Git viu-os, mas ainda não os segue. No teu site, a lista tem também os ficheiros do plano.
 
 ### Paragem 2
 
 A cópia é um repositório, ainda sem commits.
-
-Pensa antes de continuares: se apagasses a pasta `.git`, o que perdias? A resposta: todas as versões guardadas. As páginas ficavam na pasta, mas a pasta deixava de ser um repositório, sem nenhum commit.
 
 ## Fase 3: A identidade do autor
 
@@ -120,30 +113,27 @@ Dizes ao Git quem assina os commits desta pasta, com uma identidade inventada, p
    git config user.name
    ```
 
-   O que deves ver: nada, só uma linha nova para escreveres. Isto quer dizer que ainda não há identidade. Se aparecer um nome, alguém o guardou para o portátil inteiro. Avisa o professor e continua: o passo seguinte guarda a identidade desta pasta, que vale mais do que a do portátil.
+   O que deves ver: nada. Se aparecer um nome, alguém o guardou para o portátil inteiro, com o `--global`. Avisa o professor e continua: a identidade desta pasta vale mais do que a do portátil.
 
-2. Guarda a identidade inventada, só nesta pasta:
+2. Guarda a identidade inventada, só nesta pasta, e confirma-a:
 
    ```bash
    git config user.name "Aluno de Treino"
    git config user.email "aluno.treino@example.com"
+   git config user.name
    ```
 
-   O que deves ver: nada. Os comandos de configuração não respondem quando correm bem.
-
-3. Confirma com `git config user.name`. O que deves ver: `Aluno de Treino`.
+   O que deves ver: os dois primeiros não respondem nada, e o terceiro responde `Aluno de Treino`.
 
 ### Paragem 3
 
-A pasta `treino-git` tem uma identidade, que vai ficar em todos os commits desta pasta.
-
-Pensa antes de continuares: porque é que os comandos não levam `--global`? A resposta: com `--global`, a identidade ficava para o portátil inteiro, e ia parar aos commits do colega que o usasse a seguir.
+Os commits da pasta `treino-git` vão ser assinados por `Aluno de Treino`.
 
 ## Fase 4: O .gitignore diz o que fica de fora
 
 Crias o `.gitignore` antes do primeiro commit e confirmas que ele funciona. Rever: [O .gitignore diz o que fica de fora](../01-guardar-versoes-com-o-git.md#o-gitignore-diz-o-que-fica-de-fora).
 
-1. No painel Explorer, carrega num espaço sem ficheiros, para o `.gitignore` não ir parar à pasta `imagens`. Carrega no ícone New File..., no topo do painel, escreve `.gitignore` e carrega em Enter. Escreve lá estas linhas e guarda, com Ctrl+S, ou Cmd+S no Mac:
+1. Cria `.gitignore` na pasta `treino-git`, e não dentro de `imagens`, com este conteúdo:
 
    ```text
    # Ficheiros que o sistema operativo cria sozinho e que não fazem parte do site.
@@ -152,17 +142,13 @@ Crias o `.gitignore` antes do primeiro commit e confirmas que ele funciona. Reve
    desktop.ini
    ```
 
-2. Para pôr o `.gitignore` à prova, cria da mesma maneira um ficheiro vazio chamado `desktop.ini`. Antes de continuares, prevê: o `desktop.ini` vai aparecer no `git status`?
+2. Para o pôr à prova, cria ao lado dele um ficheiro vazio chamado `desktop.ini`. Prevê: vai aparecer no `git status`? Corre o `git status`. O que deves ver: em `Untracked files` está o `.gitignore`, e não o `desktop.ini`. O ficheiro existe na pasta, e o Git está a ignorá-lo.
 
-3. Corre o `git status`. O que deves ver: em `Untracked files`, o `.gitignore` aparece, e o `desktop.ini` não. Isto quer dizer que o Git está a ignorar o `desktop.ini`, como o `.gitignore` manda.
-
-4. Apaga o `desktop.ini` de teste: no painel Explorer, carrega nele com o botão direito, escolhe Delete e confirma.
+3. Apaga o `desktop.ini`, que só servia para o teste.
 
 ### Paragem 4
 
 O `.gitignore` está na pasta e funciona, e ainda não há nenhum commit.
-
-Pensa antes de continuares: porque é que o `.gitignore` se faz antes do primeiro commit? A resposta: só vale para os ficheiros que o Git ainda não segue. Um ficheiro que entrou num commit fica no histórico, mesmo que depois o escrevas no `.gitignore`.
 
 ## Fase 5: O comando git add escolhe o que entra no commit
 
@@ -179,18 +165,18 @@ Pões ficheiros na área de preparação, em duas vezes, e vês o `git status` m
 
    ```text
    On branch main
-
+   
    No commits yet
-
+   
    Changes to be committed:
      (use "git rm --cached <file>..." to unstage)
    	new file:   .gitignore
    	new file:   index.html
-
+   
    Untracked files:
      (use "git add <file>..." to include in what will be committed)
+   	duelo.html
    	imagens/
-   	torneios.html
    ```
 
    Os dois ficheiros passaram para a área de preparação, e os outros ficaram onde estavam.
@@ -198,23 +184,21 @@ Pões ficheiros na área de preparação, em duas vezes, e vês o `git status` m
 2. Junta agora o resto: escreve `git add` seguido dos nomes que ainda aparecem em `Untracked files`. No exemplo:
 
    ```bash
-   git add torneios.html imagens
+   git add duelo.html imagens
    git status
    ```
 
-   O que deves ver: todos os ficheiros em `Changes to be committed`, com `new file` à frente, e nenhum em `Untracked files`. A pasta `imagens` deu lugar aos ficheiros que tem, como `imagens/imagem-provisoria.svg`. No Windows, pode aparecer antes um aviso que acaba em `LF will be replaced by CRLF`: vê [Se alguma coisa falhar](#se-alguma-coisa-falhar). Se aparecer `fatal: pathspec`, um nome está mal escrito, e nada foi preparado: vê também [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O que deves ver: todos os ficheiros em `Changes to be committed`, com `new file` à frente. A pasta `imagens` deu lugar aos ficheiros que tem. Se aparecer um aviso ou um erro, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 ### Paragem 5
 
 Tudo está na área de preparação, e ainda nada está no histórico.
 
-Pensa antes de continuares: se agora mudasses o `index.html` e guardasses, que versão entrava no primeiro commit, a que preparaste ou a nova? A resposta: a que preparaste. O `git add` copiou o ficheiro como estava, e a mudança nova ficava em `Changes not staged for commit`, até a juntares outra vez.
-
 ## Fase 6: Um commit guarda uma alteração com sentido
 
 Fazes o primeiro commit e confirmas que a pasta ficou igual ao que guardaste. Rever: [Um commit guarda uma alteração com sentido](../01-guardar-versoes-com-o-git.md#um-commit-guarda-uma-alteração-com-sentido).
 
-1. Faz o commit, com uma mensagem que diz o que ele guarda:
+1. Faz o commit:
 
    ```bash
    git commit -m "Guarda a primeira versão do site"
@@ -223,31 +207,29 @@ Fazes o primeiro commit e confirmas que a pasta ficou igual ao que guardaste. Re
    O que deves ver, no exemplo:
 
    ```text
-   [main (root-commit) 7199e9b] Guarda a primeira versão do site
-    4 files changed, 91 insertions(+)
+   [main (root-commit) 8b216b2] Guarda a primeira versão do site
+    4 files changed, 82 insertions(+)
     create mode 100644 .gitignore
+    create mode 100644 duelo.html
     create mode 100644 imagens/imagem-provisoria.svg
     create mode 100644 index.html
-    create mode 100644 torneios.html
    ```
 
-   O `root-commit` diz que é o primeiro, e o código a seguir identifica-o. O teu código e os teus números vão ser outros. Se aparecer `Author identity unknown`, ou um ecrã com linhas começadas por `~`, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O teu código e os teus números vão ser outros. Se aparecer `Author identity unknown`, ou um ecrã com linhas começadas por `~`, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-2. Corre o `git status`. O que deves ver: `nothing to commit, working tree clean`. A pasta de trabalho é igual ao último commit.
+2. Corre o `git status`. O que deves ver: `nothing to commit, working tree clean`. A pasta de trabalho é igual ao último commit. Este commit já não muda: o que fizeres a seguir fica na pasta de trabalho, até ao próximo.
 
 ### Paragem 6
 
 O histórico tem um commit, com todos os ficheiros da cópia.
 
-Pensa antes de continuares: se agora mudares uma página, o commit que acabaste de fazer muda também? A resposta: não. O commit guardou as páginas como estavam. A mudança fica na pasta de trabalho, até a preparares e fazeres outro commit.
-
 ## Fase 7: O comando git diff mostra o que mudou
 
 Mudas o título da página inicial, vês a mudança com o `git diff` e guarda-la num commit. Rever: [O comando git diff mostra o que mudou](../01-guardar-versoes-com-o-git.md#o-comando-git-diff-mostra-o-que-mudou).
 
-1. Em `index.html`, muda o texto do `h1`. No exemplo, passa a "Aprende xadrez connosco, às quartas-feiras". Guarda o ficheiro.
+1. Em `index.html`, muda o texto do `h1` e guarda. No exemplo, passa a "O que levas para sobreviver à primeira noite".
 
-2. Antes de correres, prevê em que grupo do `git status` aparece o `index.html`. Depois corre o `git status`. O que deves ver: o `index.html` em `Changes not staged for commit`, com `modified` à frente. O ficheiro é seguido e mudou, mas ainda não o preparaste.
+2. Prevê: em que grupo do `git status` aparece agora o `index.html`? Corre-o. O que deves ver: em `Changes not staged for commit`, com `modified` à frente.
 
 3. Vê o que mudou:
 
@@ -259,23 +241,23 @@ Mudas o título da página inicial, vês a mudança com o `git diff` e guarda-la
 
    ```text
    diff --git a/index.html b/index.html
-   index 50c9c7c..314de35 100644
+   index d4ae66c..736740d 100644
    --- a/index.html
    +++ b/index.html
-   @@ -18,7 +18,7 @@
+   @@ -16,7 +16,7 @@
           </nav>
         </header>
         <main>
-   -      <h1>Aprende a jogar xadrez connosco</h1>
-   +      <h1>Aprende xadrez connosco, às quartas-feiras</h1>
-          <p>Jogamos todas as semanas e preparamos os torneios da escola.</p>
+   -      <h1>O que levas para a primeira noite</h1>
+   +      <h1>O que levas para sobreviver à primeira noite</h1>
+          <p>Da que não largas à que fica para depois.</p>
     
           <section>
    ```
 
    A linha antiga aparece com `-` e a nova com `+`. Se a última linha do terminal for `:` ou `(END)`, sai com a tecla `q`.
 
-4. Prepara a mudança e confirma o que vai entrar no commit:
+4. Prepara a mudança e compara as duas formas do comando:
 
    ```bash
    git add index.html
@@ -283,7 +265,7 @@ Mudas o título da página inicial, vês a mudança com o `git diff` e guarda-la
    git diff --staged
    ```
 
-   O que deves ver: o `git diff` não mostra nada, porque já não há nada por preparar. O `git diff --staged` mostra a mesma mudança do passo 3, agora na área de preparação.
+   O que deves ver: o `git diff` não mostra nada, porque já não há nada por preparar. O `git diff --staged` mostra a mudança do passo 3, agora na área de preparação.
 
 5. Faz o commit:
 
@@ -291,13 +273,11 @@ Mudas o título da página inicial, vês a mudança com o `git diff` e guarda-la
    git commit -m "Muda o título da página inicial"
    ```
 
-   O que deves ver: `1 file changed, 1 insertion(+), 1 deletion(-)`. Uma linha alterada conta como uma linha apagada e uma acrescentada.
+   O que deves ver: `1 file changed, 1 insertion(+), 1 deletion(-)`. Uma linha alterada conta como uma apagada e uma acrescentada.
 
 ### Paragem 7
 
 O histórico tem dois commits, e o `git status` diz `nothing to commit, working tree clean`.
-
-Pensa antes de continuares: se tivesses criado uma página nova, `contactos.html`, ela aparecia no `git diff` do passo 3? A resposta: não. O Git só compara ficheiros que já segue. Uma página nova aparece no `git status`, em `Untracked files`.
 
 ## Fase 8: O comando git log mostra o histórico
 
@@ -314,110 +294,102 @@ Lês o histórico da cópia e guardas a versão curta no `registo.md`. Rever: [O
    O que deves ver, no exemplo:
 
    ```text
-   f2be26a (HEAD -> main) Muda o título da página inicial
-   7199e9b Guarda a primeira versão do site
+   6702f83 (HEAD -> main) Muda o título da página inicial
+   8b216b2 Guarda a primeira versão do site
    ```
 
-3. Abre o `registo.md`: no menu File, escolhe Open Recent e depois o `registo.md` que está na pasta onde tens a pasta do teu site. Confirma o caminho, porque o portátil pode mostrar o `registo.md` de outro colega. No fim, escreve o título `## Laboratório do Git` e, por baixo, cola as duas linhas do `git log --oneline`. Para as copiar, seleciona-as com o rato, no terminal, e carrega em Ctrl+C, ou Cmd+C no Mac. Guarda o `registo.md`.
+3. Abre o `registo.md`, com Open File..., no menu File. Está ao lado da pasta do teu site: confirma o caminho, porque o portátil pode mostrar o de outro colega. No fim, escreve o título `## Laboratório do Git` e cola as duas linhas do `git log --oneline`. É a versão curta que se cola, porque cabe um commit em cada linha.
 
 ### Paragem 8
 
 O `registo.md` tem o histórico curto da cópia de treino.
 
-Pensa antes de continuares: porque é que no registo se cola o `git log --oneline`, e não o `git log`? A resposta: a versão curta tem o que interessa, as mensagens e os identificadores, e não mostra o email do autor.
-
 ## Fase 9: Desfazer antes do commit
 
-Estragas uma página de propósito e desfazes o engano, em dois passos, sem perder nada que querias. Rever: [Desfazer antes do commit](../01-guardar-versoes-com-o-git.md#desfazer-antes-do-commit).
+Estragas uma página de propósito e desfazes o engano, em dois passos. Rever: [Desfazer antes do commit](../01-guardar-versoes-com-o-git.md#desfazer-antes-do-commit).
 
-1. Em `torneios.html`, apaga as três linhas inteiras do rodapé, do `<footer>` ao `</footer>`, e guarda. Para apagar uma linha inteira, põe o cursor nela e carrega em Ctrl+Shift+K, ou Cmd+Shift+K no Mac. Este é o engano.
-
-2. Junta o engano à área de preparação, como se não tivesses reparado:
+1. Em `duelo.html`, apaga o rodapé inteiro, do `<footer>` ao `</footer>`, e guarda. Depois junta o engano à área de preparação, como se não tivesses reparado:
 
    ```bash
-   git add torneios.html
+   git add duelo.html
    git status
    ```
 
-   O que deves ver: o `torneios.html` em `Changes to be committed`, com `modified` à frente.
+   O que deves ver: o `duelo.html` em `Changes to be committed`, com `modified` à frente.
 
-3. Tira-o da área de preparação:
+2. Tira-o da área de preparação:
 
    ```bash
-   git restore --staged torneios.html
+   git restore --staged duelo.html
    git status
    ```
 
-   O que deves ver: o `torneios.html` voltou a `Changes not staged for commit`. O rodapé continua apagado no ficheiro, porque este comando não lhe mexe.
+   O que deves ver: o `duelo.html` voltou a `Changes not staged for commit`. O rodapé continua apagado, porque este comando não mexe no ficheiro.
 
-4. Vê com o `git diff` o que vais perder. O que deves ver: as três linhas do rodapé, cada uma com `-` à frente, e mais nada. É só o engano, e por isso podes deitá-lo fora.
+3. Antes de deitares fora a alteração, vê com o `git diff` o que vais perder, porque o Git não a guarda. O que deves ver: as três linhas do rodapé, com `-` à frente, e mais nada.
 
-5. Deita fora a alteração:
+4. É só o engano. Deita-o fora:
 
    ```bash
-   git restore torneios.html
+   git restore duelo.html
    git status
    ```
 
-   O que deves ver: `nothing to commit, working tree clean`, e, no VS Code, o rodapé de volta ao `torneios.html`.
+   O que deves ver: `nothing to commit, working tree clean`, e, no VS Code, o rodapé de volta.
 
 ### Paragem 9
 
 A página está como no último commit, e o histórico não mudou.
 
-Pensa antes de continuares: no passo 5, porque é que se viu primeiro o `git diff`? A resposta: o `git restore` deita fora as alterações, e o Git não as guarda. O `git diff` mostra antes o que se vai perder.
-
 ## Fase 10: O painel Source Control
 
 Fazes um commit só com o rato, no painel do Git do VS Code, e confirmas no terminal. Rever: [O painel Source Control](../01-guardar-versoes-com-o-git.md#o-painel-source-control).
 
-1. Abre o painel: na barra da esquerda, carrega no ícone Source Control, ou em Ctrl+Shift+G. O que deves ver: os grupos Changes e Staged Changes vazios, ou nenhum grupo, porque a pasta é igual ao último commit. Pode aparecer um botão Publish Branch, que envia o repositório para o GitHub: não carregues nele, porque o GitHub fica para o tema seguinte.
+1. Na barra da esquerda, carrega no ícone Source Control, ou em Ctrl+Shift+G. O que deves ver: nenhum ficheiro, porque a pasta é igual ao último commit. Pode aparecer um botão Publish Branch, que envia o repositório para o GitHub: não carregues nele.
 
-2. Em `torneios.html`, a seguir ao primeiro parágrafo do `main`, acrescenta uma frase, como `<p>As inscrições para o torneio deste ano abrem em janeiro.</p>`, e guarda. O que deves ver: o `torneios.html` no grupo Changes, com a letra `M` à direita.
+2. Em `duelo.html`, a seguir ao primeiro parágrafo do `main`, acrescenta uma frase, como `<p>A votação acaba na sexta-feira.</p>`, e guarda. O que deves ver: o ficheiro no grupo Changes, com a letra `M`.
 
-3. Carrega no nome do ficheiro, no painel. O que deves ver: as duas versões lado a lado, a do último commit à esquerda e a tua à direita. A frase nova está marcada. Fecha esse separador.
+3. Carrega no nome do ficheiro, no painel. O que deves ver: as duas versões lado a lado, com a frase nova marcada. É o `git diff`. Fecha esse separador.
 
-4. Passa o rato pelo `torneios.html`, no grupo Changes, e carrega no `+`, Stage Changes. O que deves ver: o ficheiro passa para o grupo Staged Changes. É o mesmo que um `git add`.
+4. Passa o rato pelo ficheiro e carrega no `+`, Stage Changes. O que deves ver: o ficheiro no grupo Staged Changes. É o `git add`.
 
-5. Na caixa Message, por cima dos grupos, escreve `Acrescenta a data das inscrições do torneio` e carrega no botão Commit. O que deves ver: os grupos ficam vazios. Se o VS Code perguntar se quer preparar todas as alterações, fecha a pergunta, sem carregar em Always, e repete o passo 4.
+5. Na caixa Message, por cima dos grupos, escreve `Acrescenta o fim da votação do duelo` e carrega no botão Commit. O que deves ver: os grupos ficam vazios. Se o VS Code perguntar se quer preparar todas as alterações, carrega em Cancel e repete o passo 4. O Always e o Never ficavam a valer para todos os que usam o portátil.
 
-6. No terminal, corre o `git log --oneline`. O que deves ver: três commits, com `Acrescenta a data das inscrições do torneio` em cima. O commit feito no painel está no mesmo histórico.
+6. No terminal, corre o `git log --oneline`. O que deves ver: três commits, com o do painel em cima. É o mesmo histórico.
 
 ### Paragem 10
 
-O histórico da cópia tem três commits, um deles feito no painel Source Control.
-
-Pensa antes de continuares: no painel, um ficheiro novo aparece com que letra, e o que acontece se carregares em Discard Changes nesse ficheiro? A resposta: com a letra `U`. O Discard Changes apaga-o, e ele vai para a Reciclagem, porque não há nenhum commit dele para onde voltar.
+O histórico da cópia tem três commits, um deles feito no painel.
 
 ## Fase 11: O teu site no Git
 
-Fazes na pasta verdadeira do site o que treinaste na cópia, com a tua identidade, e acabas com dois commits. Rever: [Exemplo guiado: a Estante Digital no Git](../01-guardar-versoes-com-o-git.md#exemplo-guiado-a-estante-digital-no-git).
+Fazes na pasta verdadeira do site o que treinaste na cópia, com a tua identidade. Rever: [Exemplo guiado: o Sobrevive à Noite no Git](../01-guardar-versoes-com-o-git.md#exemplo-guiado-o-sobrevive-à-noite-no-git).
 
-1. Abre a pasta verdadeira do site: no menu File, escolhe Open Folder... e depois a pasta do teu site, como `clube-de-xadrez`. Abre um terminal novo, com New Terminal, no menu Terminal. O que deves ver: a linha do terminal acaba no nome da pasta do teu site, e não em `treino-git`.
+1. Abre no VS Code a pasta verdadeira do teu site e um terminal novo. Corre o `git status`. O que deves ver: a linha do terminal acaba no nome da pasta do teu site, e a resposta é `fatal: not a git repository`.
 
-2. Corre o `git status`. O que deves ver: `fatal: not a git repository`. A pasta do site ainda não é um repositório, como devia.
-
-3. Cria o repositório e guarda a tua identidade, só nesta pasta. No lugar de `Nome Apelido`, escreve o teu nome e apelido; no email, o teu nome e apelido sem acentos, como `joana.silva@example.com`:
+2. Cria o repositório e guarda a tua identidade. No nome, põe o teu nome e apelido. No email, os mesmos, sem acentos:
 
    ```bash
    git init -b main
-   git config user.name "Nome Apelido"
-   git config user.email "nome.apelido@example.com"
+   git config user.name "Joana Silva"
+   git config user.email "joana.silva@example.com"
    git config user.name
    ```
 
-   O que deves ver: `Initialized empty Git repository in` e o caminho da pasta do site, e no fim o teu nome.
+   O que deves ver: no fim, o teu nome.
 
-4. Cria o `.gitignore`, como na fase 4, com as mesmas quatro linhas, e guarda.
+3. Cria o `.gitignore`, com as mesmas quatro linhas da fase 4.
 
-5. Corre o `git status` e junta o `.gitignore` e todos os ficheiros e pastas que aparecem em `Untracked files`. As fotografias e a cópia do brief do plano também entram neste commit, porque são parte do site. No exemplo:
+4. Na cópia do brief, no campo do commit, escreve `Guarda a primeira versão do site`, que é a mensagem do commit que vais fazer.
+
+5. Prepara o `.gitignore` e todos os ficheiros e pastas do teu site, também as fotografias do plano e o brief. No exemplo:
 
    ```bash
-   git add .gitignore index.html torneios.html imagens
+   git add .gitignore index.html duelo.html imagens
    git status
    ```
 
-   O que deves ver: todos em `Changes to be committed`, e nenhum em `Untracked files`. Um ficheiro que não é do teu site, como um ficheiro de testes, não se escreve no comando: fica em `Untracked files`, e apaga-lo da pasta.
+   O que deves ver: os teus ficheiros em `Changes to be committed`. Se em `Untracked files` ficar algum que não é do site, como um de testes, muda-o para fora da pasta.
 
 6. Faz o primeiro commit:
 
@@ -425,106 +397,88 @@ Fazes na pasta verdadeira do site o que treinaste na cópia, com a tua identidad
    git commit -m "Guarda a primeira versão do site"
    ```
 
-   O que deves ver: `root-commit`, o número de ficheiros do teu site e um `create mode` para cada um.
+   O que deves ver: `root-commit`, e um `create mode` por cada ficheiro.
 
-7. Cria o README do site. Abre no browser o [modelo do README do site](../../projeto/modelos/readme-do-projeto.md), carrega em Raw e copia o texto todo. No VS Code, cria na pasta do site o ficheiro `README.md` e cola o texto. Apaga a primeira e a última linha, que são as imagens da disciplina. Cada campo do modelo está entre chavetas duplas. Troca estes cinco pelo teu texto, sem as chavetas:
+7. Cria o README do site, a partir do [modelo do README](../../projeto/modelos/readme-do-projeto.md). Abre-o no browser, carrega em Raw e copia o texto para um `README.md` na pasta do teu site. Apaga a primeira e a última linha, que são as imagens da disciplina. Preenche estes campos, no lugar das chavetas:
 
-   - o título, no topo: o nome do teu site;
-   - a linha "Para quem é o site": para quem é o site e para que serve, numa frase;
-   - o primeiro campo da secção "Como abrir": "Abre o `index.html` no browser.";
-   - a linha "Como guardaste as versões": "Guardo as versões com o Git, com um commit por alteração.";
-   - o campo da secção "Imagens e tipos de letra de outros": de onde vem cada imagem que não fizeste tu. A imagem provisória, por exemplo, "vem dos materiais da disciplina". Apaga também a frase de instruções dessa secção.
+   - o título: o nome do teu site;
+   - para quem é o site e para que serve;
+   - "Como abrir": "Abre o `index.html` no browser.";
+   - "Como guardaste as versões": "Com o Git, com um commit por alteração.";
+   - "Imagens e tipos de letra de outros": de onde vem, e que licença tem, cada imagem que não fizeste tu. A imagem provisória vem dos materiais da disciplina.
 
-   Nos outros campos, escreve "Ainda por fazer." Guarda o ficheiro.
+   Nos outros, escreve "Ainda por fazer."
 
-8. Guarda o README num commit à parte:
+8. Guarda o README num commit à parte e vê o histórico:
 
    ```bash
    git add README.md
    git commit -m "Acrescenta o README do site"
-   git status
+   git log --oneline
    ```
 
-   O que deves ver: `1 file changed` e um número de linhas, e depois `nothing to commit, working tree clean`.
+   O que deves ver: dois commits, com o do README em cima.
 
-9. Corre o `git log --oneline`. O que deves ver: dois commits, `Acrescenta o README do site` em cima e `Guarda a primeira versão do site` em baixo.
-
-10. No `registo.md`, por baixo do que escreveste na fase 8, escreve o título `### O meu site` e cola a resposta do `git log --oneline` da pasta do site. Por baixo, explica por palavras tuas, em duas ou três frases, a pasta de trabalho, a área de preparação e o histórico. Guarda o `registo.md`.
+9. No `registo.md`, por baixo do que escreveste na fase 8, escreve o título `### O meu site` e cola a resposta do `git log --oneline`. Por baixo, conta por palavras tuas, em três ou quatro frases, o caminho que o teu README fez, da pasta de trabalho ao histórico. Diz que comando o levou de cada zona para a seguinte.
 
 ### Paragem 11
 
-O teu site é um repositório, com a tua identidade, o `.gitignore`, o README e dois commits. O `registo.md` tem os dois históricos e a tua explicação das três zonas.
-
-Pensa antes de continuares: daqui em diante, quando mudares o teu site, o que fazes para guardar a mudança? A resposta: vês o `git status` e o `git diff`, e preparas os ficheiros dessa mudança com `git add`. Confirmas com o `git diff --staged` e fazes um commit com uma mensagem que diz o que mudou.
+O teu site é um repositório com dois commits, assinados por ti. Daqui em diante, cada mudança faz o mesmo caminho: `git status` e `git diff` para ver, `git add` para escolher, `git diff --staged` para confirmar e `git commit` para guardar.
 
 ## Se alguma coisa falhar
 
-Primeiro, três verificações rápidas:
-
-1. Estás na pasta certa? Olha para o fim da linha do terminal. Se não for a pasta onde queres trabalhar, abre-a no VS Code, com Open Folder, e abre um terminal novo.
+1. Estás na pasta certa? Olha para o fim da linha do terminal. Se não for a pasta onde queres trabalhar, abre-a no VS Code e abre um terminal novo.
 2. O que diz o `git status`? Lê-o antes de tentares outra coisa, e lê também as sugestões entre parênteses.
-3. Guardaste o ficheiro? No VS Code, um ficheiro por guardar tem uma bolinha no separador, e o Git só vê o que está guardado.
+3. Guardaste o ficheiro? O Git só vê o que está guardado.
+4. Falta-te um gesto do VS Code, como abrir uma pasta ou criar um ficheiro? Está no [laboratório 01 de frontend](../../01-frontend/laboratorios/01-web-e-planeamento-laboratorio.md#preparar-o-projeto).
 
 ### O terminal diz que git não é reconhecido
 
-A mensagem começa por `git : The term 'git' is not recognized`. Fecha o VS Code e volta a abri-lo, porque um VS Code aberto antes da instalação do Git não o encontra. Se continuar, chama o professor.
-
-### O terminal acaba noutra pasta
-
-A linha do terminal não acaba em `treino-git` nem no nome do teu site, porque o VS Code tem outra pasta aberta. Abre a pasta certa, com Open Folder, no menu File, e abre um terminal novo. Não corras o `git init` noutra pasta.
+A mensagem começa por `git : The term 'git' is not recognized` ou, em português, por `git : O termo 'git' não é reconhecido`. Fecha o VS Code e volta a abri-lo, porque um VS Code aberto antes da instalação do Git não o encontra. Se continuar, chama o professor.
 
 ### fatal: not a git repository
 
-Se aparece na fase 2, passo 1, ou na fase 11, passo 2, está certo. Noutro passo, o terminal está numa pasta que não é um repositório, ou o `git init` ainda não foi feito nela. Vê a primeira verificação rápida.
+Na fase 2, passo 1, e na fase 11, passo 1, está certo. Noutro passo, o terminal está na pasta errada, ou falta o `git init` nela.
 
 ### Author identity unknown
 
-O commit falhou porque a pasta não tem identidade. A mensagem do Git sugere os comandos com `--global`: não os copies. Faz a fase 3 nesta pasta, sem `--global`, e repete o commit.
+A pasta não tem identidade. A mensagem do Git sugere os comandos com `--global`: não os copies. Faz a fase 3 nesta pasta e repete o commit.
 
 ### O terminal enche-se de linhas começadas por ~
 
-Escreveste o `git commit` sem o `-m`, e o Git abriu um editor no terminal. Carrega em Esc, escreve `:q!` e carrega em Enter. O commit é cancelado. Repete-o com o `-m` e a mensagem entre aspas. Se em vez disso se abriu um separador `COMMIT_EDITMSG` no VS Code, fecha-o sem escrever nada.
+Escreveste o `git commit` sem o `-m`, ou carregaste em Commit com a caixa Message vazia, e o Git abriu um editor. Carrega em Esc, escreve `:q!` e carrega em Enter: o commit é cancelado. Repete-o com o `-m` e a mensagem. Se em vez disso se abriu um separador `COMMIT_EDITMSG` no VS Code, fecha-o sem escrever nada.
 
 ### A última linha do terminal é : ou (END)
 
-A resposta do Git não cabia no terminal e está a ser mostrada aos bocados. Anda com as setas e sai com a tecla `q`.
+A resposta não cabia no terminal e está a ser mostrada aos bocados. Anda com as setas e sai com a tecla `q`.
 
 ### fatal: could not resolve HEAD
 
-Usaste o `git restore --staged` antes do primeiro commit. Nesse momento, tira um ficheiro da área de preparação com `git rm --cached` e o nome do ficheiro, como sugere o `git status`.
+Usaste o `git restore --staged` antes do primeiro commit. Nesse momento, tira-se um ficheiro da área de preparação com `git rm --cached` e o nome dele, como sugere o `git status`. O ficheiro continua na pasta.
 
 ### fatal: pathspec '...' did not match any files
 
-O `git add` não encontrou um dos nomes que escreveste, e não preparou nenhum, nem os outros. O nome está mal escrito, ou tem espaços ou acentos. Copia o nome tal como o `git status` o mostra e repete o `git add`. Se o nome tiver espaços ou acentos, muda-o primeiro, como no passo 1 de "Preparar o projeto".
+Um dos nomes do `git add` está mal escrito, ou tem espaços ou acentos, e nada foi preparado. Copia o nome tal como o `git status` o mostra e repete o comando. Se tiver espaços ou acentos, muda-o primeiro.
 
 ### warning: in the working copy of '...', LF will be replaced by CRLF
 
-No Windows, o Git avisa que vai mudar a forma como as linhas acabam nesse ficheiro. Não é um erro, e o ficheiro não se estraga. Continua.
+No Windows, o Git avisa que vai mudar a forma como as linhas acabam nesse ficheiro. Não é um erro. Continua.
 
-### O commit não guarda nada
+### O commit não guarda nada, ou o git status mostra pastas que não são do site
 
-O `git commit` responde `nothing added to commit` ou `no changes added to commit`. A área de preparação está vazia: faz o `git add` do ficheiro e repete o commit.
-
-### O git status mostra pastas que não são do site
-
-Aparecem pastas como `01-frontend/` e `exemplos/`, ou `Desktop/` e `Downloads/`, porque o `git init` foi feito com outra pasta aberta no VS Code. Não faças nenhum commit e chama o professor.
-
-### O registo.md não aparece no painel Explorer
-
-Está certo: o `registo.md` está ao lado da pasta do site, e não dentro dela, e por isso também não entra no Git. Abre-o com Open Recent, no menu File, ou com Open File..., no mesmo menu, indo à pasta onde está a pasta do teu site.
+Estão em [Erros frequentes](../01-guardar-versoes-com-o-git.md#erros-frequentes), no guia.
 
 ## Desafios
 
-1. Na cópia de treino, muda uma frase no `index.html` e outra no `torneios.html`. Guarda-as em dois commits, um para cada página, só com o painel Source Control. Pista: cada commit leva só o que está em Staged Changes no momento em que carregas em Commit.
-2. Na cópia de treino, descobre que commits mudaram o `torneios.html`. Pista: o `git log --oneline` aceita, no fim, o nome de um ficheiro.
+1. Na cópia de treino, muda uma frase no `index.html` e outra no `duelo.html`. Guarda-as em dois commits, um para cada página, só com o painel Source Control. Pista: cada commit leva só o que está em Staged Changes quando carregas em Commit.
+2. Na cópia de treino, descobre que commits mudaram o `duelo.html`. Pista: o `git log --oneline` aceita, no fim, o nome de um ficheiro.
 
 ## Antes de terminares
 
-- [ ] A pasta `treino-git` é um repositório com pelo menos três commits, com a identidade `Aluno de Treino`.
-- [ ] A pasta do teu site é um repositório com dois commits, com o teu nome e o email `example.com`.
+- [ ] A pasta `treino-git` tem pelo menos três commits, assinados por `Aluno de Treino`.
+- [ ] A pasta do teu site tem dois commits, com o teu nome e um email de `example.com`. Confirmas com o `git log`.
 - [ ] A pasta do teu site tem o `.gitignore` e o `README.md`, e o `git status` diz `nothing to commit, working tree clean`.
-- [ ] O `registo.md` tem os dois históricos curtos e a tua explicação das três zonas.
-- [ ] Nenhum comando de identidade levou `--global`.
-- [ ] Entregaste o `registo.md` como o professor indicou.
+- [ ] O `registo.md` tem os dois históricos e a tua explicação do caminho do README.
+- [ ] Entregaste o `registo.md` onde o professor indicou.
 
 ![Rodapé](../../imagens/rodape.png)
