@@ -34,7 +34,7 @@ Na fase 6, a página de comparação do exemplo fica assim:
 
 3. Abre o teu `registo.md` e confirma o caminho, porque o portátil pode ter aberto o de outro colega. Escreve no fim o título `## Laboratório da acessibilidade` e guarda.
 
-4. Copia a pasta do [código de partida](05-acessibilidade-e-frameworks-de-css-laboratorio/README.md) para o lado da pasta do teu site, e não para dentro dela, com o nome `pagina-de-treino`. Abre-a noutra janela do VS Code, com New Window, no menu File. O que deves ver: duas janelas, uma do site e outra da página de treino.
+4. Copia a pasta do [código de partida](05-acessibilidade-e-frameworks-de-css-laboratorio/README.md) para o lado da pasta do teu site, e não para dentro dela, com o nome `pagina-de-treino`. Abre-a noutra janela do VS Code. O que deves ver: duas janelas, uma do site e outra da página de treino.
 
 ## Fase 1: As ferramentas automáticas só ajudam
 
@@ -84,7 +84,7 @@ Fazes a lista das oito verificações na página de treino, encontras os dois er
 
 4. Títulos, contraste e cor. No separador Elements, vê os títulos: a seguir ao `h1` vêm três `h4`. Depois, carrega no parágrafo da frase de destaque, por baixo do `h1`. No separador Styles, carrega no quadrado colorido ao lado de `color: #a8a8a8`. O que deves ver: na linha Contrast ratio da janela de escolher cores, o número 2.1, com um sinal de que não chega. Os títulos e o contraste são erros que o Lighthouse já encontrou. As ligações estão sublinhadas, e a cor passa.
 
-5. Idioma e localização, e zoom. Em `index.html`, confirma que o `html` tem `lang="pt-PT"` e que há um `title`. O menu leva a partes da mesma página, e por isso não tem página atual. Aumenta o zoom do browser até 200%, com Ctrl e +, e volta com Ctrl e 0. No Mac, é com Cmd. O que deves ver: estas duas verificações passam.
+5. Idioma e localização, e zoom. Em `index.html`, confirma que o `html` tem `lang="pt-PT"` e que há um `title`. O menu leva a partes da mesma página, e por isso não tem página atual. Põe o zoom do browser a 200% e volta aos 100%. O que deves ver: estas duas verificações passam.
 
 6. No `registo.md`, por baixo das linhas do Lighthouse, escreve os dois erros que encontraste à mão:
 
@@ -201,7 +201,7 @@ Fazes a mesma auditoria a todas as páginas do teu site, registas cada problema 
    git commit -m "Corrige os problemas da auditoria de acessibilidade"
    ```
 
-   O que deves ver: no `git diff --staged`, as tuas correções com `+`. Se a resposta aparecer aos bocados, sai com a tecla `q`. No commit, o número de ficheiros que mudaste.
+   O que deves ver: no `git diff --staged`, as tuas correções com `+`. No commit, o número de ficheiros que mudaste.
 
 ### Paragem 4
 
@@ -555,7 +555,11 @@ O teu site tem o menu com a página atual e a página de comparação, e está n
 1. Estás na janela certa do VS Code? As fases 1 a 3 são na janela da página de treino, menos o `registo.md`, que fica na janela do teu site. As fases 4 a 8 são na do teu site.
 2. Guardaste o ficheiro? Se o separador dele, no VS Code, tem uma bola no lugar do X, ainda não.
 3. Recarregaste a página depois de guardar? Se continuar igual, carrega em Ctrl+F5, ou Cmd+Shift+R no Mac, que obriga o browser a ler os ficheiros outra vez.
-4. Não te lembras de um gesto? Abrir uma pasta e as ferramentas do programador estão no [laboratório 01](01-web-e-planeamento-laboratorio.md#preparar-o-projeto). O terminal está no [laboratório 01 do Git](../../02-git/laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#preparar-o-projeto), e a barra de dispositivos no [laboratório 04](04-responsividade-e-grid-laboratorio.md#fase-1-as-ferramentas-do-programador-simulam-outros-ecrãs).
+4. Não te lembras de um gesto?
+   - No laboratório 01 estão [abrir uma pasta](01-web-e-planeamento-laboratorio.md#preparar-o-projeto) e [as ferramentas do programador](01-web-e-planeamento-laboratorio.md#fase-2-o-browser-constrói-uma-árvore-o-dom).
+   - O zoom está na [fase 8 do laboratório 03](03-css-e-flexbox-laboratorio.md#fase-8-o-espaço-entre-os-itens-e-o-alinhamento), e a barra de dispositivos no [laboratório 04](04-responsividade-e-grid-laboratorio.md#fase-1-as-ferramentas-do-programador-simulam-outros-ecrãs).
+   - No laboratório 01 do Git estão [o terminal](../../02-git/laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#fase-1-o-terminal-recebe-comandos) e [a tecla que fecha uma resposta comprida](../../02-git/laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#a-última-linha-do-terminal-é--ou-end).
+   - A segunda janela do VS Code está no [laboratório 02 do Git](../../02-git/laboratorios/02-partilhar-versoes-com-o-github-laboratorio.md#fase-4-clonar-copia-um-repositório-inteiro).
 
 ### O terminal não conhece o python, ou abre a Microsoft Store
 

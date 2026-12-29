@@ -39,7 +39,7 @@ Um site pode parecer bem feito e ter barreiras. Só aparecem quando se usa a pá
 Uma **auditoria de acessibilidade** é percorrer cada página com uma lista de verificações, à mão, para encontrar o que impede alguém de a usar. A lista tem oito verificações:
 
 1. Teclado: com Tab, Shift+Tab e Enter, chegas a todas as ligações, pela ordem do HTML, e segues cada uma. Rever: [Verificar uma página](02-html-e-semantica.md#verificar-uma-página).
-2. Foco: a moldura vê-se sempre, em todas as ligações e em todos os fundos. Rever: [O foco tem de se ver](03-css-e-flexbox.md#o-foco-tem-de-se-ver).
+2. Foco: a moldura vê-se bem, sem a procurares, em todas as ligações e em todos os fundos. Rever: [O foco tem de se ver](03-css-e-flexbox.md#o-foco-tem-de-se-ver).
 3. Nomes: cada imagem tem `alt`, com texto ou vazio, e cada ligação diz para onde leva, mesmo lida sozinha. Rever: [O texto alternativo](02-html-e-semantica.md#o-texto-alternativo).
 4. Títulos: um só `h1`, e os outros títulos sem saltos a descer. Rever: [Títulos: de h1 a h6](02-html-e-semantica.md#títulos-de-h1-a-h6).
 5. Contraste: o texto normal tem pelo menos 4,5 de contraste com o fundo. Rever: [O contraste entre o texto e o fundo](03-css-e-flexbox.md#o-contraste-entre-o-texto-e-o-fundo).
