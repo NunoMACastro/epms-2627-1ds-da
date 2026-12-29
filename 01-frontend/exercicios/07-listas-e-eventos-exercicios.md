@@ -2,238 +2,214 @@
 
 # Ficha de exercícios: Listas e eventos
 
-Praticas uma lista de objetos, uma conta com um ciclo, uma caixa de seleção, um botão em cada item e a lista vazia. Os exercícios 1 a 5 são obrigatórios. Trabalhas numa pasta desta ficha, fora do teu site. Lá fica a pasta `banda-da-escola-alinhamento`, com os ficheiros do cenário, o `alinhamento.js` e os do exercício 5. No fim, entregas a pasta da forma combinada com o professor. Para rever: o [guia do tema](../07-listas-e-eventos.md) e o [laboratório](../laboratorios/07-listas-e-eventos-laboratorio.md).
+Nesta ficha, os clips de um canal vivem em listas, no script. Desenhas a parede dos clips, com pesquisa, e uma compilação de onde se tiram clips. Os exercícios 1 a 15 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-com-listas](../../exemplos/frontend/falhei-outra-vez-com-listas/README.md), fora do teu site: cada página já está ligada ao seu script. Para rever: o [guia do tema](../07-listas-e-eventos.md) e o [laboratório](../laboratorios/07-listas-e-eventos-laboratorio.md).
 
-## O cenário
+## Só na consola
 
-A Banda da Escola, das fichas anteriores, quer uma página com o alinhamento do concerto. As músicas vivem numa lista, no script. A página mostra a duração total, deixa ver só as músicas curtas e tem um botão para tirar cada música. O JavaScript escreves tu, no `alinhamento.js`.
+Estes cinco exercícios fazem-se no `treino.js`, com o `treino.html` aberto. O que interessa aparece na consola.
 
-Dentro da pasta da ficha, cria a pasta `banda-da-escola-alinhamento`, com estes dois ficheiros. Copia-os tal como estão.
+### Exercício 1: Um clip, num objeto
 
-O `index.html`:
+Cria um objeto `clip`, com o título "Fiz panquecas sem receita" e 48 segundos. A consola mostra `Fiz panquecas sem receita (48 s)`, com os dois valores lidos do objeto.
 
-```html
-<!doctype html>
-<!-- Página do alinhamento do concerto da Banda da Escola. O JavaScript
-     escreves tu, no alinhamento.js, nos exercícios da ficha. Conteúdo fictício. -->
-<html lang="pt-PT">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Alinhamento | Banda da Escola</title>
-    <link rel="stylesheet" href="estilos.css">
-  </head>
-  <body>
-    <main>
-      <h1>O alinhamento do concerto</h1>
-      <p id="duracao">Duração total: 0 minutos</p>
+Rever: [Um objeto junta os dados de uma coisa](../07-listas-e-eventos.md#um-objeto-junta-os-dados-de-uma-coisa).
 
-      <p>
-        <input type="checkbox" id="so-curtas">
-        <label for="so-curtas">Mostrar só as músicas curtas, de 3 minutos ou menos</label>
-      </p>
+### Exercício 2: Os clips, numa lista
 
-      <ol id="alinhamento"></ol>
+Cria uma lista `clips`, com estes três clips, cada um com o título e os segundos:
 
-      <p id="alinhamento-vazio" class="escondido">Não há músicas para mostrar.</p>
-    </main>
-  </body>
-</html>
-```
+| Título | Segundos |
+| --- | ---: |
+| Acabei o nível às escuras | 35 |
+| Fiz panquecas sem receita | 48 |
+| Aprendi a andar de skate num dia | 60 |
 
-O `estilos.css`:
+A consola mostra quantos clips há e o título do último. O último encontra-se pelo tamanho da lista, e não com um número escrito à mão. Depois, com uma instrução, junta à lista o clip "O meu gato jogou por mim e ganhou", com 22 segundos. Mostra outra vez as mesmas duas coisas.
 
-```css
-/* estilos.css: a folha de estilos da página do alinhamento da Banda da Escola.
-   A classe "escondido" só faz efeito quando o JavaScript a põe num elemento. */
+| Quando | Quantos | O último |
+| --- | ---: | --- |
+| No início | 3 | Aprendi a andar de skate num dia |
+| Depois do clip novo | 4 | O meu gato jogou por mim e ganhou |
 
-/* O corpo da página: a letra, as cores de base e a largura do texto. */
-body {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 1rem;
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
-  line-height: 1.5;
-  color: #222222;
-  background-color: #f6f2fb;
-}
+Rever: [Uma lista guarda vários objetos](../07-listas-e-eventos.md#uma-lista-guarda-vários-objetos).
 
-/* O título na cor da banda. */
-h1 {
-  color: #5b2a86;
-}
+### Exercício 3: Um por um
 
-/* Cada música do alinhamento, com espaço por baixo, para os botões não se tocarem. */
-#alinhamento li {
-  margin-bottom: 0.5rem;
-}
+Com a lista do exercício 2, já com quatro clips, a consola mostra uma linha por clip, com o título e os segundos, como `Acabei o nível às escuras (35 s)`.
 
-/* Os botões com a letra da página e a cor da banda na borda. */
-button {
-  margin-left: 0.5rem;
-  padding: 0.25rem 0.75rem;
-  border: 2px solid #5b2a86;
-  border-radius: 0.5rem;
-  font: inherit;
-  background-color: #ffffff;
-  cursor: pointer;
-}
+Rever: [O `for...of` percorre a lista](../07-listas-e-eventos.md#o-forof-percorre-a-lista).
 
-/* O foco do teclado bem visível, nos botões e na caixa de seleção. */
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid #5b2a86;
-  outline-offset: 2px;
-}
+### Exercício 4: O tempo todo a falhar
 
-/* Um elemento com esta classe não aparece na página. */
-.escondido {
-  display: none;
-}
-```
+Escreve a função `somarSegundos(lista)`, que devolve a soma dos segundos de todos os clips da lista que recebe.
 
-## Exercício 1: O alinhamento desenhado pela lista
+| Chamada | Devolve |
+| --- | ---: |
+| `somarSegundos(clips)` | 165 |
+| `somarSegundos([])` | 0 |
 
-Liga a página a um ficheiro `alinhamento.js`, na mesma pasta, que começa por esta lista, com um objeto por música:
+Rever: [O `for...of` percorre a lista](../07-listas-e-eventos.md#o-forof-percorre-a-lista).
 
-```js
-const alinhamento = [
-  { titulo: "Abertura em Lá", minutos: 4 },
-  { titulo: "Corredor B", minutos: 3 },
-  { titulo: "Intervalo de Cinco Minutos", minutos: 5 },
-  { titulo: "Toque de Saída", minutos: 2 },
-  { titulo: "Última Fila", minutos: 4 }
-];
-```
+### Exercício 5: Procurar um clip
 
-Quando a página abre, a lista numerada mostra uma música por objeto, pela ordem da lista. Cada música tem o título e os minutos entre parênteses, como "Abertura em Lá (4 min)". As músicas de 5 minutos ou mais levam também a palavra "longa": "Intervalo de Cinco Minutos (5 min, longa)". Testa também com uma sexta música de 6 minutos, à tua escolha, no fim da lista. Aparece com a palavra "longa", sem mudares mais nada no script. Depois tira-a.
+Escreve a função `procurarClips(lista, texto)`. Devolve uma lista nova, com os clips que têm o texto no título, com maiúsculas ou sem elas. A lista que recebe não muda.
+
+| Chamada | O tamanho da lista devolvida |
+| --- | ---: |
+| `procurarClips(clips, "gato")` | 1 |
+| `procurarClips(clips, "GATO")` | 1 |
+| `procurarClips(clips, "fiz")` | 1 |
+| `procurarClips(clips, "ei")` | 2 |
+| `procurarClips(clips, "xyz")` | 0 |
+| `procurarClips(clips, "")` | 4 |
+
+Rever: [Procurar um texto dentro de outro](../07-listas-e-eventos.md#procurar-um-texto-dentro-de-outro).
+
+## A parede dos clips
+
+Estes quatro exercícios fazem-se no `clips.js`, que já tem a lista dos seis clips, com o `index.html` aberto. Procura no HTML os `id` que vais usar.
+
+### Exercício 6: O primeiro clip
+
+Quando a página abre, a parede mostra o primeiro clip da lista. É um `li` com a miniatura e, por baixo, o título num `h2`. O `alt` da miniatura é o texto que ela tem desenhado, que também está no objeto.
+
+Rever: [O `createElement` cria um elemento novo](../07-listas-e-eventos.md#o-createelement-cria-um-elemento-novo).
+
+### Exercício 7: A parede inteira
+
+Transforma o código do exercício 6 em duas funções. A `criarClip(clip)` devolve o `li` de um clip, e a `desenharClips(lista)` desenha na parede os clips da lista que recebe. Quando a página abre, aparecem os seis.
+
+Confirma na consola:
+
+| Chamada, pela ordem | A parede mostra |
+| --- | --- |
+| `desenharClips(clips)` | Os seis clips, sem repetidos |
+| `desenharClips([clips[2]])` | Só o do gato |
+| `desenharClips([])` | Nenhum |
+
+Rever: [Uma função desenha a lista toda](../07-listas-e-eventos.md#uma-função-desenha-a-lista-toda).
+
+### Exercício 8: O que procuras
+
+Enquanto se escreve no campo, o parágrafo por baixo dele diz o que se está a procurar:
+
+| O campo | O parágrafo |
+| --- | --- |
+| Vazio | Escreve uma palavra do título. |
+| g | À procura de: g |
+| gato | À procura de: gato |
+
+Depois de apagares o texto todo, volta a frase do campo vazio.
+
+Rever: [O objeto do evento diz o que aconteceu](../07-listas-e-eventos.md#o-objeto-do-evento-diz-o-que-aconteceu).
+
+### Exercício 9: A pesquisa
+
+Enquanto se escreve no campo, a parede mostra só os clips que têm esse texto no título. Quando não há nenhum, aparece a frase que está escondida por baixo da parede. O parágrafo do exercício 8 continua a funcionar.
+
+| O campo | A parede | A frase |
+| --- | --- | --- |
+| gato | O do gato | Escondida |
+| fiz | O das panquecas | Escondida |
+| SEM | O do telemóvel e o das panquecas | Escondida |
+| zzz | Nenhum | À vista |
+| Vazio | Os seis | Escondida |
+
+Rever: [Procurar um texto dentro de outro](../07-listas-e-eventos.md#procurar-um-texto-dentro-de-outro) e [A lista vazia tem uma mensagem](../07-listas-e-eventos.md#a-lista-vazia-tem-uma-mensagem).
+
+## A compilação
+
+Uma compilação junta vários clips num só vídeo. Estes exercícios fazem-se no `compilacao.js`, que já tem a lista dos cinco clips, com o `compilacao.html` aberto.
+
+### Exercício 10: Os clips por ordem
+
+Quando a página abre, a lista numerada mostra um item por clip. Cada um tem o título e os minutos entre parênteses, como "Acabei o nível às escuras (3 min)". Os clips de 5 minutos ou mais levam também a palavra "longo": "O meu gato jogou por mim e ganhou (5 min, longo)".
+
+Testa também com um sexto clip, de 6 minutos, à tua escolha, no fim da lista. Aparece com a palavra "longo", sem mudares mais nada no script. Depois tira-o.
 
 Rever: [Uma função desenha a lista toda](../07-listas-e-eventos.md#uma-função-desenha-a-lista-toda) e [Cada cartão pode ser diferente](../07-listas-e-eventos.md#cada-cartão-pode-ser-diferente).
 
-## Exercício 2: A duração total
+### Exercício 11: A duração total
 
-O parágrafo da duração mostra a soma dos minutos das músicas, calculada pelo script a partir da lista.
+O parágrafo da duração mostra a soma dos minutos dos clips, calculada pelo script a partir da lista.
 
 | A lista | O parágrafo |
 | --- | --- |
-| As cinco músicas | Duração total: 18 minutos |
-| Sem o "Intervalo de Cinco Minutos" | Duração total: 13 minutos |
+| Os cinco clips | Duração total: 18 minutos |
+| Sem o clip do gato | Duração total: 13 minutos |
 
-Para testar o segundo caso, tira o objeto da lista, recarrega e volta a pô-lo.
+Para testares o segundo caso, tira o objeto da lista, recarrega e volta a pô-lo.
 
-Rever: [O for...of percorre a lista](../07-listas-e-eventos.md#o-forof-percorre-a-lista).
+Rever: [O `for...of` percorre a lista](../07-listas-e-eventos.md#o-forof-percorre-a-lista).
 
-## Exercício 3: Só as músicas curtas
+### Exercício 12: Só os clips curtos
 
-Quando se marca a caixa "Mostrar só as músicas curtas", a lista mostra só as músicas de 3 minutos ou menos. A duração total passa a ser a dessas músicas. Quando se desmarca, volta o alinhamento todo.
+Com a caixa "Mostrar só os clips curtos" marcada, a lista mostra só os clips de 3 minutos ou menos. A duração passa a ser a desses. Quando se desmarca, volta tudo.
 
-| A caixa | As músicas | O parágrafo |
+| A caixa | Os clips | O parágrafo |
 | --- | --- | --- |
-| Desmarcada | As cinco | Duração total: 18 minutos |
-| Marcada | Corredor B e Toque de Saída | Duração total: 5 minutos |
+| Desmarcada | Os cinco | Duração total: 18 minutos |
+| Marcada | O do nível às escuras e o das panquecas | Duração total: 5 minutos |
 
-A caixa também se marca com o teclado: com o foco nela, a barra de espaços marca-a e desmarca-a.
+Confirma que a caixa também se marca com a barra de espaços.
 
-Rever: [O objeto do evento diz o que aconteceu](../07-listas-e-eventos.md#o-objeto-do-evento-diz-o-que-aconteceu) e [Procurar um texto dentro de outro](../07-listas-e-eventos.md#procurar-um-texto-dentro-de-outro).
+Rever: [O objeto do evento diz o que aconteceu](../07-listas-e-eventos.md#o-objeto-do-evento-diz-o-que-aconteceu).
 
-## Exercício 4: Tirar uma música
+### Exercício 13: Um botão em cada clip
 
-**a)** Cada música ganha um botão "Tirar", que a tira do alinhamento. A duração total acompanha: com a caixa desmarcada, tirar o "Intervalo de Cinco Minutos" deixa as outras quatro músicas e "Duração total: 13 minutos".
+Cada clip ganha um botão "Tirar". Por agora, um clique não tira nada: escreve na consola o título do clip desse botão.
 
 Rever: [O botão de cada cartão sabe qual é o seu](../07-listas-e-eventos.md#o-botão-de-cada-cartão-sabe-qual-é-o-seu).
 
-**b)** Depois de tirar uma música, a lista continua a respeitar a caixa das curtas. Quando não há músicas para mostrar, aparece a frase "Não há músicas para mostrar.". Continua a partir da alínea a), sem recarregar a página:
+### Exercício 14: Tirar um clip
 
-| O que fazes | As músicas | O parágrafo |
+**a)** O botão "Tirar" tira mesmo o clip da compilação, e a duração acompanha. Com a caixa desmarcada, tirar o clip do gato deixa os outros quatro e "Duração total: 13 minutos".
+
+**b)** Depois de tirar um clip, a lista continua a respeitar a caixa dos curtos. Quando não há clips para mostrar, aparece a frase "Não há clips para mostrar.". Depois de mudares o código, recarrega a página e tira outra vez o clip do gato. A partir daí, segue a tabela sem recarregar:
+
+| O que fazes | Os clips | O parágrafo |
 | --- | --- | --- |
-| Marcas a caixa e tiras o "Corredor B" | Toque de Saída | Duração total: 2 minutos |
-| Desmarcas a caixa | Abertura em Lá, Toque de Saída e Última Fila | Duração total: 10 minutos |
-| Tiras as três | Nenhuma, com a frase | Duração total: 0 minutos |
+| Marcas a caixa e tiras o do nível às escuras | O das panquecas | Duração total: 2 minutos |
+| Desmarcas a caixa | O do telemóvel, o das panquecas e o do skate | Duração total: 10 minutos |
+| Tiras os três | Nenhum, com a frase | Duração total: 0 minutos |
 
 Rever: [Os dados mudam primeiro, e a página desenha-se a partir deles](../07-listas-e-eventos.md#os-dados-mudam-primeiro-e-a-página-desenha-se-a-partir-deles) e [A lista vazia tem uma mensagem](../07-listas-e-eventos.md#a-lista-vazia-tem-uma-mensagem).
 
 <details>
 <summary>Pista</summary>
 
-Depois de tirar uma música, a página desenha-se outra vez. Pensa em quem decide o que se desenha nesse momento: o botão sabe que música tirou, mas não sabe se a caixa está marcada.
+Depois de tirar um clip, a página desenha-se outra vez. Pensa em quem decide o que se desenha nesse momento: o botão sabe que clip tirou, mas não sabe se a caixa está marcada.
 
 </details>
 
-## Exercício 5: Os três erros do colega
+### Exercício 15: Os três erros do colega
 
-Um colega fez a página do ensaio geral, com outras músicas, e marcou as que são novas. Na pasta `banda-da-escola-alinhamento`, faz uma cópia do `index.html` com o nome `erros.html`. Nela, troca o `alinhamento.js` do `script` por `erros.js`, e o texto do rótulo da caixa por "Mostrar só as músicas novas". O `erros.js` tem este conteúdo, com três erros de propósito:
+Um colega fez a página dos bastidores, o `erros.html`, com outros clips, e marcou os que são novos. O `erros.js` tem três erros de propósito.
 
-```js
-// erros.js: a página do ensaio geral, do colega, com três erros de propósito.
-const ensaio = [
-  { titulo: "Abertura em Lá", minutos: 4, nova: false },
-  { titulo: "Corredor B", minutos: 3, nova: true },
-  { titulo: "Toque de Saída", minutos: 2, nova: true },
-  { titulo: "Última Fila", minutos: 4, nova: false }
-];
+A página devia mostrar os quatro clips, como "O gato desligou a luz, 3 minutos", e "Duração total: 13 minutos". Com a caixa marcada, só os dois clips novos, com 5 minutos. Com ela desmarcada, os quatro outra vez.
 
-const listaDoAlinhamento = document.querySelector("#alinhamento");
-const textoDuracao = document.querySelector("#duracao");
-const caixa = document.querySelector("#so-curtas");
+Encontra e corrige os três, um de cada vez, e deixa o resto do ficheiro como está. Depois, escreve três linhas sobre o erro que só se nota quando se desmarca a caixa. São o caso, a causa e o que mudaste, num comentário no fim do ficheiro.
 
-/**
- * Desenha as músicas da lista recebida e mostra a duração total delas.
- */
-function desenharEnsaio(lista) {
-  listaDoAlinhamento.textContent = "";
-  let total = 0;
-
-  for (const musica of ensaio) {
-    const item = document.createElement("li");
-    item.textContent = `${musica.titulo}, ${musica.minutos} minutos`;
-    listaDoAlinhamento.append(item);
-    total = musica.minutos;
-  }
-
-  textoDuracao.textContent = `Duração total: ${total} minutos`;
-}
-
-/**
- * Desenha só as músicas novas, com a caixa marcada, ou todas, com ela desmarcada.
- */
-function mudarFiltro(evento) {
-  if (evento.target.value) {
-    const novas = [];
-    for (const musica of ensaio) {
-      if (musica.nova) {
-        novas.push(musica);
-      }
-    }
-    desenharEnsaio(novas);
-  } else {
-    desenharEnsaio(ensaio);
-  }
-}
-
-desenharEnsaio(ensaio);
-caixa.addEventListener("change", mudarFiltro);
-```
-
-A página devia mostrar as quatro músicas, como "Corredor B, 3 minutos", e a duração total de 13 minutos. Com a caixa marcada, só as duas músicas novas, com 5 minutos; com ela desmarcada, as quatro outra vez. Abre o `erros.html`, experimenta e corrige os três erros, um de cada vez, sem mudar o resto do ficheiro. No fim do `erros.js`, regista cada erro como na fase 7 do laboratório 06: o caso, o tipo, a hipótese e o que mudou.
-
-Rever: [O ponto de paragem para o código a meio](../06-javascript-e-dom.md#o-ponto-de-paragem-para-o-código-a-meio) e [O objeto do evento diz o que aconteceu](../07-listas-e-eventos.md#o-objeto-do-evento-diz-o-que-aconteceu).
+Rever: [Um ponto de paragem faz o código parar a meio](../06-javascript-e-dom.md#um-ponto-de-paragem-faz-o-código-parar-a-meio) e [O objeto do evento diz o que aconteceu](../07-listas-e-eventos.md#o-objeto-do-evento-diz-o-que-aconteceu).
 
 <details>
 <summary>Pista</summary>
 
-A consola não mostra nenhum dos três erros. Põe um ponto de paragem dentro do ciclo do `desenharEnsaio`. Segue, volta a volta, o `musica`, o `total` e a lista que a função recebeu. Para a caixa, segue o valor da condição do `if`, com a caixa marcada e desmarcada.
+A consola não mostra nenhum dos três erros. Põe um ponto de paragem dentro do ciclo do `desenharBastidores` e outro na linha do `if` do `mudarFiltro`.
 
 </details>
 
 ## Desafios
 
-1. A página ganha um botão "Desfazer", por cima da lista, que volta a pôr no fim do alinhamento a última música tirada. Sem nada para desfazer, o botão está desligado. Depois de desfazer, volta a desligar-se, até se tirar outra música.
-2. Cada música, menos a primeira do alinhamento, ganha um botão "Subir", que a troca com a música de cima, no alinhamento. Com a caixa das curtas marcada, a troca faz-se na mesma no alinhamento todo, e veem-se só as curtas, pela ordem nova.
+1. A compilação ganha um botão "Desfazer", por cima da lista, que volta a pôr no fim o último clip tirado. Sem nada para desfazer, o botão está desativado. Depois de desfazer, volta a ficar desativado, até se tirar outro clip.
+2. Cada clip da compilação, menos o primeiro, ganha um botão "Subir", que o troca com o clip de cima. Com a caixa dos curtos marcada, a troca faz-se na mesma na compilação toda, e veem-se só os curtos, pela ordem nova.
 
 ## Critérios de conclusão
 
-- O `alinhamento.js` faz os exercícios 1 a 4, e a consola não mostra erros.
-- Os casos dos exercícios 1 a 4 foram testados, também a música de 6 minutos e as alíneas do exercício 4 por ordem, sem recarregar.
-- No `erros.html`, aparecem as quatro músicas do ensaio, com 13 minutos, e a caixa mostra e esconde as novas. O `erros.js` tem no fim o registo dos três erros.
+- O `treino.js` faz os exercícios 1 a 5, e a consola mostra os valores das tabelas.
+- A parede desenha os seis clips a partir da lista, e a pesquisa passa nos casos da tabela.
+- A compilação passa nos casos dos exercícios 10 a 14, também com o clip de 6 minutos. Os da tabela do 14 fazem-se por ordem, sem recarregar.
+- No `erros.html`, a duração é 13 minutos, e a caixa mostra e esconde os clips novos. No fim do `erros.js` estão as três linhas sobre o erro da caixa.
+- A pasta com a tua cópia do canal está entregue, da forma que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)

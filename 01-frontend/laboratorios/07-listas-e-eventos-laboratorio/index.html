@@ -1,30 +1,59 @@
 <!doctype html>
-<!-- Página de treino do laboratório de listas e eventos: a equipa do Clube
-     das Criaturas. Tem o HTML e o CSS, e o JavaScript escreves tu, passo a
-     passo, no equipa.js. Conteúdo fictício. -->
+<!-- Página de treino do laboratório de listas e eventos: a tier list completa
+     do que se leva para a primeira noite no Minecraft. Tem o HTML e o CSS, e o
+     JavaScript escreves tu, passo a passo, no quadro.js. Os desenhos são
+     próprios, e não do jogo. -->
 <html lang="pt-PT">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>A minha equipa | Clube das Criaturas</title>
+    <title>A tier list completa</title>
     <link rel="stylesheet" href="estilos.css">
   </head>
   <body>
     <main>
-      <h1>A minha equipa</h1>
+      <h1>O que levas para a primeira noite</h1>
 
       <!-- O campo de pesquisa. O for do label liga-o ao campo pelo id. -->
       <p class="pesquisa">
-        <label for="pesquisa">Procurar uma criatura pelo nome</label>
+        <label for="pesquisa">Procurar uma coisa pelo nome</label>
         <input type="search" id="pesquisa">
       </p>
 
-      <!-- A lista da equipa começa vazia: o equipa.js desenha lá dentro
-           um cartão por criatura. -->
-      <ul id="equipa" class="cartoes"></ul>
+      <!-- O quadro: uma linha por tier, com uma lista vazia. É o quadro.js que
+           desenha um cartão por coisa, na lista do tier dela. -->
+      <div class="quadro">
+        <section class="linha tier-s">
+          <h2>S</h2>
+          <ul id="tier-S"></ul>
+        </section>
+        <section class="linha tier-a">
+          <h2>A</h2>
+          <ul id="tier-A"></ul>
+        </section>
+        <section class="linha tier-b">
+          <h2>B</h2>
+          <ul id="tier-B"></ul>
+        </section>
+        <section class="linha tier-c">
+          <h2>C</h2>
+          <ul id="tier-C"></ul>
+        </section>
+        <section class="linha tier-d">
+          <h2>D</h2>
+          <ul id="tier-D"></ul>
+        </section>
+      </div>
 
-      <!-- A mensagem da lista vazia, escondida até não haver criaturas para mostrar. -->
-      <p id="equipa-vazia" class="escondido">Não há nenhuma criatura para mostrar.</p>
+      <!-- Fica escondida enquanto houver coisas para mostrar. -->
+      <p id="quadro-vazio" class="escondido">Nada para mostrar. Vais de mãos a abanar.</p>
     </main>
+
+    <footer>
+      <p>
+        Página feita por fãs. Não é um produto oficial do Minecraft, nem foi aprovada
+        pela Mojang ou pela Microsoft, nem está ligada a elas.
+      </p>
+    </footer>
   </body>
 </html>

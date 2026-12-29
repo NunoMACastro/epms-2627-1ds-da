@@ -2,9 +2,9 @@
 
 # Listas e eventos
 
-Neste guia, os itens da página deixam de estar escritos no HTML e passam a viver no script, numa lista. O script desenha um cartão por item, filtra os cartões pelo que escreves num campo e tira um item quando carregas no botão dele. O exemplo é a Estante Digital, que ganha um campo de pesquisa.
+Neste guia, os itens da página deixam de estar escritos no HTML e passam a viver no script, numa lista. O script desenha um cartão por item, filtra os cartões pelo que escreves num campo e tira um item quando carregas no botão dele. O exemplo é o Sobrevive à Noite, que ganha um campo para procurar um mob.
 
-Usa o JavaScript do tema 06, sobretudo o `querySelector`, o `addEventListener` e o `classList`. Do Python de Fundamentos de Programação, usa as listas e o `for`. Rever: [O querySelector encontra um elemento](06-javascript-e-dom.md#o-queryselector-encontra-um-elemento), [O addEventListener liga um clique a uma função](06-javascript-e-dom.md#o-addeventlistener-liga-um-clique-a-uma-função) e [Mostrar e esconder é pôr e tirar uma classe](06-javascript-e-dom.md#mostrar-e-esconder-é-pôr-e-tirar-uma-classe). Para praticar: [laboratório](laboratorios/07-listas-e-eventos-laboratorio.md) e [ficha de exercícios](exercicios/07-listas-e-eventos-exercicios.md).
+Usa o JavaScript do tema 06, sobretudo o `querySelector`, o `addEventListener` e o `classList`. Do Python de Fundamentos de Programação, usa as listas, o `for` e os dicionários. Rever: [O querySelector encontra um elemento](06-javascript-e-dom.md#o-queryselector-encontra-um-elemento), [O addEventListener liga um clique a uma função](06-javascript-e-dom.md#o-addeventlistener-liga-um-clique-a-uma-função) e [Mostrar e esconder é pôr e tirar uma classe](06-javascript-e-dom.md#mostrar-e-esconder-é-pôr-e-tirar-uma-classe). Para praticar: [laboratório](laboratorios/07-listas-e-eventos-laboratorio.md) e [ficha de exercícios](exercicios/07-listas-e-eventos-exercicios.md).
 
 ## Neste guia
 
@@ -12,198 +12,221 @@ Usa o JavaScript do tema 06, sobretudo o `querySelector`, o `addEventListener` e
 2. [Parte 2: Desenhar os dados na página](#parte-2-desenhar-os-dados-na-página)
 3. [Parte 3: Responder ao que se escreve](#parte-3-responder-ao-que-se-escreve)
 4. [Parte 4: Mudar os dados](#parte-4-mudar-os-dados)
-5. [Exemplo guiado: a Estante Digital com pesquisa](#exemplo-guiado-a-estante-digital-com-pesquisa)
+5. [Exemplo guiado: o Sobrevive à Noite com pesquisa](#exemplo-guiado-o-sobrevive-à-noite-com-pesquisa)
 
 ## Parte 1: Os dados no script
 
 ### Um objeto junta os dados de uma coisa
 
-Um recurso da Estante tem um nome, um tipo e uma descrição. Com o que já sabes, eram três nomes soltos: `nomeDoRecurso`, `tipoDoRecurso` e `descricaoDoRecurso`. Com seis recursos, eram dezoito nomes, e nada dizia quais andavam juntos.
+Um mob tem um nome, um tipo e um número de corações. Em nomes soltos, eram três: `nomeDoMob`, `tipoDoMob` e `coracoesDoMob`. Com sete mobs, eram vinte e um, e nada dizia quais andavam juntos.
 
-Um **objeto** junta, num só valor, os dados da mesma coisa. Escreve-se entre chavetas, com pares de nome e valor separados por vírgulas:
+Em Python, um dicionário juntava-os. Em JavaScript, quem os junta é um **objeto**, também entre chavetas, com pares separados por vírgulas:
 
-```js
-const livro = {
-  nome: "Pequeno dicionário de HTML",
-  tipo: "livro",
-  descricao: "consulta rápida das etiquetas mais usadas."
-};
-
-console.log(livro.nome);
-console.log(`${livro.nome} é um ${livro.tipo}.`);
+```python
+mob = {"nome": "Creeper", "tipo": "hostil", "coracoes": 10}
+print(mob["nome"])
 ```
 
-A consola mostra `Pequeno dicionário de HTML` e depois `Pequeno dicionário de HTML é um livro.`. Cada par é uma propriedade do objeto, como o `textContent` era uma propriedade de um elemento. Lê-se com o nome do objeto, um ponto e o nome da propriedade: `livro.tipo` vale `"livro"`. O valor de uma propriedade pode ser um texto, um número ou outro valor qualquer.
+```js
+const mob = { nome: "Creeper", tipo: "hostil", coracoes: 10 };
+console.log(mob.nome);
+console.log(`${mob.nome}: mob ${mob.tipo}, com ${mob.coracoes} corações.`);
+```
 
-Se pedires uma propriedade que o objeto não tem, como `livro.autor`, o JavaScript não dá erro. Dá `undefined`, que quer dizer "não definido".
+As duas primeiras escrevem `Creeper`, e a última escreve `Creeper: mob hostil, com 10 corações.`. No objeto, o nome de cada par vai sem aspas e chama-se propriedade, como o `textContent` era uma propriedade de um elemento. Lê-se com o nome do objeto, um ponto e o nome da propriedade. E muda-se como o `textContent`: `mob.coracoes = 9;` põe lá outro valor, mesmo com o objeto num `const`.
+
+Há outra diferença. Em Python, `mob["idade"]` parava o programa com um `KeyError`. Em JavaScript, `mob.idade` não dá erro: dá `undefined`, que quer dizer "não definido". Um nome mal escrito passa assim despercebido, e só se nota quando a página mostra `undefined`.
 
 ### Uma lista guarda vários objetos
 
-Em Python, várias coisas parecidas ficavam numa lista, como `jogos = ["Xadrez", "Damas"]`. Em JavaScript, a lista escreve-se da mesma forma, entre parênteses retos. Em inglês chama-se *array*, e é esse o nome que vais encontrar na documentação.
-
-Uma lista de objetos guarda os dados de várias coisas do mesmo tipo, um objeto por coisa:
+Em Python, os dados de várias coisas iam para uma lista de dicionários. Em JavaScript, vão para uma lista de objetos, um por coisa. Escreve-se da mesma forma, entre parênteses retos. Em inglês chama-se *array*, e é esse o nome que vais encontrar na documentação.
 
 ```js
-const recursos = [
-  { nome: "Primeiros passos na Web", tipo: "livro" },
-  { nome: "Pequeno dicionário de HTML", tipo: "livro" },
-  { nome: "Laboratório de Etiquetas", tipo: "sítio" }
+const mobs = [
+  { nome: "Creeper", tipo: "hostil", coracoes: 10 },
+  { nome: "Enderman", tipo: "neutro", coracoes: 20 },
+  { nome: "Warden", tipo: "hostil", coracoes: 250 }
 ];
 
-console.log(recursos.length);
-console.log(recursos[1].nome);
-console.log(recursos[3]);
+console.log(mobs.length);
+console.log(mobs[1].nome);
+console.log(mobs[3]);
 ```
 
-A consola mostra `3`, depois `Pequeno dicionário de HTML` e depois `undefined`. O resto já conheces do Python, com outra escrita:
+A consola mostra `3`, depois `Enderman` e depois `undefined`. O resto já conheces, com outra escrita:
 
 | Em Python | Em JavaScript |
 | --- | --- |
-| `len(recursos)` | `recursos.length` |
-| `recursos[0]` | `recursos[0]` |
-| `recursos.append(novo)` | `recursos.push(novo)` |
+| `len(mobs)` | `mobs.length` |
+| `mobs[0]` | `mobs[0]` |
+| `mobs.append(novo)` | `mobs.push(novo)` |
 
-O índice começa em 0, como em Python. `recursos[1]` é o segundo objeto, e `recursos[1].nome` é o nome dele. A lista tem os índices 0, 1 e 2, e por isso `recursos[3]` não existe e dá `undefined`.
+O índice começa em 0 nas duas linguagens, e `mobs[1].nome` é o nome do segundo mob. A lista tem os índices 0, 1 e 2. Um índice que não existe, como o 3, parava o programa em Python e aqui dá `undefined`.
 
 ### O `for...of` percorre a lista
 
-Para fazer o mesmo com cada valor de uma lista, o Python tinha o `for`. Em JavaScript, é o `for...of`:
+O `for` do Python tem um igual em JavaScript, o `for...of`:
 
 ```python
-jogos = ["Xadrez", "Damas"]
-for jogo in jogos:
-    print(jogo)
+for mob in mobs:
+    print(mob["nome"])
 ```
 
 ```js
-const jogos = ["Xadrez", "Damas"];
-for (const jogo of jogos) {
-  console.log(jogo);
+for (const mob of mobs) {
+  console.log(mob.nome);
 }
 ```
 
-As duas escrevem `Xadrez` e depois `Damas`. Em JavaScript, a palavra é `of`, e não `in`. Em cada volta nasce um `jogo` novo, com o valor seguinte da lista, e por isso pode ser um `const`. O bloco vai entre chavetas, como no `if`.
+As duas escrevem os três nomes, pela ordem da lista. A palavra é `of`, e não `in`. Em cada volta nasce um `mob` novo, com o objeto seguinte, e por isso pode ser um `const`:
 
-Numa lista de objetos, cada volta guarda um objeto inteiro, e lê-se a propriedade de que se precisa:
-
-```js
-for (const recurso of recursos) {
-  console.log(recurso.nome);
-}
-```
-
-Com a lista de três recursos de cima, a consola mostra os três nomes, pela ordem da lista:
-
-| Volta | `recurso` | A consola mostra |
+| Volta | `mob` | A consola mostra |
 | --- | --- | --- |
-| 1.ª | o objeto do índice 0 | `Primeiros passos na Web` |
-| 2.ª | o objeto do índice 1 | `Pequeno dicionário de HTML` |
-| 3.ª | o objeto do índice 2 | `Laboratório de Etiquetas` |
+| 1.ª | o objeto do índice 0 | `Creeper` |
+| 2.ª | o objeto do índice 1 | `Enderman` |
+| 3.ª | o objeto do índice 2 | `Warden` |
+
+O erro típico é escrever `in`, como em Python. O JavaScript também tem um `for...in`, que não dá erro, mas dá as posições, `"0"`, `"1"` e `"2"`, em vez dos objetos. Um `mob.nome` passa então a ser `undefined`.
 
 ## Parte 2: Desenhar os dados na página
 
 ### O `createElement` cria um elemento novo
 
-Os recursos estão no script, e a página ainda não os mostra. É preciso criar um cartão para cada um.
+Os mobs estão no script, e a página ainda não os mostra. É preciso criar um cartão para cada um.
 
 O `document.createElement` cria um elemento novo, que ainda não está na página. Depois de lhe dares o texto, o `append` põe-no dentro de outro elemento, no fim:
 
 ```html
-<ul id="recursos" class="cartoes"></ul>
+<ul id="mobs" class="cartoes"></ul>
 ```
 
 ```js
-const listaDeRecursos = document.querySelector("#recursos");
+const listaDeMobs = document.querySelector("#mobs");
 
 const cartao = document.createElement("li");
-cartao.textContent = "Pequeno dicionário de HTML";
-listaDeRecursos.append(cartao);
+cartao.textContent = "Creeper";
+listaDeMobs.append(cartao);
 ```
 
-A lista da página, que estava vazia, passa a ter um cartão com o nome do livro. No separador Elements, aparece o `<li>` dentro do `<ul>`, mas o ficheiro HTML continua com a lista vazia: o script mudou o DOM.
+Linha a linha, o elemento existe antes de se ver:
 
-Um cartão com mais do que um texto constrói-se por partes. Cria-se cada elemento, dá-se-lhe o texto e põe-se dentro do cartão, pela ordem em que deve aparecer. O `append` também aceita um texto simples, que fica dentro do elemento sem precisar de um elemento à volta. Uma ligação ganha o destino na propriedade `href`, a mesma do atributo do HTML:
+| Depois da linha | O `cartao` | A lista na página |
+| --- | --- | --- |
+| `createElement("li")` | `<li></li>` | vazia |
+| `cartao.textContent = "Creeper"` | `<li>Creeper</li>` | vazia |
+| `listaDeMobs.append(cartao)` | `<li>Creeper</li>` | com um cartão |
+
+Quem começa esquece muitas vezes a última linha. O cartão fica criado e ninguém o vê, e a consola não diz nada. No separador Elements, um elemento só aparece depois do `append`. O ficheiro HTML continua com a lista vazia, porque o script só muda o DOM.
+
+Um cartão com mais do que um texto constrói-se por partes. Cria-se cada elemento, preenche-se e põe-se dentro do cartão, pela ordem em que deve aparecer:
 
 ```js
 const cartao = document.createElement("li");
+
+const desenho = document.createElement("img");
+desenho.src = "imagens/la.svg";
+desenho.alt = "";
+cartao.append(desenho);
+
+const nome = document.createElement("h2");
+nome.textContent = "Ovelha";
+cartao.append(nome);
 
 const ligacao = document.createElement("a");
-ligacao.href = "primeiros-passos-na-web.html";
-ligacao.textContent = "Primeiros passos na Web";
+ligacao.href = "primeira-noite.html";
+ligacao.textContent = "Como se faz a cama";
 cartao.append(ligacao);
 
-cartao.append(" (livro)");
-listaDeRecursos.append(cartao);
+listaDeMobs.append(cartao);
 ```
 
-O cartão mostra "Primeiros passos na Web" como ligação, seguido de "(livro)". Como no tema 06, o texto entra sempre pelo `textContent` ou pelo `append`, que o mostram tal como está, sem o ler como HTML.
+O cartão mostra o desenho da lã, o nome e uma ligação. O `src`, o `alt` e o `href` são os atributos que já conheces do HTML. Num elemento criado pelo script, escrevem-se como propriedades, com o mesmo nome.
+
+O `append` também aceita um texto simples: `cartao.append("Ovelha")` põe-no no cartão, sem um elemento à volta. Como no tema 06, o texto entra sempre pelo `textContent` ou pelo `append`, que o mostram tal como está, sem o ler como HTML.
 
 ### Uma função desenha a lista toda
 
-Para seis recursos, o código do cartão repetia-se seis vezes. O que se repete fica numa função, e o `for...of` chama-a para cada recurso.
+Para sete mobs, o código do cartão repetia-se sete vezes. O que se repete fica numa função, e o `for...of` chama-a para cada mob.
 
-Desenhar uma lista faz-se com duas funções. A primeira cria o cartão de um recurso e devolve-o com o `return`, como as funções do Python. A segunda apaga os cartões que a página tinha e põe lá um cartão novo por recurso:
+Desenhar uma lista faz-se com duas funções. A primeira cria o cartão de um mob e devolve-o com o `return`. A segunda apaga os cartões que a página tinha e põe lá um cartão novo por mob:
 
 ```js
 /**
- * Cria o cartão de um recurso, sem o pôr na página.
- * @param {object} recurso um objeto com o nome e o tipo
+ * Cria o cartão de um mob, sem o pôr na página.
+ * @param {object} mob um objeto com o nome e os corações
  * @returns {HTMLElement} o li do cartão
  */
-function criarCartao(recurso) {
+function criarCartao(mob) {
   const cartao = document.createElement("li");
-  cartao.textContent = `${recurso.nome} (${recurso.tipo})`;
+  cartao.textContent = `${mob.nome}, ${mob.coracoes} corações`;
   return cartao;
 }
 
 /**
- * Desenha na página um cartão por recurso da lista recebida.
- * @param {object[]} lista os recursos a mostrar
+ * Desenha na página um cartão por mob da lista recebida.
+ * @param {object[]} lista os mobs a mostrar
  */
-function desenharRecursos(lista) {
+function desenharMobs(lista) {
   // Apaga os cartões que lá estavam, para não ficarem repetidos.
-  listaDeRecursos.textContent = "";
+  listaDeMobs.textContent = "";
 
-  for (const recurso of lista) {
-    listaDeRecursos.append(criarCartao(recurso));
+  for (const mob of lista) {
+    listaDeMobs.append(criarCartao(mob));
   }
 }
 
-desenharRecursos(recursos);
+desenharMobs(mobs);
 ```
 
-A página mostra os três cartões, pela ordem da lista. O `textContent = ""` apaga tudo o que o elemento tinha lá dentro, também os outros elementos. Assim, a função pode ser chamada outra vez, com outra lista, e a página fica só com os cartões novos.
+A página mostra os três cartões da Parte 1, pela ordem da lista. Em cada volta, a segunda função chama a primeira:
+
+| Passo | O `mob` | Os cartões na página |
+| --- | --- | --- |
+| `textContent = ""` | ainda não existe | nenhum |
+| 1.ª volta | Creeper | Creeper |
+| 2.ª volta | Enderman | Creeper e Enderman |
+| 3.ª volta | Warden | Creeper, Enderman e Warden |
 
 ```mermaid
 flowchart LR
-    dados["A lista de objetos, no script"] --> desenhar["desenharRecursos(lista)"]
+    dados["A lista de objetos, no script"] --> desenhar["desenharMobs(lista)"]
     desenhar --> apagar["Apaga os cartões antigos"]
     apagar --> ciclo["Um criarCartao por objeto"]
     ciclo --> pagina["Os cartões na página"]
 ```
 
-O desenho mostra o caminho dos dados até à página. A lista é a fonte, e a página mostra o que a lista tem. Para mudar a página, desenha-se outra vez a partir da lista.
+O esquema mostra o caminho dos dados até à página. A lista é a fonte, e a página mostra o que a lista tem. Para mudar a página, desenha-se outra vez a partir da lista.
+
+É por isso que a função começa por apagar. O `textContent = ""` tira tudo o que o elemento tinha lá dentro, também os outros elementos. Sem essa linha, a primeira vez corre bem, e a segunda já não:
+
+| Chamada | Com o `textContent = ""` | Sem ele |
+| --- | --- | --- |
+| `desenharMobs(mobs)` | 3 cartões | 3 cartões |
+| `desenharMobs(mobs)` outra vez | 3 cartões | 6 cartões |
+| `desenharMobs([])`, com uma lista vazia | nenhum cartão | 6 cartões |
 
 ### Cada cartão pode ser diferente
 
-Na Estante, só o "Primeiros passos na Web" tem uma página própria, e só esse cartão deve ter uma ligação. Os outros mostram o nome como texto.
+A maioria dos mobs larga alguma coisa quando morre. O Lobo não larga nada, e o cartão dele deve dizê-lo.
 
-O `criarCartao` corre uma vez por recurso, e por isso pode decidir, com um `if`, o que cada cartão leva. A decisão vem dos dados: o objeto do recurso diz se ele tem página própria.
+O `criarCartao` corre uma vez por mob, e por isso pode decidir, com um `if`, o que cada cartão leva. A decisão vem dos dados. Cada objeto tem a propriedade `larga`, que é um texto vazio, `""`, quando o mob não larga nada:
 
 ```js
-// Os objetos da lista têm a propriedade pagina: o ficheiro da página
-// própria, ou um texto vazio, "", quando o recurso não a tem.
-if (recurso.pagina !== "") {
-  const ligacao = document.createElement("a");
-  ligacao.href = recurso.pagina;
-  ligacao.textContent = recurso.nome;
-  cartao.append(ligacao);
+const dados = document.createElement("p");
+if (mob.larga === "") {
+  dados.textContent = "Não larga nada.";
 } else {
-  cartao.append(recurso.nome);
+  dados.textContent = `Larga ${mob.larga}.`;
 }
+cartao.append(dados);
 ```
 
-Para o livro com página, a condição dá `true`, e o nome fica numa ligação. Para os outros recursos da Estante, a página é `""`, a condição dá `false`, e o nome entra como texto. A mesma função faz cartões diferentes, conforme os dados de cada objeto.
+| Mob | `mob.larga` | A condição | O cartão diz |
+| --- | --- | --- | --- |
+| Creeper | `"pólvora"` | `false` | Larga pólvora. |
+| Lobo | `""` | `true` | Não larga nada. |
+
+A mesma função faz cartões diferentes, conforme os dados de cada objeto. O `if` tem de estar dentro do `criarCartao`. Fora dele, ainda não há um `mob` a quem perguntar.
 
 ## Parte 3: Responder ao que se escreve
 
@@ -212,11 +235,13 @@ Para o livro com página, a condição dá `true`, e o nome fica numa ligação.
 A pesquisa precisa de um sítio onde se escreve. No HTML, um campo de texto é o elemento `input`, e o tipo `search` diz que é para pesquisar. Um campo nunca anda sozinho: o elemento `label` diz o que se escreve nele.
 
 ```html
-<label for="pesquisa">Procurar um recurso pelo nome</label>
+<label for="pesquisa">Procurar um mob pelo nome</label>
 <input type="search" id="pesquisa">
 ```
 
 O **rótulo** é o texto do `label`. O `for` do `label` tem o mesmo valor que o `id` do campo, e é isso que os liga. Carregar no rótulo põe o cursor no campo, e o leitor de ecrã diz o rótulo quando o foco chega ao campo. Sem o `label`, quem ouve a página só sabe que há um campo, e não para que serve.
+
+O erro típico é o `for` e o `id` ficarem diferentes. A página parece igual, e a consola não avisa. Para confirmares, carrega no rótulo: se o cursor não for para o campo, não estão ligados.
 
 ### O objeto do evento diz o que aconteceu
 
@@ -238,7 +263,26 @@ function mostrarTexto(evento) {
 campoPesquisa.addEventListener("input", mostrarTexto);
 ```
 
-Ao escrever "web" no campo, a consola mostra três linhas: `w`, `we` e `web`. O evento acontece a cada letra, e o `value` tem sempre o texto todo. Apagar uma letra também é uma mudança, e a consola mostra `we`.
+Cada tecla que muda o texto é um evento, e o `value` tem sempre o texto todo:
+
+| O que fazes | O campo | A consola mostra |
+| --- | --- | --- |
+| Escreves `e` | e | `e` |
+| Escreves `n` | en | `en` |
+| Escreves `d` | end | `end` |
+| Apagas o `d` | en | `en` |
+
+O caminho é o do clique, com uma peça a mais, o objeto que o browser entrega:
+
+```mermaid
+flowchart LR
+    tecla["Escreves uma letra no campo"] --> browser["O browser cria o objeto do evento"]
+    browser --> funcao["mostrarTexto(evento)"]
+    funcao --> target["evento.target: o campo"]
+    target --> valor["evento.target.value: o texto"]
+```
+
+Não és tu que chamas a função, e por isso não és tu que lhe dás o valor. Se a função usar o `evento` sem o ter entre os parênteses, a consola diz `evento is not defined`.
 
 O evento escolhe-se pelo elemento:
 
@@ -251,12 +295,12 @@ O evento escolhe-se pelo elemento:
 Uma caixa de seleção também tem um rótulo. Com o `change`, a função lê se ela ficou marcada:
 
 ```html
-<input type="checkbox" id="so-livros">
-<label for="so-livros">Mostrar só os livros</label>
+<input type="checkbox" id="so-hostis">
+<label for="so-hostis">Mostrar só os hostis</label>
 ```
 
 ```js
-const caixaSoLivros = document.querySelector("#so-livros");
+const caixaSoHostis = document.querySelector("#so-hostis");
 
 /**
  * Escreve na consola se a caixa ficou marcada, sempre que ela muda.
@@ -266,45 +310,59 @@ function mostrarEstado(evento) {
   console.log(evento.target.checked);
 }
 
-caixaSoLivros.addEventListener("change", mostrarEstado);
+caixaSoHostis.addEventListener("change", mostrarEstado);
 ```
 
 Ao marcar a caixa, a consola mostra `true`; ao desmarcar, `false`. A barra de espaços também a marca e desmarca, com o foco nela.
 
 ### Procurar um texto dentro de outro
 
-Com o texto do campo, a pesquisa tem de escolher os recursos cujo nome o contém. Quem escreve "web" quer ver "Primeiros passos na Web", com maiúscula no nome.
+Com o texto do campo, a pesquisa tem de escolher os mobs cujo nome o contém. Quem escreve "en" quer ver o Enderman, com maiúscula no nome.
 
-Duas operações dos textos resolvem isto. O `toLowerCase()` devolve o mesmo texto com todas as letras em minúscula. O `includes()` diz se um texto contém outro, com `true` ou `false`:
+Duas operações dos textos resolvem isto. O `toLowerCase()` devolve o mesmo texto com todas as letras em minúscula, como o `lower()` do Python. O `includes()` diz se um texto contém outro, com `true` ou `false`, como o `in`:
 
 ```js
-const nome = "Primeiros passos na Web";
-console.log(nome.includes("web"));
-console.log(nome.toLowerCase().includes("web"));
+const nome = "Enderman";
+console.log(nome.includes("en"));
+console.log(nome.toLowerCase().includes("en"));
 ```
 
-A consola mostra `false` e depois `true`. O `includes` distingue as maiúsculas das minúsculas, e "Web" não é "web". Passando os dois textos para minúsculas, a comparação deixa de depender delas.
+A consola mostra `false` e depois `true`. O `includes` distingue as maiúsculas das minúsculas, e "En" não é "en". Passando os dois textos para minúsculas, a comparação deixa de depender delas. Os acentos continuam a contar: "pao" não está em "pão".
 
-Para filtrar, faz-se uma lista nova com os recursos que passam na condição, como fazias em Python com uma lista vazia e o `append`:
+Para filtrar, faz-se uma lista nova com os mobs que passam na condição, como em Python, com uma lista vazia e o `append`:
 
 ```js
-const texto = "web";
+const texto = "en";
 const encontrados = [];
 
-for (const recurso of recursos) {
-  if (recurso.nome.toLowerCase().includes(texto)) {
-    encontrados.push(recurso);
+for (const mob of mobs) {
+  if (mob.nome.toLowerCase().includes(texto)) {
+    encontrados.push(mob);
   }
 }
 
 console.log(encontrados.length);
 ```
 
-Com a lista de três recursos da Parte 1, a consola mostra `1`: só o "Primeiros passos na Web" tem "web" no nome. A lista `recursos` não muda. O filtro faz outra lista, com uma parte dos objetos, e é essa que se desenha.
+Com os três mobs da Parte 1, a consola mostra `2`:
+
+| Volta | O nome, em minúsculas | Tem "en"? | `encontrados` fica com |
+| --- | --- | --- | --- |
+| 1.ª | `creeper` | `false` | nada |
+| 2.ª | `enderman` | `true` | Enderman |
+| 3.ª | `warden` | `true` | Enderman e Warden |
+
+A lista `mobs` não muda. O filtro faz outra lista, com uma parte dos objetos, e é essa que se desenha.
+
+Há três casos em que vale a pena pensar:
+
+| O texto procurado | Os mobs que passam | Porquê |
+| --- | --- | --- |
+| `"en"` | Enderman e Warden | O texto pode estar no início, no meio ou no fim do nome |
+| `""`, com o campo vazio | Todos | Um texto vazio está contido em qualquer texto |
+| `"zzz"` | Nenhum | A lista `encontrados` fica vazia, com `length` 0 |
 
 A lista `encontrados` foi criada com `const`, e mesmo assim o `push` acrescenta-lhe valores. O `const` impede que o nome passe a apontar para outra lista, mas não impede que a lista ganhe valores. É a mesma lista, com mais coisas lá dentro.
-
-Um texto vazio está contido em qualquer texto. Por isso, com o campo vazio, todos os recursos passam no filtro, e a página mostra-os todos outra vez.
 
 ### A lista vazia tem uma mensagem
 
@@ -313,7 +371,7 @@ Se a pesquisa não encontrar nada, a lista da página fica vazia. Quem escreveu 
 No fim, a função que desenha confirma com o `length` se a lista que recebeu estava vazia. Depois mostra ou esconde uma mensagem, como o tema 06 fazia a um parágrafo:
 
 ```html
-<p id="sem-resultados" class="escondido">Nenhum recurso tem esse texto no nome.</p>
+<p id="sem-resultados" class="escondido">Nenhum mob tem esse texto no nome.</p>
 ```
 
 ```js
@@ -327,7 +385,12 @@ if (lista.length === 0) {
 }
 ```
 
-Com uma lista vazia, a mensagem aparece. Com um ou mais recursos, fica escondida. As duas linhas do `else` fazem falta. Depois de uma pesquisa sem resultados, a seguinte pode encontrar recursos, e a mensagem tem de voltar a esconder-se.
+O erro típico é deixar o `else` de fora. Só se nota na segunda pesquisa:
+
+| O que se procura | `lista.length` | A mensagem | Sem o `else` |
+| --- | --- | --- | --- |
+| `"zzz"` | 0 | À vista | À vista |
+| Depois, `"en"` | 2 | Escondida | Continua à vista, por cima de dois cartões |
 
 Uma lista testa-se sempre com três casos: com vários itens, com um só e vazia.
 
@@ -335,280 +398,272 @@ Uma lista testa-se sempre com três casos: com vários itens, com um só e vazia
 
 ### O botão de cada cartão sabe qual é o seu
 
-Numa página com uma equipa de criaturas, cada criatura tem um cartão com um botão "Libertar". São vários botões iguais, e todos chamam a mesma função. No clique, a função tem de saber em que botão se carregou.
+Imagina uma página com o teu inventário do jogo, as coisas que levas contigo. Cada coisa tem um cartão com um botão "Largar". São vários botões iguais, e todos chamam a mesma função. No clique, a função tem de saber em que botão se carregou.
 
-O `evento.target` responde a metade da pergunta: é o botão carregado. A outra metade guarda-se no próprio botão, quando o `criarCartao(criatura)` o cria, num **atributo de dados**. É um atributo do HTML que começa por `data-`, que o browser não usa e que existe para o script guardar informação:
+O `evento.target` responde a metade da pergunta: é o botão carregado. A outra metade guarda-se no próprio botão, quando o `criarCartao(coisa)` o cria, num **atributo de dados**. É um atributo do HTML que começa por `data-`, que o browser não usa e que existe para o script guardar informação:
 
 ```js
 const botao = document.createElement("button");
-botao.textContent = "Libertar";
-// Fica no HTML como data-nome="Gotinha".
-botao.dataset.nome = criatura.nome;
-botao.addEventListener("click", libertar);
+botao.textContent = "Largar";
+// Fica no HTML como data-nome="Tocha".
+botao.dataset.nome = coisa.nome;
+botao.addEventListener("click", largar);
 cartao.append(botao);
 ```
 
 ```js
 /**
- * Escreve na consola o nome da criatura do botão carregado.
+ * Escreve na consola o nome da coisa do botão carregado.
  * @param {Event} evento o clique; evento.target é o botão carregado
  */
-function libertar(evento) {
+function largar(evento) {
   console.log(evento.target.dataset.nome);
 }
 ```
 
-No separador Elements, cada botão aparece com o seu `data-nome`. Ao carregar no botão do cartão da Gotinha, a consola mostra `Gotinha`. O `dataset` é a propriedade com os atributos de dados do elemento: o `data-nome` do HTML lê-se como `dataset.nome` no JavaScript.
+O `dataset` é a propriedade com os atributos de dados do elemento: o `data-nome` do HTML lê-se como `dataset.nome` no JavaScript. Com um inventário de três coisas, os botões têm o mesmo texto e um atributo diferente:
 
-Guarda-se o nome, e não a posição na lista, porque a posição muda. Com uma pesquisa escrita, o cartão da Gotinha pode ser o primeiro da página e o segundo da lista da equipa. O nome é sempre o mesmo, nos dois sítios, desde que não haja duas criaturas com o mesmo nome.
+| O botão, no separador Elements | Ao carregar, a consola mostra |
+| --- | --- |
+| `<button data-nome="Pão">Largar</button>` | `Pão` |
+| `<button data-nome="Tocha">Largar</button>` | `Tocha` |
+| `<button data-nome="Terra">Largar</button>` | `Terra` |
+
+Apetece guardar a posição na lista, como em Python. O problema é que a posição muda. Com "to" escrito numa pesquisa, a Tocha é o primeiro cartão da página e continua a ser a segunda coisa do inventário. O nome é o mesmo nos dois sítios, desde que não haja duas coisas com o mesmo nome.
 
 ### Os dados mudam primeiro, e a página desenha-se a partir deles
 
-Para libertar a Gotinha, apetece apagar o cartão dela da página. Mas o cartão é só o desenho. A Gotinha continuava na lista e voltava a aparecer na pesquisa seguinte, quando a página se desenhasse outra vez.
+Para largar a Tocha, parece que basta apagar o cartão dela da página. Mas o cartão é só o que se vê. A Tocha continuava na lista e voltava a aparecer na pesquisa seguinte, quando a página se desenhasse outra vez:
 
-A regra é mudar primeiro os dados e depois desenhar a página a partir deles. Para tirar uma criatura, faz-se uma lista nova sem ela, como no filtro, e põe-se a lista nova no lugar da antiga. Por isso, a lista é um `let`, e não um `const`:
+| O que se faz | A página, logo a seguir | A lista | Na pesquisa seguinte |
+| --- | --- | --- | --- |
+| Apagar só o cartão | Sem a Tocha | Ainda tem a Tocha | A Tocha volta |
+| Mudar a lista e desenhar | Sem a Tocha | Sem a Tocha | Continua sem ela |
+
+A regra é mudar primeiro os dados e depois desenhar a página a partir deles. Para tirar uma coisa, faz-se uma lista nova sem ela, como no filtro, e põe-se a lista nova no lugar da antiga. Por isso, a lista é um `let`, e não um `const`:
 
 ```js
-let equipa = [
-  { nome: "Faíscão", tipo: "elétrico", nivel: 5 },
-  { nome: "Gotinha", tipo: "água", nivel: 3 }
+let inventario = [
+  { nome: "Pão", quantidade: 5 },
+  { nome: "Tocha", quantidade: 32 },
+  { nome: "Terra", quantidade: 64 }
 ];
 
 /**
- * Liberta a criatura do botão carregado: põe na equipa uma lista nova, sem
+ * Larga a coisa do botão carregado: põe no inventário uma lista nova, sem
  * ela, e desenha a página outra vez a partir dos dados.
  * @param {Event} evento o clique; evento.target é o botão carregado
  */
-function libertar(evento) {
-  const nomeALibertar = evento.target.dataset.nome;
-  const novaEquipa = [];
+function largar(evento) {
+  const nomeALargar = evento.target.dataset.nome;
+  const novoInventario = [];
 
-  for (const criatura of equipa) {
-    if (criatura.nome !== nomeALibertar) {
-      novaEquipa.push(criatura);
+  for (const coisa of inventario) {
+    if (coisa.nome !== nomeALargar) {
+      novoInventario.push(coisa);
     }
   }
 
-  equipa = novaEquipa;
+  inventario = novoInventario;
   atualizar();
 }
 ```
 
-```mermaid
-flowchart LR
-    clique["O clique em Libertar"] --> funcao["A função libertar"]
-    funcao --> dados["A equipa passa a uma lista nova, sem a criatura"]
-    dados --> desenho["A página desenha-se outra vez a partir da equipa"]
-```
+Com um clique no "Largar" da Tocha, ficam as coisas que não são a Tocha:
 
-É o caminho de qualquer mudança: o evento chama a função, a função muda os dados, e a página desenha-se a partir dos dados novos.
+| Volta | `coisa.nome` | É diferente de `"Tocha"`? | `novoInventario` fica com |
+| --- | --- | --- | --- |
+| 1.ª | `"Pão"` | `true` | Pão |
+| 2.ª | `"Tocha"` | `false` | Pão |
+| 3.ª | `"Terra"` | `true` | Pão e Terra |
 
-Há dois caminhos que mudam a página da equipa, e os dois acabam na mesma função, a `atualizar`. Ela lê o texto do campo e desenha as criaturas que o têm no nome. Para isso usa a `desenharEquipa`, que faz para a equipa o que o `desenharRecursos` faz para os recursos:
-
-```mermaid
-flowchart LR
-    escrever["Escrever no campo"] --> atualizar["atualizar()"]
-    libertarClique["Carregar em Libertar"] --> libertar["libertar: a equipa muda"]
-    libertar --> atualizar
-    atualizar --> desenhar["desenharEquipa: os cartões que o campo pede"]
-```
-
-O desenho mostra as duas entradas. Como a `atualizar` lê o texto do próprio campo, `campoPesquisa.value`, serve para os dois caminhos:
+A função `atualizar` desenha a página. Lê o texto do campo e desenha só as coisas que o têm no nome. Usa a `desenharInventario`, que faz para o inventário o que a `desenharMobs` faz para os mobs. No laboratório, constróis uma página assim, do princípio ao fim:
 
 ```js
 /**
- * Desenha só as criaturas da equipa cujo nome tem o texto do campo de pesquisa.
+ * Desenha só as coisas do inventário cujo nome tem o texto do campo de pesquisa.
  */
 function atualizar() {
   const texto = campoPesquisa.value.toLowerCase();
   const encontradas = [];
 
-  for (const criatura of equipa) {
-    if (criatura.nome.toLowerCase().includes(texto)) {
-      encontradas.push(criatura);
+  for (const coisa of inventario) {
+    if (coisa.nome.toLowerCase().includes(texto)) {
+      encontradas.push(coisa);
     }
   }
 
-  desenharEquipa(encontradas);
+  desenharInventario(encontradas);
 }
 ```
 
-Se a função `libertar` desenhasse a equipa toda, sem o filtro, a página mostrava criaturas que o campo de pesquisa não pede. A página deixava de concordar com o campo.
+Há dois caminhos que mudam a página, e os dois acabam na mesma função:
 
-## Exemplo guiado: a Estante Digital com pesquisa
+```mermaid
+flowchart LR
+    escrever["Escrever no campo"] --> atualizar["atualizar()"]
+    clique["Carregar em Largar"] --> largar["largar: o inventário muda"]
+    largar --> atualizar
+    atualizar --> desenhar["desenharInventario: os cartões que o campo pede"]
+```
 
-A página inicial da Estante Digital passa a ter os recursos numa lista de objetos, no script, e desenha um cartão por recurso. Um campo de pesquisa filtra os cartões pelo nome, enquanto se escreve, e uma mensagem avisa quando não há resultados. O modo escuro e a vista compacta continuam. Os ficheiros completos estão na pasta [estante-digital-com-pesquisa](../exemplos/frontend/estante-digital-com-pesquisa/README.md) dos exemplos, que parte da [Estante Digital com JavaScript](../exemplos/frontend/estante-digital-com-javascript/README.md).
+Se a `largar` desenhasse o inventário todo, sem o filtro, a página mostrava coisas que o campo não pede. Deixava de concordar com ele.
 
-### Passo 1: Os dados de cada recurso
+A `atualizar` lê o `campoPesquisa.value`, e não o `evento.target.value`. Quando é a `largar` que a chama, o evento é o clique, e o `evento.target` é o botão.
 
-Antes do código, decide-se o que cada objeto guarda. Os cartões mostram o nome, o tipo e a descrição, e um deles tem uma ligação para a página do livro. Cada objeto fica com quatro propriedades:
+É o caminho de qualquer mudança: o evento chama a função, a função muda os dados, e a página desenha-se a partir dos dados novos.
+
+## Exemplo guiado: o Sobrevive à Noite com pesquisa
+
+A página inicial do Sobrevive à Noite passa a ter os mobs numa lista de objetos, no script, e desenha um cartão por mob. Um campo de pesquisa filtra os cartões pelo nome, enquanto se escreve, e uma mensagem avisa quando não há resultados. Os botões da noite e das dicas continuam. Os ficheiros completos estão na pasta [sobrevive-a-noite-com-pesquisa](../exemplos/frontend/sobrevive-a-noite-com-pesquisa/README.md) dos exemplos, que parte da versão [com JavaScript](../exemplos/frontend/sobrevive-a-noite-com-javascript/README.md).
+
+### Passo 1: Os dados de cada mob
+
+Antes do código, decide-se o que cada objeto guarda. É tudo o que muda de um cartão para outro:
 
 | Propriedade | O que guarda | Exemplo |
 | --- | --- | --- |
-| `nome` | O nome do recurso | `"Laboratório de Etiquetas"` |
-| `tipo` | Livro, vídeo, sítio ou aplicação | `"sítio"` |
-| `descricao` | A descrição curta | `"escreves HTML e vês logo o resultado."` |
-| `pagina` | O ficheiro da página própria, ou `""` quando não há | `""` |
+| `nome` | O nome do mob | `"Lobo"` |
+| `tipo` | Hostil, neutro ou pacífico | `"neutro"` |
+| `coracoes` | A vida, em número | `4` |
+| `larga` | O que larga, ou `""` quando não larga nada | `""` |
+| `desenho` | O caminho do desenho do que o mob larga | `"imagens/nada.svg"` |
+| `dica` | A dica do cartão | `"Dá-lhe ossos até ele ficar contigo."` |
 
-Os três grupos da página, um por tipo, passam a uma só lista de cartões, com o tipo escrito em cada um. Assim, a pesquisa procura em todos os recursos de uma vez.
+### Passo 2: O HTML e o CSS
 
-### Passo 2: O HTML
-
-No `index.html`, a caixa dos três grupos sai toda, com os seis cartões. No lugar dela, por baixo dos botões, entram o campo de pesquisa, a lista vazia e a mensagem:
+No `index.html`, os seis cartões saem todos. No lugar deles entram o campo de pesquisa, a lista vazia e a mensagem:
 
 ```html
 <p class="pesquisa">
-  <label for="pesquisa">Procurar um recurso pelo nome</label>
+  <label for="pesquisa">Procurar um mob pelo nome</label>
   <input type="search" id="pesquisa">
 </p>
 
-<ul id="recursos" class="cartoes"></ul>
+<ul id="mobs" class="cartoes"></ul>
 
-<p id="sem-resultados" class="escondido">Nenhum recurso tem esse texto no nome.</p>
+<p id="sem-resultados" class="sem-resultados escondido">Nenhum mob tem esse texto no nome. Podes dormir descansado.</p>
 ```
 
-No `estilos.css`, as regras dos grupos e a media query saem, porque já não há grupos. As das cores das fichas, como a `.livros li`, deixam de apanhar alguma coisa, porque as secções saíram, e o passo 4 troca-as. A grelha da classe `cartoes` continua a adaptar-se à largura do ecrã. Entram as regras do campo de pesquisa e a classe `escondido`, do tema 06:
+O `estilos.css` ganha as regras do painel da pesquisa, da mensagem e da classe `escondido`, do tema 06. A moldura do foco, que era das ligações e dos botões, passa a valer também para o `input:focus-visible`. A grelha dos cartões fica igual, porque a lista tem a mesma classe. Se quiseres seguir os passos numa cópia da versão com JavaScript, traz primeiro da pasta com pesquisa o `estilos.css` e o desenho `imagens/carne.svg`.
 
-```css
-.pesquisa label {
-  display: block;
-  font-weight: bold;
-}
+### Passo 3: A lista dos mobs
 
-.pesquisa input {
-  width: 100%;
-  max-width: 24rem;
-  padding: 0.5rem;
-  border: 2px solid var(--cor-principal);
-  border-radius: 0.5rem;
-  font: inherit;
-  color: var(--cor-texto);
-  background-color: var(--cor-cartao);
-}
-
-.escondido {
-  display: none;
-}
-```
-
-O rótulo fica por cima do campo, e o campo nunca passa de 24rem. O `font: inherit` dá ao campo a letra da página: sem ele, o browser usava a sua, mais pequena. A moldura do foco, que era das ligações e dos botões, passa a valer também para o campo:
-
-```css
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--cor-principal);
-  outline-offset: 2px;
-}
-```
-
-### Passo 3: A lista dos recursos
-
-No topo do `estante.js`, antes dos elementos, entra a lista dos seis recursos, com o texto que os cartões tinham no HTML. Mostram-se aqui os dois primeiros, e os outros quatro seguem a mesma forma:
+No topo do `noite.js`, antes dos elementos, entra a lista, com o texto que os cartões tinham no HTML. Mostram-se aqui os dois primeiros, e os outros seguem a mesma forma:
 
 ```js
-const recursos = [
+const mobs = [
   {
-    nome: "Primeiros passos na Web",
-    tipo: "livro",
-    descricao: "para quem nunca fez uma página.",
-    pagina: "primeiros-passos-na-web.html"
+    nome: "Creeper",
+    tipo: "hostil",
+    coracoes: 10,
+    larga: "pólvora",
+    desenho: "imagens/polvora.svg",
+    dica: "Quando o ouves silvar, já é tarde. Corre."
   },
   {
-    nome: "Pequeno dicionário de HTML",
-    tipo: "livro",
-    descricao: "as etiquetas mais usadas, com exemplos.",
-    pagina: ""
+    nome: "Esqueleto",
+    tipo: "hostil",
+    coracoes: 10,
+    larga: "ossos e flechas",
+    desenho: "imagens/osso.svg",
+    dica: "Acerta-te de longe. Põe um bloco à tua frente."
   },
 ```
 
 Cada objeto ocupa várias linhas, uma por propriedade, para se ler bem. Os objetos separam-se por vírgulas, e a lista fecha com `];` depois do último.
 
-Aos elementos que o script já encontrava juntam-se três: a lista dos cartões, a mensagem e o campo.
+Aos elementos que o script já encontrava juntam-se dois, o campo e a mensagem. A lista dos cartões passa a encontrar-se pelo `id` e a chamar-se `listaDeMobs`:
 
 ```js
 const corpo = document.querySelector("body");
-const listaDeRecursos = document.querySelector("#recursos");
-const semResultados = document.querySelector("#sem-resultados");
+const aviso = document.querySelector("#aviso");
 const campoPesquisa = document.querySelector("#pesquisa");
-const botaoModo = document.querySelector("#botao-modo");
-const botaoVista = document.querySelector("#botao-vista");
+const listaDeMobs = document.querySelector("#mobs");
+const semResultados = document.querySelector("#sem-resultados");
+const botaoNoite = document.querySelector("#botao-noite");
+const botaoDicas = document.querySelector("#botao-dicas");
 ```
 
-### Passo 4: O cartão de um recurso
+### Passo 4: O cartão de um mob
 
-A função `criarCartao` junta o que a Parte 2 mostrou. Tem o nome, com ou sem ligação, o tipo entre parênteses e a descrição num `span`, que a vista compacta esconde.
+A função `criarCartao` junta o que a Parte 2 mostrou. Cria o cartão que estava no HTML, por esta ordem: o desenho, o nome, os dados, os corações e a dica. A classe `casa` dá ao desenho o quadrado cinzento do canto. A frase dos dados passa a começar por "Mob", porque o tipo está em minúsculas nos dados.
 
 ```js
 /**
- * Cria o cartão de um recurso, sem o pôr na página.
- * @param {object} recurso um dos objetos da lista recursos
+ * Cria o cartão de um mob, sem o pôr na página.
+ * @param {object} mob um dos objetos da lista mobs
  * @returns {HTMLElement} o li do cartão, pronto a acrescentar à lista da página
  */
-function criarCartao(recurso) {
+function criarCartao(mob) {
   const cartao = document.createElement("li");
-  // O tipo fica no atributo data-tipo, e o CSS dá a cada tipo a sua cor de ficha.
-  cartao.dataset.tipo = recurso.tipo;
+  // O tipo fica no atributo data-tipo. De noite, o CSS usa-o para marcar os hostis.
+  cartao.dataset.tipo = mob.tipo;
 
-  // O nome é uma ligação quando o recurso tem página própria, e texto quando não tem.
-  if (recurso.pagina !== "") {
-    const ligacao = document.createElement("a");
-    ligacao.href = recurso.pagina;
-    ligacao.textContent = recurso.nome;
-    cartao.append(ligacao);
+  // O alt é vazio porque o texto do cartão diz o que o desenho mostra.
+  const desenho = document.createElement("img");
+  desenho.src = mob.desenho;
+  desenho.alt = "";
+  desenho.classList.add("casa");
+  cartao.append(desenho);
+
+  const nome = document.createElement("h2");
+  nome.textContent = mob.nome;
+  cartao.append(nome);
+
+  // A frase muda conforme o mob larga alguma coisa ou não.
+  const dados = document.createElement("p");
+  if (mob.larga === "") {
+    dados.textContent = `Mob ${mob.tipo}, ${mob.coracoes} corações. Não larga nada.`;
   } else {
-    cartao.append(recurso.nome);
+    dados.textContent = `Mob ${mob.tipo}, ${mob.coracoes} corações. Larga ${mob.larga}.`;
   }
+  cartao.append(dados);
 
-  cartao.append(` (${recurso.tipo})`);
+  // Há um desenho dos corações para cada número: coracoes-4.svg, coracoes-10.svg...
+  const vida = document.createElement("img");
+  vida.src = `imagens/coracoes-${mob.coracoes}.svg`;
+  vida.alt = "";
+  cartao.append(vida);
 
-  // A descrição fica num span com a classe "descricao", para a vista compacta a esconder.
-  const descricao = document.createElement("span");
-  descricao.classList.add("descricao");
-  descricao.textContent = `: ${recurso.descricao}`;
-  cartao.append(descricao);
+  // A classe "dica" é a que o botão das dicas esconde.
+  const dica = document.createElement("p");
+  dica.textContent = mob.dica;
+  dica.classList.add("dica");
+  cartao.append(dica);
 
   return cartao;
 }
 ```
 
-A linha do `cartao.dataset.tipo` guarda o tipo do recurso num atributo de dados, o `data-tipo`, como o nome nos botões das Criaturas. Sozinho, o atributo não muda nada na página. Mas o CSS pode escolher os elementos pelo valor dele, como fez com o `aria-current` no tema 05. Assim, o tipo fica tal como está nos dados, sem ser preciso inventar uma classe para cada um. Rever: [O botão de cada cartão sabe qual é o seu](#o-botão-de-cada-cartão-sabe-qual-é-o-seu).
+O caminho do desenho dos corações é um texto como os outros, e por isso pode levar um valor lá dentro. Com 4 corações, fica `imagens/coracoes-4.svg`.
 
-No `estilos.css`, as três regras das cores passam a escolher as fichas por esse atributo, com o seletor de atributo do tema 05:
+O `cartao.dataset.tipo` guarda o tipo num atributo de dados, como o nome nos botões do inventário. O CSS escolhe os cartões por ele, com o seletor de atributo do tema 05, e de noite os hostis ficam com a borda vermelha:
 
 ```css
-.cartoes [data-tipo="livro"] {
-  background-color: var(--cor-ficha-livro);
-}
-
-.cartoes [data-tipo="vídeo"] {
-  background-color: var(--cor-ficha-video);
-}
-
-.cartoes [data-tipo="sítio"],
-.cartoes [data-tipo="aplicação"] {
-  background-color: var(--cor-ficha-sitio);
+.noite .cartoes [data-tipo="hostil"] {
+  border-color: #ff3b3b;
 }
 ```
 
-O espaço entre o `.cartoes` e o atributo é o do seletor descendente. A regra escolhe os elementos com esse atributo dentro da lista de cartões. Um seletor de atributo conta como uma classe. Sozinho, o `[data-tipo="livro"]` perdia para a `.cartoes li`, que tem uma classe e um elemento e dá o fundo branco. Com o `.cartoes` à frente, fica com duas classes e ganha. Rever: [A especificidade: o seletor mais preciso ganha](03-css-e-flexbox.md#a-especificidade-o-seletor-mais-preciso-ganha) e [O seletor de atributo escolhe pelo valor de um atributo](05-acessibilidade-e-frameworks-de-css.md#o-seletor-de-atributo-escolhe-pelo-valor-de-um-atributo).
+O script não pinta nada: escreve o tipo, e o CSS decide o aspeto. Rever: [O seletor de atributo escolhe pelo valor de um atributo](05-acessibilidade-e-frameworks-de-css.md#o-seletor-de-atributo-escolhe-pelo-valor-de-um-atributo).
 
 ### Passo 5: Desenhar a lista
 
-A função `desenharRecursos` apaga os cartões antigos, desenha os novos e decide a mensagem. No fim do ficheiro, antes das linhas que ligam os botões, uma chamada desenha os seis recursos quando a página abre.
+A função `desenharMobs` apaga os cartões antigos, desenha os novos e decide a mensagem. No fim do ficheiro, antes das linhas que ligam os botões, uma chamada desenha os mobs todos quando a página abre.
 
 ```js
 /**
- * Desenha na página um cartão por recurso da lista recebida.
+ * Desenha na página um cartão por mob da lista recebida.
  * Apaga primeiro os cartões que lá estavam, para não ficarem repetidos.
  * Se a lista vier vazia, mostra a mensagem de que não há resultados.
- * @param {object[]} lista os recursos a mostrar
+ * @param {object[]} lista os mobs a mostrar
  */
-function desenharRecursos(lista) {
-  listaDeRecursos.textContent = "";
+function desenharMobs(lista) {
+  listaDeMobs.textContent = "";
 
-  for (const recurso of lista) {
-    listaDeRecursos.append(criarCartao(recurso));
+  for (const mob of lista) {
+    listaDeMobs.append(criarCartao(mob));
   }
 
   if (lista.length === 0) {
@@ -620,19 +675,32 @@ function desenharRecursos(lista) {
 ```
 
 ```js
-// Quando a página abre, desenham-se todos os recursos.
-desenharRecursos(recursos);
+// Quando a página abre, desenham-se todos os mobs.
+desenharMobs(mobs);
 ```
 
-Abre-se a página: aparecem os seis cartões, como no HTML de antes, mas agora vêm da lista.
+Abre-se a página: aparecem os seis cartões de antes, que agora vêm da lista. Faltava o Zombie. Para o acrescentar, basta um objeto novo, a seguir ao do Esqueleto:
+
+```js
+  {
+    nome: "Zombie",
+    tipo: "hostil",
+    coracoes: 10,
+    larga: "carne podre",
+    desenho: "imagens/carne.svg",
+    dica: "Arde ao sol. Aguenta até de manhã."
+  },
+```
+
+A página passa a ter sete cartões, sem mudar mais nenhuma linha, nem no HTML nem nas funções.
 
 ### Passo 6: A pesquisa
 
-A função `filtrar` recebe o objeto do evento, lê o texto do campo e desenha só os recursos que o têm no nome. No fim do ficheiro, uma linha liga-a ao evento `input` do campo.
+A função `filtrar` recebe o objeto do evento, lê o texto do campo e desenha só os mobs que o têm no nome. No fim do ficheiro, uma linha liga-a ao evento `input` do campo.
 
 ```js
 /**
- * Mostra só os recursos cujo nome tem o texto escrito no campo de pesquisa,
+ * Mostra só os mobs cujo nome tem o texto escrito no campo de pesquisa,
  * sem distinguir as maiúsculas das minúsculas.
  * @param {Event} evento o evento input; evento.target é o campo de pesquisa
  */
@@ -640,13 +708,13 @@ function filtrar(evento) {
   const texto = evento.target.value.toLowerCase();
   const encontrados = [];
 
-  for (const recurso of recursos) {
-    if (recurso.nome.toLowerCase().includes(texto)) {
-      encontrados.push(recurso);
+  for (const mob of mobs) {
+    if (mob.nome.toLowerCase().includes(texto)) {
+      encontrados.push(mob);
     }
   }
 
-  desenharRecursos(encontrados);
+  desenharMobs(encontrados);
 }
 ```
 
@@ -655,40 +723,34 @@ function filtrar(evento) {
 campoPesquisa.addEventListener("input", filtrar);
 ```
 
-A Estante não tira recursos da lista, e por isso a pesquisa pode ler o texto do `evento.target`. Só o campo chama o `filtrar`, e por isso o `evento.target` é sempre o campo.
+Aqui, só o campo chama a `filtrar`, e por isso o `evento.target` é sempre o campo.
 
-### Passo 7: A vista compacta
+### Passo 7: A noite e as dicas
 
-Na versão do tema 06, a classe `compacta` ficava na caixa dos grupos, que já não existe. Passa para a lista dos recursos, na função `trocarVista`:
+A função `trocarNoite` fica igual à do tema 06. Na `trocarDicas`, só muda o nome da lista, de `cartoes` para `listaDeMobs`. As duas continuam a funcionar com cartões desenhados pelo script, porque as classes estão fora deles. A `noite` está no `body`, e a `sem-dicas` está na lista. Quando a pesquisa desenha cartões novos, eles nascem dentro da mesma lista, já com as dicas escondidas.
 
-```js
-listaDeRecursos.classList.toggle("compacta");
-
-if (listaDeRecursos.classList.contains("compacta")) {
-```
-
-A classe fica na lista, e não nos cartões. Quando a pesquisa desenha os cartões outra vez, os cartões novos ficam dentro da mesma lista, e a vista compacta continua.
+Se a classe estivesse em cada cartão, perdia-se na primeira letra escrita, com os cartões antigos.
 
 ### Passo 8: Verificar
 
 Com a página aberta, confirma-se:
 
-1. Os seis cartões aparecem, e o nome do primeiro leva à página do livro.
-2. "web" deixa dois cartões: "Primeiros passos na Web" e "Cartões de estudo da Web". "WEB" deixa os mesmos dois.
-3. Um texto que nenhum nome tem, como "zzz", deixa a lista vazia e mostra a mensagem. Apagar o texto mostra os seis cartões outra vez, sem a mensagem.
-4. Com a vista compacta ligada, uma pesquisa mostra os cartões sem as descrições.
-5. Carregar no rótulo "Procurar um recurso pelo nome" põe o cursor no campo, e o Tab chega ao campo e aos dois botões.
+1. Os sete cartões aparecem, e o do Lobo diz "Não larga nada.".
+2. "en" deixa dois cartões, o Enderman e o Warden. "EN" deixa os mesmos dois.
+3. "lobo" deixa um cartão. Um texto que nenhum nome tem, como "zzz", deixa a lista vazia e mostra a mensagem. Apagar o texto mostra os sete cartões outra vez, sem a mensagem.
+4. Com as dicas escondidas, uma pesquisa mostra os cartões sem dicas. De noite, os hostis têm a borda vermelha.
+5. Carregar no rótulo põe o cursor no campo, e o Tab chega aos dois botões e ao campo.
 6. A consola não mostra erros.
 
 ## Erros frequentes
 
 ### O cartão mostra undefined
 
-O que se vê: o cartão diz `undefined` no sítio do nome, do tipo ou da descrição.
+O que se vê: o cartão diz `undefined` no sítio do nome, do tipo ou da dica.
 
-Porque acontece: o script lê uma propriedade que o objeto não tem. Ou o nome está mal escrito no script, como `recurso.nom`, ou é diferente no objeto, como `descrição` com cedilha num lado e `descricao` no outro.
+Porque acontece: o script lê uma propriedade que o objeto não tem. Ou o nome está mal escrito no script, como `mob.nom`, ou é diferente no objeto, como `corações` com til num lado e `coracoes` no outro. Se todos os cartões dizem `undefined` em todo o lado, vê se o ciclo tem `in` em vez de `of`.
 
-Como se corrige: compara, letra a letra, o nome da propriedade no `criarCartao` com o nome nos objetos da lista. Na consola, `recursos[0]` mostra o primeiro objeto, com os nomes das propriedades.
+Como se corrige: compara, letra a letra, o nome da propriedade no `criarCartao` com o nome nos objetos da lista. Na consola, `mobs[0]` mostra o primeiro objeto, com os nomes das propriedades.
 
 ### evento is not defined
 
@@ -700,17 +762,17 @@ Como se corrige: acrescenta o parâmetro `evento` entre os parênteses da funç�
 
 ### A pesquisa não encontra o que tem maiúsculas
 
-O que se vê: "web" e "Web" não dão os mesmos cartões, ou nenhum dos dois encontra o "Primeiros passos na Web".
+O que se vê: "en" e "EN" não dão os mesmos cartões, ou nenhum dos dois encontra o Enderman.
 
-Porque acontece: o `toLowerCase()` está só num dos lados da comparação. O texto do campo passou a minúsculas, e o nome do recurso não, ou o contrário.
+Porque acontece: o `toLowerCase()` está só num dos lados da comparação. O texto do campo passou a minúsculas, e o nome do mob não, ou o contrário.
 
-Como se corrige: o `toLowerCase()` vai nos dois textos: `recurso.nome.toLowerCase().includes(texto)`, com o `texto` já em minúsculas.
+Como se corrige: o `toLowerCase()` vai nos dois textos: `mob.nome.toLowerCase().includes(texto)`, com o `texto` já em minúsculas.
 
 ### Cannot read properties of undefined
 
 O que se vê: `Uncaught TypeError: Cannot read properties of undefined (reading 'nome')`.
 
-Porque acontece: o script leu um índice que a lista não tem, como `recursos[6]` numa lista de seis. Depois tentou ler o `nome` desse "não definido". O último índice é sempre o tamanho menos um.
+Porque acontece: o script leu um índice que a lista não tem, como `mobs[7]` numa lista de sete. Depois tentou ler o `nome` desse "não definido". O último índice é sempre o tamanho menos um.
 
 Como se corrige: confirma o índice. Para percorrer a lista toda, usa o `for...of`, que nunca passa do fim.
 
@@ -724,7 +786,7 @@ Como se corrige: confirma o índice. Para percorrer a lista toda, usa o `for...o
 
 O código novo deste guia:
 
-- `{ nome: "Gotinha", nivel: 3 }` e `criatura.nome`: um objeto, e a leitura de uma propriedade dele.
+- `{ nome: "Lobo", coracoes: 4 }` e `mob.nome`: um objeto, e a leitura de uma propriedade dele.
 - `[a, b, c]`, `lista.length`, `lista[0]` e `lista.push(valor)`: uma lista, o tamanho, o primeiro valor e acrescentar um valor no fim.
 - `for (const item of lista) { }`: corre o bloco uma vez por valor da lista.
 - `document.createElement("li")` e `elemento.append(filho)`: criam um elemento novo e põem-no, ou um texto, dentro de outro, no fim.
