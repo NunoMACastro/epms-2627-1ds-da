@@ -186,6 +186,25 @@ Valores:
 - `serif`: uma letra com os pequenos traços nas pontas, como a dos jornais.
 - `monospace`: uma letra em que todas as letras têm a mesma largura, como no editor de código.
 
+### `@font-face`
+
+Dá um nome a uma letra guardada num ficheiro do site. Não tem seletor. Depois, o nome usa-se no `font-family`.
+
+Exemplo:
+
+```css
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("letras/patrick-hand.ttf");
+}
+
+h1 {
+  font-family: "Patrick Hand", sans-serif;
+}
+```
+
+A letra leva a licença ao lado, e o README do site diz de onde veio.
+
 ### `font-size`
 
 Muda o tamanho da letra.
@@ -269,6 +288,18 @@ Valores:
 - `underline`: sublinhado.
 - `line-through`: riscado.
 
+### `text-decoration-thickness`
+
+Muda a grossura do sublinhado.
+
+Exemplo:
+
+```css
+a:hover {
+  text-decoration-thickness: 3px;
+}
+```
+
 ### `line-height`
 
 Muda a altura de cada linha. O valor `1.5` dá uma vez e meia o tamanho da letra.
@@ -278,6 +309,18 @@ Exemplo:
 ```css
 body {
   line-height: 1.5;
+}
+```
+
+### `overflow-wrap`
+
+Com `anywhere`, o browser parte uma palavra que não cabe na linha, como um endereço comprido, em vez de a deixar sair da caixa. As outras palavras ficam inteiras. Herda-se, e por isso põe-se no `body`.
+
+Exemplo:
+
+```css
+body {
+  overflow-wrap: anywhere;
 }
 ```
 
@@ -308,9 +351,30 @@ header {
 }
 ```
 
+### `background-repeat` e `background-position`
+
+Uma imagem mais pequena do que a caixa repete-se até a encher. O `background-repeat` muda isso, e o `background-position` diz onde fica a imagem.
+
+Exemplo:
+
+```css
+header {
+  background-image: url("imagens/relva.svg");
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+```
+
+Valores do `background-repeat`:
+
+- `repeat`: para os lados e para baixo, por omissão.
+- `repeat-x`: só para os lados.
+- `repeat-y`: só para baixo.
+- `no-repeat`: uma só vez.
+
 ## A caixa de cada elemento
 
-Cada elemento é uma caixa. De dentro para fora, tem o conteúdo, o espaço por dentro (`padding`), a borda (`border`) e o espaço por fora (`margin`).
+Cada elemento é uma caixa. De dentro para fora, tem o conteúdo, o espaço interior (`padding`), a borda (`border`) e a margem (`margin`).
 
 ```text
 ┌─────────────── margin ────────────────┐
@@ -345,6 +409,17 @@ main {
 }
 ```
 
+Nas imagens, `max-width: 100%` impede-as de sair da caixa onde estão, e `height: auto` mantém a proporção quando encolhem.
+
+Exemplo:
+
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
+
 ### `box-sizing`
 
 Diz o que o `width` mede. Por omissão, mede só o conteúdo, e o `padding` e a borda somam-se por fora. Com `border-box`, o `width` mede a caixa inteira, até à borda. Põe-se em todos os elementos, com o seletor `*`, que os escolhe a todos.
@@ -359,7 +434,7 @@ Exemplo:
 
 ### `padding`
 
-Muda o espaço por dentro, entre o conteúdo e a borda. Com um valor, fica igual nos quatro lados. Com dois, o primeiro é para cima e para baixo, e o segundo para os lados. Para um lado só, há `padding-top`, `padding-right`, `padding-bottom` e `padding-left`.
+Muda o espaço interior, entre o conteúdo e a borda. Com um valor, fica igual nos quatro lados. Com dois, o primeiro é para cima e para baixo, e o segundo para os lados. Com três, são em cima, dos lados e em baixo. Com quatro, a ordem é a dos ponteiros do relógio: em cima, à direita, em baixo, à esquerda. Para um lado só, há `padding-top`, `padding-right`, `padding-bottom` e `padding-left`.
 
 Exemplo:
 
@@ -387,6 +462,19 @@ Valores do tipo de linha:
 - `dashed`: tracejada.
 - `dotted`: pontilhada.
 
+### `border-color`
+
+Muda a cor da borda. Com quatro cores, cada lado tem a sua, pela ordem dos ponteiros do relógio, a começar em cima. Escreve-se depois do `border`, que também dá uma cor aos quatro lados.
+
+Exemplo:
+
+```css
+.painel {
+  border: 4px solid;
+  border-color: #f7f7f7 #6b6b6b #6b6b6b #f7f7f7;
+}
+```
+
 ### `border-radius`
 
 Arredonda os cantos da caixa.
@@ -401,7 +489,7 @@ button {
 
 ### `margin`
 
-Muda o espaço por fora, entre a caixa e as que estão à volta. Os valores funcionam como no `padding`, e há também `margin-top`, `margin-right`, `margin-bottom` e `margin-left`. Com `margin: 0 auto`, uma caixa com `max-width` fica ao centro.
+Muda a margem, o espaço por fora, entre a caixa e as que estão à volta. Os valores funcionam como no `padding`, e há também `margin-top`, `margin-right`, `margin-bottom` e `margin-left`. Com `margin: 0 auto`, uma caixa com `max-width` fica ao centro.
 
 Exemplo:
 
@@ -426,6 +514,19 @@ button:focus-visible {
 ```
 
 O `outline-offset` afasta a moldura da caixa, para não encostar ao texto.
+
+### `box-shadow`
+
+Desenha uma sombra ou uma segunda linha à volta da caixa, sem ocupar espaço. Com três zeros, uma grossura e uma cor, fica uma linha.
+
+Exemplo:
+
+```css
+a:focus-visible {
+  outline: 4px solid #ffd34d;
+  box-shadow: 0 0 0 3px #1f1d2b;
+}
+```
 
 ## A disposição
 
@@ -536,9 +637,22 @@ Exemplo:
 
 Cada cartão parte de `15rem` e cresce até a linha ficar cheia.
 
+### `float`
+
+Encosta uma imagem a um lado da caixa, com o texto a passar-lhe ao lado. Para arrumar caixas, usa-se o Flexbox ou a Grid.
+
+Exemplo:
+
+```css
+.desenho {
+  float: right;
+  margin-left: 1rem;
+}
+```
+
 ## A grelha com Grid
 
-O Flexbox organiza elementos sobretudo numa direção, numa linha ou numa coluna. O Grid permite coordenar as linhas e as colunas ao mesmo tempo.
+O Flexbox organiza elementos sobretudo numa direção, numa linha ou numa coluna. A Grid permite coordenar as linhas e as colunas ao mesmo tempo.
 
 Aplica `display: grid` no elemento que contém o grupo. Os seus filhos diretos, os elementos imediatamente dentro dele, passam a ocupar as células da grelha.
 
@@ -583,6 +697,25 @@ Outros valores para `grid-template-columns`:
 | `1fr 2fr` | Duas colunas; a segunda recebe o dobro do espaço da primeira |
 | `200px 1fr` | A primeira tem 200 píxeis; a segunda recebe o espaço que sobra |
 | `repeat(3, 1fr)` | Três colunas iguais; repete `1fr` três vezes |
+
+### `repeat`, `auto-fill` e `minmax`
+
+Servem para o browser escolher quantas colunas há, conforme o espaço.
+
+Exemplo:
+
+```css
+.grelha {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+```
+
+- `minmax(15rem, 1fr)`: uma coluna com `15rem`, no mínimo, que cresce para repartir o espaço que sobra.
+- `auto-fill`: em vez de um número, repete a coluna tantas vezes quantas couberem.
+
+Um telemóvel fica com uma coluna e um ecrã largo com várias, sem mais nenhuma regra.
 
 ### `grid-template-rows`
 
@@ -643,7 +776,7 @@ O `1` indica o primeiro limite e o `-1` indica o último.
 
 ### `justify-items` e `align-items`
 
-No Grid, `justify-items` alinha cada elemento na horizontal dentro da sua célula. O `align-items` faz o mesmo na vertical.
+Na Grid, `justify-items` alinha cada elemento na horizontal dentro da sua célula. O `align-items` faz o mesmo na vertical.
 
 Exemplo:
 
@@ -667,6 +800,29 @@ Valores para as duas propriedades:
 - `end`: no fim, à direita ou em baixo.
 - `stretch`: estica a caixa para preencher a célula, quando não tem uma dimensão fixa nessa direção.
 
+## As media queries
+
+### `@media (min-width: ...)`
+
+As regras lá dentro só valem quando a janela tem essa largura ou mais. Ficam no fim da folha de estilos.
+
+Exemplo:
+
+```css
+.partes {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .partes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+```
+
+Abaixo de `40rem`, as partes ficam umas por baixo das outras. A partir de `40rem`, ficam em duas colunas. Há duas chavetas para fechar: a da regra e a da media query.
+
 ## O posicionamento
 
 Por omissão, o browser põe cada caixa no seu lugar, pela ordem do HTML, e esse lugar empurra as seguintes. Esta arrumação chama-se **fluxo normal**.
@@ -683,7 +839,7 @@ Diz como a caixa se põe na página.
 | `fixed` | Tira a caixa do fluxo e prende-a à janela do browser, mesmo quando desces a página |
 | `sticky` | Deixa a caixa no fluxo e prende-a à janela, enquanto o elemento que a contém está à vista |
 
-Usa o Flexbox ou o Grid para arrumar a página. O `position` serve, por exemplo, para pôr uma etiqueta no canto de um cartão.
+Usa o Flexbox ou a Grid para arrumar a página. O `position` serve, por exemplo, para pôr um selo no canto de um cartão.
 
 ### `top`, `right`, `bottom` e `left`
 
@@ -709,7 +865,7 @@ A caixa desce 10 píxeis e avança 20 para a direita. O lugar dela continua rese
 
 Com `right: 20px`, ia para a esquerda. Com `bottom: 10px`, subia. A caixa deslocada pode ficar por cima de outra.
 
-### Pôr uma etiqueta num canto com `absolute`
+### Pôr um selo num canto com `absolute`
 
 A caixa com `absolute` não ocupa lugar no fluxo, e fica a uma distância exata da caixa de referência. Neste exemplo, a referência é o cartão, que tem `position: relative`.
 
@@ -717,7 +873,7 @@ No HTML:
 
 ```html
 <div class="cartao">
-  <p class="etiqueta">Novo</p>
+  <p class="selo">Novo</p>
   <p>Caderno azul de capa dura.</p>
 </div>
 ```
@@ -732,7 +888,7 @@ No CSS:
   border: 1px solid #1f1f1f;
 }
 
-.etiqueta {
+.selo {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
@@ -740,9 +896,9 @@ No CSS:
 }
 ```
 
-A etiqueta fica a `0.5rem` do topo e da direita, por dentro da borda do cartão. O `padding-top` do cartão deixa-lhe espaço, para não tapar o texto.
+O selo fica a `0.5rem` do topo e da direita, por dentro da borda do cartão. O `padding-top` do cartão deixa-lhe espaço, para não tapar o texto.
 
-Para encontrar a caixa de referência, o browser sobe na árvore a partir da etiqueta: o pai, o pai do pai, e assim por diante. A primeira caixa com um `position` diferente de `static` é a referência. Se nenhuma tiver, a referência é a primeira janela da página, a que vês antes de descer.
+Para encontrar a caixa de referência, o browser sobe na árvore a partir do selo: o pai, o pai do pai, e assim por diante. A primeira caixa com um `position` diferente de `static` é a referência. Se nenhuma tiver, a referência é a primeira janela da página, a que vês antes de descer.
 
 ### Prender à janela com `fixed`
 

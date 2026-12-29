@@ -159,7 +159,7 @@ Exemplo:
 
 Atributos:
 
-- `href`: o endereço para onde a ligação leva. Pode ser um caminho relativo, como `contactos.html`, ou um endereço completo, como `https://www.example.com`.
+- `href`: o endereço para onde a ligação leva. Pode ser um caminho relativo, como `contactos.html`, ou um endereço completo, como `https://www.example.com`. Com um cardinal, como `#precos`, salta para o elemento da mesma página que tem `id="precos"`.
 - `target`: onde a ligação abre. Com `target="_blank"`, abre num separador novo. Não o uses por hábito: quem lê é que decide se quer um separador novo.
 
 ### `<img>`
@@ -175,7 +175,7 @@ Exemplo:
 Atributos:
 
 - `src`: o caminho da imagem.
-- `alt`: o texto que diz o que a imagem mostra. Aparece se a imagem não carregar, e os leitores de ecrã leem-no em voz alta.
+- `alt`: o texto que diz o que a imagem mostra. Aparece se a imagem não carregar, e os leitores de ecrã leem-no em voz alta. Numa imagem que só enfeita, fica vazio, `alt=""`. Quando a imagem é a única coisa dentro de uma ligação, diz para onde ela leva.
 - `width` e `height`: a largura e a altura da imagem, em píxeis.
 
 ### `<figure>` e `<figcaption>`
@@ -191,7 +191,7 @@ Exemplo:
 </figure>
 ```
 
-A legenda vê-se por toda a gente e acrescenta contexto. O `alt` diz o que a imagem mostra, a quem não a vê. Por isso, os dois não repetem o mesmo texto.
+Toda a gente vê a legenda, que acrescenta contexto. O `alt` diz o que a imagem mostra, a quem não a vê. Por isso, os dois não repetem o mesmo texto.
 
 ### `<button>`
 
@@ -244,8 +244,10 @@ Exemplo:
 
 ```html
 <nav>
-  <a href="index.html">Início</a>
-  <a href="material.html">Material</a>
+  <ul>
+    <li><a href="index.html">Início</a></li>
+    <li><a href="material.html">Material</a></li>
+  </ul>
 </nav>
 ```
 
@@ -277,7 +279,7 @@ Exemplo:
 
 ### `<article>`
 
-Cria um conteúdo que faz sentido sozinho, como uma notícia ou o cartão de um produto.
+Cria um conteúdo que faz sentido sozinho, como o cartão de um produto.
 
 Exemplo:
 
@@ -332,7 +334,7 @@ Exemplo:
   </thead>
   <tbody>
     <tr>
-      <td>A01</td>
+      <th scope="row">A01</th>
       <td>Caderno</td>
       <td>6</td>
     </tr>
@@ -374,7 +376,7 @@ Exemplo:
 ```html
 <tbody>
   <tr>
-    <td>A01</td>
+    <th scope="row">A01</th>
     <td>Caderno</td>
   </tr>
 </tbody>
@@ -388,7 +390,7 @@ Exemplo:
 
 ```html
 <tr>
-  <td>A01</td>
+  <th scope="row">A01</th>
   <td>Caderno</td>
 </tr>
 ```

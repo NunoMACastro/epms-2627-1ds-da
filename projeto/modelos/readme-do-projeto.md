@@ -8,32 +8,32 @@ Para quem é o site, que problema resolve e para que serve: {{contexto}}
 
 {{execucao}}
 
-- Tecnologias usadas e organização dos ficheiros: {{recursos}}
+- O que está em cada ficheiro e em cada pasta: {{recursos}}
 
 ## Funcionalidades
 
 {{requisitos}}
 
 - Onde está o plano do site: {{planeamento}}
-- Semântica, arrumação e acessibilidade: {{qualidade_interface}}
+- O que fizeste para toda a gente o conseguir usar: {{qualidade_interface}}
 - O que o JavaScript faz na página: {{javascript}}
 
-## Testes realizados
+## Testes
 
 {{testes}}
 
-- Erros corrigidos com as ferramentas do programador: {{depuracao}}
+- Erros que encontraste, e como os corrigiste: {{depuracao}}
 
 ## Git e publicação
 
-- Como guardaste as versões e qual é a versão entregue: {{historico_git}}
-- Endereço e estado real da publicação: {{publicacao}}
+- Como guardaste as versões, e qual é a que entregas: {{historico_git}}
+- O endereço do site na Internet, se já estiver publicado: {{publicacao}}
 
-## Limitações e continuidade
+## O que ainda falta
 
 {{estado_entrega}}
 
-- O que mostraste saber fazer e o que fica para depois: {{o_que_levas}}
+- O que aprendeste a fazer com este site, e o que fica para depois: {{o_que_levas}}
 
 ## Imagens e tipos de letra de outros
 
