@@ -1,24 +1,22 @@
 ![Cabeçalho](../../../imagens/cabecalho.png)
 
-# A equipa de criaturas: código de partida dos formulários
+# A tier list com formulário: código de partida
 
 Material de apoio ao [laboratório de formulários, validação e módulos](../08-formularios-validacao-e-modulos-laboratorio.md).
 
-Esta pasta tem a página da equipa de criaturas, como ficou no fim do laboratório de listas e eventos. Tem uma linha a mais, por cima da lista: a soma dos níveis das criaturas à vista. O formulário para capturar criaturas acrescentas tu, nas fases 1 a 8 do laboratório. Não copies estes ficheiros para o teu site.
+Esta pasta tem a tier list completa, como ficou no fim do [laboratório 07](../07-listas-e-eventos-laboratorio.md), com o total dos votos por cima do quadro. O formulário escreves tu, nas fases 1 a 8.
 
 ## O que está nesta pasta
 
-- [`index.html`](index.html): a página, com o campo de pesquisa, o total dos níveis, a lista da equipa e a mensagem da lista vazia.
-- [`estilos.css`](estilos.css): a folha de estilos, com as regras do formulário, dos campos com erro e das mensagens de erro, que vais usar.
-- [`equipa.js`](equipa.js): o script da equipa, do laboratório de listas e eventos, com o total dos níveis e a silhueta para as criaturas sem retrato.
-- [`imagens`](imagens): os retratos das quatro criaturas, a silhueta das criaturas por descobrir, os emblemas dos tipos e a sombra da casa vazia.
+- [`index.html`](index.html): a página, com a pesquisa, o total dos votos e as cinco linhas do quadro.
+- [`quadro.js`](quadro.js): o script do laboratório 07, com a soma dos votos. Uma coisa sem desenho fica com um ponto de interrogação.
+- [`estilos.css`](estilos.css): a folha de estilos, já com as regras do formulário e das mensagens de erro.
+- [`imagens`](imagens): o fundo de pedra, os desenhos das sete coisas e o ponto de interrogação, todos nossos.
 
 ## Como copiar os ficheiros
 
-Cria uma pasta `captura-de-criaturas` ao lado da pasta do teu site, e não dentro dela. Se tens o repositório da disciplina no computador, copia para lá os três ficheiros e a pasta `imagens` desta pasta, `01-frontend/laboratorios/08-formularios-validacao-e-modulos-laboratorio`.
+Descarrega o ZIP da disciplina, como no [laboratório 01](../01-web-e-planeamento-laboratorio.md#preparar-o-projeto). Copia esta pasta para o lado da pasta do teu site, com o nome `tier-list-com-formulario`.
 
-Se estás a ler isto no GitHub, abre cada um dos três ficheiros. Por cima do conteúdo, ao lado do botão Raw, carrega no ícone Download raw file, que quer dizer "descarregar o ficheiro tal como está". Guarda os três na pasta `captura-de-criaturas`, com os nomes que têm: `index.html`, `estilos.css` e `equipa.js`.
-
-Depois, dentro da `captura-de-criaturas`, cria a pasta `imagens`. Abre a pasta `imagens` desta pasta e descarrega para a tua, da mesma maneira, os sete ficheiros. São os retratos `faiscao.svg`, `gotinha.svg`, `brasinha.svg` e `rebento.svg`, o `por-descobrir.svg`, o `emblemas.svg` e o `espaco-vazio.svg`.
+A página é feita por fãs. Não é um produto oficial do Minecraft, nem foi aprovada pela Mojang ou pela Microsoft, nem está ligada a elas.
 
 ![Rodapé](../../../imagens/rodape.png)

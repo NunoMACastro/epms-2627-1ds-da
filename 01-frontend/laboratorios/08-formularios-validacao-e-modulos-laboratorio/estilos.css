@@ -1,289 +1,253 @@
-/* estilos.css: a folha de estilos da página da equipa do Clube das Criaturas.
-   A página é uma caderneta de cromos, e cada criatura é um cromo colado nela.
-   A classe "escondido" já vem no HTML, na mensagem da lista vazia, e o
-   JavaScript tira-a e põe-a. O atributo aria-invalid é o JavaScript que o põe. */
+/* estilos.css: a folha de estilos da tier list completa.
+   A classe "escondido" só faz efeito quando o JavaScript a põe ou tira num
+   elemento, as cores dos tipos quando ele escreve o data-tipo num cartão, e a
+   borda de erro quando ele põe o aria-invalid num campo. */
 
-/* As cores da caderneta, cada uma com um nome. */
+/* As cores da página: as dos tiers são as que se usam em todas as tier lists. */
 :root {
-  --cor-caderneta: #fbefc5;
-  --cor-pontinhos: #f0dc9a;
-  --cor-tinta: #1d1b3a;
-  --cor-cromo: #ffffff;
-  --cor-contorno: #c9a94f;
-  --cor-faixa: #2b4c9b;
-  --cor-janela: #e6ebf5;
-  --cor-erro: #b00020;
+  --cor-texto: #ffffff;
+  --cor-pedra: #3b3d4d;
+  --cor-escura: #14151d;
+  --cor-caixa: #262836;
+  --cor-painel: #c9c9c9;
+  --cor-foco: #ffe066;
+  --cor-erro: #ffb3b3;
 }
 
-/* A largura de cada caixa inclui o espaço interior e a borda. */
 * {
   box-sizing: border-box;
 }
 
-/* O corpo da página: a página amarelo-clara da caderneta e a letra do texto.
-   O radial-gradient desenha um pontinho, como os da impressão, e o
-   background-size repete-o de 14 em 14 píxeis. */
+/* O corpo da página: a letra, as cores e a pedra, que se repete no fundo. */
 body {
   margin: 0;
-  padding: 1.5rem 1rem 3rem;
-  font-family: "Trebuchet MS", system-ui, sans-serif;
-  font-size: 1.0625rem;
+  font-family: Verdana, "DejaVu Sans", sans-serif;
   line-height: 1.5;
-  color: var(--cor-tinta);
-  background-color: var(--cor-caderneta);
-  background-image: radial-gradient(var(--cor-pontinhos) 1.5px, transparent 1.5px);
-  background-size: 14px 14px;
+  color: var(--cor-texto);
+  background-color: var(--cor-pedra);
+  background-image: url("imagens/pedra.svg");
+  overflow-wrap: anywhere;
 }
 
-/* O conteúdo ao centro, sem passar de uma largura confortável. */
 main {
   max-width: 60rem;
   margin: 0 auto;
+  padding: 1rem;
 }
 
-/* O título, como a etiqueta impressa de uma página da caderneta:
-   letras brancas numa tira escura. O transform: rotate inclina-a um pouco. */
 h1 {
-  display: inline-block;
-  margin: 0 0 1.5rem;
-  padding: 0.25rem 0.75rem;
-  font-family: "Arial Black", Arial, sans-serif;
+  margin-bottom: 0.5rem;
   font-size: 2rem;
   line-height: 1.15;
-  color: var(--cor-cromo);
-  background-color: var(--cor-tinta);
-  transform: rotate(-1.5deg);
 }
 
-/* Os botões: pequenos e escuros, com a letra da cor da página. O border-radius de
-   999px arredonda as pontas por completo. Sem o font: inherit, o browser
-   dava-lhes uma letra mais pequena do que a do texto. */
-button {
-  padding: 0.4rem 1rem;
-  border: 2px solid var(--cor-tinta);
-  border-radius: 999px;
-  font: inherit;
-  font-weight: bold;
-  color: var(--cor-caderneta);
-  background-color: var(--cor-tinta);
-  cursor: pointer;
-}
-
-/* O foco do teclado bem visível, nos botões, no campo e na lista do tipo. */
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--cor-tinta);
-  outline-offset: 3px;
-}
-
-/* O campo de pesquisa: o rótulo por cima e o campo com a letra da página. */
-.pesquisa label {
+/* Cada rótulo por cima do seu campo, na pesquisa e no formulário. */
+label {
   display: block;
+  margin-bottom: 0.25rem;
   font-weight: bold;
 }
 
-.pesquisa input {
+/* Os campos são escuros e parecem fundos. */
+input,
+select {
   width: 100%;
-  max-width: 20rem;
+  max-width: 22rem;
   padding: 0.5rem;
-  border: 3px solid var(--cor-tinta);
-  border-radius: 0.4rem;
+  border: 4px solid;
+  border-color: #0c0b12 #8d8fa3 #8d8fa3 #0c0b12;
   font: inherit;
-  background-color: var(--cor-cromo);
+  color: var(--cor-texto);
+  background-color: var(--cor-escura);
 }
 
-/* A equipa: os cromos lado a lado, nas casas da página, com tantas colunas
-   quantas couberem, cada uma com pelo menos 12rem, sem as bolinhas nem o recuo da lista. */
-.cartoes {
+/* O quadro: uma linha por tier, com a letra de um lado e os cartões do outro. */
+.quadro {
+  border: 4px solid var(--cor-escura);
+}
+
+.linha {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 1.25rem;
-  padding: 0;
+  grid-template-columns: 6rem 1fr;
+  min-height: 5rem;
+  background-color: var(--cor-caixa);
+}
+
+.linha + .linha {
+  border-top: 4px solid var(--cor-escura);
+}
+
+/* A letra do tier, ao centro do quadrado da cor dele. */
+.linha h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 3rem;
+  color: var(--cor-escura);
+}
+
+.tier-s h2 {
+  background-color: #ff6b6b;
+}
+
+.tier-a h2 {
+  background-color: #ffa94d;
+}
+
+.tier-b h2 {
+  background-color: #ffe066;
+}
+
+.tier-c h2 {
+  background-color: #8ce99a;
+}
+
+.tier-d h2 {
+  background-color: #74c0fc;
+}
+
+/* A lista de cada tier: os cartões lado a lado, que passam à linha seguinte
+   quando não cabem. */
+.linha ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem;
   list-style: none;
 }
 
-/* Cada cartão é um cromo: uma borda branca e grossa, como a orla de um cromo.
-   O box-shadow desenha um contorno fino e uma sombra dura por baixo. */
-.cartoes li {
-  padding: 0 1rem 1rem;
-  border: 0.6rem solid var(--cor-cromo);
-  border-radius: 0.4rem;
-  background-color: var(--cor-cromo);
-  box-shadow: 0 0 0 1px var(--cor-contorno), 0 3px 0 var(--cor-contorno);
-  position: relative;
-}
-
-/* Os cromos colados à mão: o transform: rotate inclina os ímpares para um lado
-   e os pares para o outro. */
-.cartoes li:nth-child(odd) {
-  transform: rotate(-1deg);
-}
-
-.cartoes li:nth-child(even) {
-  transform: rotate(1.2deg);
-}
-
-/* O nome da criatura numa faixa da cor do tipo. A margem negativa dos lados estica
-   a faixa até às bordas do cromo. */
-.cartoes h2 {
-  margin: 0 -1rem 0.75rem;
-  padding: 0.5rem 1rem;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: 1.25rem;
-  color: var(--cor-cromo);
-  background-color: var(--cor-faixa);
-}
-
-/* O retrato, numa janela da cor clara do tipo, de uma borda à outra do cromo.
-   O brilho branco do meio é um radial-gradient por cima da cor. */
-.cartoes img {
-  display: block;
-  width: calc(100% + 2rem);
-  height: auto;
-  margin: 0 -1rem;
-  border-radius: 0.2rem 0.2rem 0 0;
-  background-color: var(--cor-janela);
-  background-image: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.8), transparent 60%);
-}
-
-/* O emblema do tipo, no canto de cima do retrato. Os quatro emblemas estão
-   lado a lado no emblemas.svg, e o background-position mostra o de cada tipo. */
-.cartoes [data-tipo]::before {
-  content: "";
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  background-image: url("imagens/emblemas.svg");
-  background-size: 400% 100%;
-}
-
-/* Cada tipo tem a sua cor de faixa, a cor clara da janela e o seu emblema.
-   Sem o atributo data-tipo, o cromo fica com a faixa azul e sem emblema. */
-.cartoes [data-tipo="elétrico"] {
-  --cor-faixa: #4b2a8c;
-  --cor-janela: #fff1b8;
-}
-
-.cartoes [data-tipo="elétrico"]::before {
-  background-position: 0% 0;
-}
-
-.cartoes [data-tipo="água"] {
-  --cor-faixa: #1f5fbf;
-  --cor-janela: #d9ebff;
-}
-
-.cartoes [data-tipo="água"]::before {
-  background-position: 33.333% 0;
-}
-
-.cartoes [data-tipo="fogo"] {
-  --cor-faixa: #c2341a;
-  --cor-janela: #ffe0cc;
-}
-
-.cartoes [data-tipo="fogo"]::before {
-  background-position: 66.667% 0;
-}
-
-.cartoes [data-tipo="planta"] {
-  --cor-faixa: #2c7a30;
-  --cor-janela: #dcf1cf;
-}
-
-.cartoes [data-tipo="planta"]::before {
-  background-position: 100% 0;
-}
-
-/* A casa vazia da caderneta, a seguir ao último cromo, à espera do próximo:
-   o tracejado e a sombra de uma criatura por descobrir. Com a lista vazia,
-   a casa não aparece, porque a mensagem da lista vazia já é uma casa vazia. */
-.cartoes::after {
-  content: "";
-  min-height: 20rem;
-  border: 3px dashed var(--cor-tinta);
-  border-radius: 0.4rem;
-  background: url("imagens/espaco-vazio.svg") center / 60% no-repeat;
-  opacity: 0.5;
-  transform: rotate(-0.8deg);
-}
-
-.cartoes:empty::after {
-  display: none;
-}
-
-/* Os dados da criatura, com espaço até ao botão. */
-.cartoes p {
-  margin: 0 0 1rem;
-}
-
-/* Um elemento com esta classe não aparece na página.
-   O JavaScript tira-a da mensagem quando não há criaturas para mostrar. */
-.escondido {
-  display: none;
-}
-
-/* A mensagem da lista vazia é a casa vazia da caderneta, com o tracejado
-   onde se cola o cromo. */
-#equipa-vazia {
-  max-width: 16rem;
-  padding: 2rem 1rem;
-  border: 3px dashed var(--cor-tinta);
-  border-radius: 0.4rem;
-  font-weight: bold;
+/* Cada cartão: um painel com luz em cima e à esquerda e sombra em baixo e à
+   direita. */
+.linha li {
+  width: 9rem;
+  border: 4px solid;
+  border-color: #f7f7f7 #6b6b6b #6b6b6b #f7f7f7;
   text-align: center;
+  color: #1f1d2b;
+  background-color: var(--cor-painel);
 }
 
-/* O total dos níveis, a negrito, por cima dos cromos. */
-#total {
-  font-weight: bold;
-}
-
-/* O formulário da captura é um cupão destacável da caderneta:
-   papel branco com o tracejado à volta. */
-.captura {
-  max-width: 26rem;
-  margin-top: 2rem;
-  padding: 0 1.25rem 1.25rem;
-  border: 3px dashed var(--cor-tinta);
-  background-color: var(--cor-cromo);
-}
-
-.captura h2 {
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: 1.25rem;
-}
-
-/* Cada rótulo por cima do seu campo. */
-.captura label {
+.linha img {
   display: block;
+  width: 3rem;
+  height: 3rem;
+  margin: 0.25rem auto;
+}
+
+/* O nome da coisa, numa faixa. É cinzenta até o cartão ter um data-tipo. */
+.linha h3 {
+  margin: 0;
+  padding: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  background-color: #a9a9a9;
+}
+
+/* As cores dos tipos: o quadro.js escreve o data-tipo em cada cartão. */
+.linha [data-tipo="bloco"] h3 {
+  background-color: #e3b27a;
+}
+
+.linha [data-tipo="ferramenta"] h3 {
+  background-color: #8fc7f0;
+}
+
+.linha [data-tipo="comida"] h3 {
+  background-color: #9ade8f;
+}
+
+.linha [data-tipo="combate"] h3 {
+  background-color: #f59a9a;
+}
+
+/* A cor do que entra pelo formulário. */
+.linha [data-tipo="novidade"] h3 {
+  background-color: #ffe066;
+}
+
+.linha li p {
+  margin: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+button {
+  margin: 0 0 0.4rem;
+  padding: 0.2rem 0.75rem;
+  border: 4px solid;
+  border-color: #8d8fa3 #0c0b12 #0c0b12 #8d8fa3;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #484a5c;
+  cursor: pointer;
+}
+
+/* O foco do teclado bem visível: uma moldura amarela com uma linha escura. */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 4px solid var(--cor-foco);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cor-escura);
+}
+
+/* O formulário, numa caixa como as do quadro. */
+.falta {
+  margin-top: 1.5rem;
+  padding: 0 1.25rem 1.25rem;
+  border: 4px solid var(--cor-escura);
+  background-color: var(--cor-caixa);
+}
+
+.falta button {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+}
+
+output {
+  display: block;
+  margin-top: 1rem;
   font-weight: bold;
 }
 
-.captura input,
-.captura select {
-  width: 100%;
-  max-width: 20rem;
-  padding: 0.5rem;
-  border: 2px solid var(--cor-tinta);
-  border-radius: 0.4rem;
-  font: inherit;
-  background-color: var(--cor-cromo);
+/* Um campo com erro fica com a borda vermelha clara, que se vê no fundo
+   escuro. O seletor de atributo escolhe só os campos com aria-invalid="true". */
+.falta [aria-invalid="true"] {
+  border-color: #ff6b6b;
 }
 
-/* Um campo com erro fica com a borda vermelha. O seletor de atributo
-   escolhe só os campos marcados com aria-invalid="true". */
-.captura [aria-invalid="true"] {
-  border-color: var(--cor-erro);
-}
-
-/* A mensagem de erro, por baixo do campo, afastada da moldura do foco.
-   A mensagem diz, por palavras, o que está mal, e a informação não depende só da cor. */
+/* A mensagem de erro, por baixo do campo. Diz por palavras o que está mal, e
+   por isso a informação não depende só da cor. */
 .erro {
   display: block;
   margin-top: 0.5rem;
   color: var(--cor-erro);
+}
+
+/* Um elemento com esta classe não aparece na página. */
+.escondido {
+  display: none;
+}
+
+footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+
+/* No ecrã estreito, a coluna das letras fica mais estreita. */
+@media (max-width: 30rem) {
+  .linha {
+    grid-template-columns: 3rem 1fr;
+  }
+
+  .linha h2 {
+    font-size: 2rem;
+  }
 }
