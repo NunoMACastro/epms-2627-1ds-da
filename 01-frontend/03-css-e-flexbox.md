@@ -786,7 +786,11 @@ header {
 }
 ```
 
-O `sticky` não tira a caixa do fluxo: o lugar dela continua reservado. Precisa de um limite, como o `top: 0`, e sem ele não faz nada. Só fica preso enquanto o elemento que a contém está à vista. O cabeçalho está dentro do `body`, e por isso fica preso até ao fim da página.
+O `sticky` não tira a caixa do fluxo: o lugar dela continua reservado. Precisa de um limite: o `top: 0` prende-a ao topo da janela, e o `bottom: 0` ao fundo. Sem limite, não faz nada. Só fica preso enquanto o elemento que a contém está à vista. O cabeçalho está dentro do `body`, e por isso fica preso até ao fim da página.
+
+Se a página tiver uma ligação "Voltar ao topo", põe o `id` do destino no `body`, e não no cabeçalho. Um cabeçalho preso já está à vista, e o browser não sobe a página para o mostrar.
+
+Uma caixa presa tapa o que passa por trás dela, também uma ligação que tem o foco. Prende só caixas baixas, e testa a página com a tecla Tab.
 
 Com `position: fixed`, a caixa sai do fluxo e fica presa à janela do browser, sempre no mesmo sítio, mesmo quando desces. Serve, por exemplo, para uma ligação "Voltar ao topo" no canto de baixo:
 
@@ -810,14 +814,21 @@ Os cinco valores do `position`, lado a lado:
 | `fixed` | Não | Da janela do browser |
 | `sticky` | Sim, com o lugar reservado | Da janela, enquanto o elemento que a contém está à vista |
 
-<details>
-<summary>Para ires mais longe: o z-index</summary>
+### O z-index decide que caixa fica à frente
 
 Quando duas caixas com um `position` diferente de `static` se sobrepõem, a que vem depois no HTML fica à frente. Imagina o Sobrevive à Noite com os cartões em `position: relative` e o cabeçalho em `sticky`. Quando desces, os cartões passam por cima do cabeçalho, porque vêm depois dele.
 
-O `z-index` muda isso. Entre caixas com `position` diferente de `static`, a do número maior fica à frente. Com `z-index: 1` no cabeçalho, ele fica à frente dos cartões, que não têm `z-index`.
+O `z-index` muda isso. Entre caixas com `position` diferente de `static`, a do número maior fica à frente. Com `z-index: 1`, o cabeçalho fica à frente dos cartões, que não têm `z-index`:
 
-</details>
+```css
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+```
+
+O erro típico é pôr o `z-index` num cabeçalho sem `position`: aí, não muda nada.
 
 ## Parte 8: Estados e acessibilidade
 

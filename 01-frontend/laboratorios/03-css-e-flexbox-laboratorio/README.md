@@ -14,6 +14,6 @@ Esta pasta tem os ficheiros da tier list da primeira noite, o exemplo do laborat
 | [`cama.svg`](cama.svg), [`tocha.svg`](tocha.svg), [`picareta.svg`](picareta.svg), [`pao.svg`](pao.svg), [`escudo.svg`](escudo.svg) e [`espada.svg`](espada.svg) | Os desenhos das seis coisas, para os cartões | Na pasta `imagens`, na fase 9 |
 | [`pedra.svg`](pedra.svg) | Um quadrado de pedra, que o CSS repete até encher o fundo da página | Na pasta `imagens`, na fase 12 |
 
-Se tens o repositório da disciplina no computador, os ficheiros estão nesta pasta, `01-frontend/laboratorios/03-css-e-flexbox-laboratorio`. Se estás a ler isto no GitHub, abre cada ficheiro. Por cima do conteúdo, carrega no ícone Download raw file, que quer dizer "descarregar o ficheiro tal como está". Guarda-os com os nomes que têm.
+Descarrega o ZIP da disciplina, como no [laboratório 01](../01-web-e-planeamento-laboratorio.md#preparar-o-projeto). Os ficheiros estão nesta pasta, `01-frontend/laboratorios/03-css-e-flexbox-laboratorio`. Copia-os com os nomes que têm.
 
 ![Rodapé](../../../imagens/rodape.png)

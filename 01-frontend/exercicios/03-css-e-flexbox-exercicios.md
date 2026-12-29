@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: CSS e Flexbox
 
-Nesta ficha, dás aspeto às páginas de um canal de clips, com uma folha de estilos tua. Os exercícios 1 a 22 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-sem-css](../../exemplos/frontend/falhei-outra-vez-sem-css/README.md), fora do teu site, e põe as respostas escritas num `respostas.md` lá dentro. Para rever: o [guia do tema](../03-css-e-flexbox.md) e o [laboratório](../laboratorios/03-css-e-flexbox-laboratorio.md).
+Nesta ficha, dás aspeto às páginas de um canal de clips, com uma folha de estilos tua. Os exercícios 1 a 27 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-sem-css](../../exemplos/frontend/falhei-outra-vez-sem-css/README.md), fora do teu site, e põe as respostas escritas num `respostas.md` lá dentro. Para rever: o [guia do tema](../03-css-e-flexbox.md) e o [laboratório](../laboratorios/03-css-e-flexbox-laboratorio.md).
 
 ## O cenário
 
@@ -16,6 +16,7 @@ As cores do canal são estas:
 | Tinta | `#20263a` | O texto e o cabeçalho |
 | Amarelo | `#ffe27a` | Os avisos e o foco no cabeçalho |
 | Vermelho | `#c81f2d` | Os selos |
+| Vermelho-escuro | `#9c1420` | As ligações do texto |
 
 ## As regras e os seletores
 
@@ -41,7 +42,7 @@ footer {
 }
 ```
 
-Rever: [Uma regra de CSS: seletor, propriedade e valor](../03-css-e-flexbox.md#uma-regra-de-css-seletor-propriedade-e-valor).
+Rever: [Uma regra de CSS: seletor, propriedade e valor](../03-css-e-flexbox.md#uma-regra-de-css-seletor-propriedade-e-valor) e [As cores](../03-css-e-flexbox.md#as-cores).
 
 ### Exercício 2: A primeira regra
 
@@ -133,9 +134,15 @@ main {
 
 Rever: [A herança](../03-css-e-flexbox.md#a-herança), [A ordem no ficheiro: a última regra ganha](../03-css-e-flexbox.md#a-ordem-no-ficheiro-a-última-regra-ganha) e [A especificidade: o seletor mais preciso ganha](../03-css-e-flexbox.md#a-especificidade-o-seletor-mais-preciso-ganha).
 
+### Exercício 7: As ligações do texto
+
+As ligações das duas páginas ficam na cor da tinta, com duas exceções. As do cabeçalho continuam brancas, e as do conteúdo principal passam para o vermelho-escuro. No `estilos.css`, a regra de todas as ligações, com o seletor `a`, fica por baixo das outras duas.
+
+Rever: [A especificidade: o seletor mais preciso ganha](../03-css-e-flexbox.md#a-especificidade-o-seletor-mais-preciso-ganha).
+
 ## O texto e as cores com nome
 
-### Exercício 7: rem em píxeis
+### Exercício 8: rem em píxeis
 
 Responde no `respostas.md`. O título de um clip tem `font-size: 1.125rem`, o rodapé tem `font-size: 0.875rem`, e o espaço entre os clips é `gap: 1.5rem`.
 
@@ -147,7 +154,7 @@ Responde no `respostas.md`. O título de um clip tem `font-size: 1.125rem`, o ro
 
 Rever: [As unidades: px e rem](../03-css-e-flexbox.md#as-unidades-px-e-rem).
 
-### Exercício 8: A letra do canal
+### Exercício 9: A letra do canal
 
 Dá às duas páginas estas letras e estes tamanhos. Escreve os tamanhos em `rem`.
 
@@ -161,17 +168,17 @@ Dá às duas páginas estas letras e estes tamanhos. Escreve os tamanhos em `rem
 
 Rever: [O tipo de letra e o tamanho do texto](../03-css-e-flexbox.md#o-tipo-de-letra-e-o-tamanho-do-texto) e [As unidades: px e rem](../03-css-e-flexbox.md#as-unidades-px-e-rem).
 
-### Exercício 9: As cores com nome
+### Exercício 10: As cores com nome
 
-Escreve as quatro cores do canal em variáveis de CSS e usa-as no `estilos.css`. A página fica igual. Para confirmares, muda o valor da cor da tinta para `#5b1f6b`: o texto e o cabeçalho mudam ao mesmo tempo. Volta a pôr a cor que estava.
+Escreve as cinco cores do canal em variáveis de CSS e usa-as nas regras que já tens. A página fica igual. Para confirmares, muda o valor da cor da tinta para `#5b1f6b`: o texto e o cabeçalho mudam ao mesmo tempo. Volta a pôr a cor que estava.
 
-A partir daqui, usa sempre as variáveis nas regras novas.
+A partir daqui, usa sempre as variáveis nas regras novas. O branco pode ficar escrito.
 
 Rever: [As variáveis de CSS](../03-css-e-flexbox.md#as-variáveis-de-css).
 
 ## As caixas
 
-### Exercício 10: A largura de um cartaz
+### Exercício 11: A largura de um cartaz
 
 Um cartaz do canal é uma caixa com esta regra:
 
@@ -194,35 +201,43 @@ Responde no `respostas.md`.
 
 Rever: [O modelo de caixa](../03-css-e-flexbox.md#o-modelo-de-caixa) e [A largura de uma caixa e o box-sizing](../03-css-e-flexbox.md#a-largura-de-uma-caixa-e-o-box-sizing).
 
-### Exercício 11: A página que foge para o lado
+### Exercício 12: A caixa do aviso
 
-Um colega fez a página dos recordes, `recordes.html`, com a folha `recordes.css`. A página mexe para o lado em todas as larguras. Encontra no inspetor a caixa que sai, e corrige o problema com uma só regra no `recordes.css`, sem mudar as que lá estão.
+Na página dos diretos, o elemento com a classe `aviso` passa a ser uma caixa amarela. Tem uma borda de 4 píxeis, da cor da tinta, e 1rem de espaço interior. Deixa ficar as margens que o browser dá aos textos: por isso, por cima e por baixo vê-se mais do que 1rem.
 
-Põe a mesma regra no princípio do teu `estilos.css`, porque as caixas dos exercícios seguintes também vão precisar dela.
+Rever: [O modelo de caixa](../03-css-e-flexbox.md#o-modelo-de-caixa) e [Fundos, bordas e cantos redondos](../03-css-e-flexbox.md#fundos-bordas-e-cantos-redondos).
+
+### Exercício 13: A página que foge para o lado
+
+Um colega fez a página dos recordes, `recordes.html`, com a folha `recordes.css`. A página mexe para o lado em todas as larguras. Encontra no inspetor a caixa que sai, e corrige o problema no `recordes.css` com uma só regra, que sirva para todas as caixas da página. As regras que lá estão não mudam.
 
 Rever: [A largura de uma caixa e o box-sizing](../03-css-e-flexbox.md#a-largura-de-uma-caixa-e-o-box-sizing).
 
-### Exercício 12: O conteúdo e o aviso
+### Exercício 14: A largura do conteúdo e a do aviso
 
 **a)** Nas duas páginas, o conteúdo principal fica ao centro e não passa de 70rem de largura. Tem 1.5rem de espaço interior, em cima e em baixo, e 1.25rem dos lados.
 
-**b)** Na página dos diretos, o elemento com a classe `aviso` passa a ser uma caixa amarela:
+**b)** O aviso não passa de 30rem de largura, e fica com os cantos um pouco redondos.
 
-- uma borda de 4 píxeis, da cor da tinta, com os cantos um pouco redondos;
-- 1rem de espaço interior, sem contar com as margens que o browser dá aos textos;
-- 30rem de largura, no máximo.
+Nos 70rem e nos 30rem já entram o espaço interior e a borda. Põe o browser no ecrã todo, com as ferramentas encostadas em baixo, e passa o rato pelo `main` no Elements. A caixa dele tem 1120 píxeis de largura, e a do aviso tem 480. Uma só regra, no princípio do `estilos.css`, trata dessa conta em todas as caixas, também nas dos exercícios seguintes.
 
 Rever: [O modelo de caixa](../03-css-e-flexbox.md#o-modelo-de-caixa), [A largura de uma caixa e o box-sizing](../03-css-e-flexbox.md#a-largura-de-uma-caixa-e-o-box-sizing) e [Fundos, bordas e cantos redondos](../03-css-e-flexbox.md#fundos-bordas-e-cantos-redondos).
 
 ## O Flexbox
 
-### Exercício 13: O menu numa linha
+### Exercício 15: O menu numa linha
 
-Nas duas páginas, as ligações do menu ficam lado a lado, com 1.25rem de espaço entre elas, sem bolinhas nem recuo.
+Nas duas páginas, as ligações do menu ficam lado a lado, com 1.25rem de espaço entre elas. A lista não tem bolinhas, recuo nem margem.
 
 Rever: [O Flexbox põe os filhos lado a lado](../03-css-e-flexbox.md#o-flexbox-põe-os-filhos-lado-a-lado).
 
-### Exercício 14: O cabeçalho e o rodapé
+### Exercício 16: O rodapé ao centro
+
+No rodapé das duas páginas, o texto e a ligação ficam juntos, ao centro, na mesma linha. Há 1.5rem entre os dois, e estão alinhados pelo meio da altura.
+
+Rever: [O espaço entre os itens e o alinhamento](../03-css-e-flexbox.md#o-espaço-entre-os-itens-e-o-alinhamento).
+
+### Exercício 17: O cabeçalho
 
 Arruma o cabeçalho das duas páginas assim:
 
@@ -230,9 +245,7 @@ Arruma o cabeçalho das duas páginas assim:
 - 1rem de espaço interior, em cima e em baixo, e 1.25rem dos lados;
 - nenhum espaço entre o cabeçalho e os lados da janela.
 
-O rodapé arruma-se da mesma forma: o texto à esquerda e a ligação à direita, com o mesmo `padding`. A margem que o browser dá ao parágrafo fica como está.
-
-Num comentário por cima da regra do cabeçalho, escreve o contraste que o browser mede entre o branco das ligações e o fundo.
+O rodapé ganha também 1.25rem de espaço interior, só dos lados. Num comentário por cima da regra `header`, escreve o contraste que o browser mede entre o branco das ligações e o fundo.
 
 Rever: [O espaço entre os itens e o alinhamento](../03-css-e-flexbox.md#o-espaço-entre-os-itens-e-o-alinhamento), [O browser já tem estilos](../03-css-e-flexbox.md#o-browser-já-tem-estilos) e [O contraste entre o texto e o fundo](../03-css-e-flexbox.md#o-contraste-entre-o-texto-e-o-fundo).
 
@@ -243,9 +256,9 @@ Para o espaço à volta do cabeçalho, procura no separador Styles que elemento 
 
 </details>
 
-### Exercício 15: A parede dos clips
+### Exercício 18: A parede dos clips
 
-Os clips ficam lado a lado e passam à linha seguinte quando não cabem. Cada um parte de 20rem, a largura das miniaturas, e cresce até encher a linha. Entre eles há 1rem.
+Os clips ficam lado a lado e passam à linha seguinte quando não cabem. Cada um parte de 20rem, a largura das miniaturas, e cresce até encher a linha. Entre eles há 1rem. As miniaturas não crescem, e sobra espaço à direita delas.
 
 | Janela | Clips por linha |
 | --- | --- |
@@ -254,9 +267,9 @@ Os clips ficam lado a lado e passam à linha seguinte quando não cabem. Cada um
 
 Rever: [Os itens que passam à linha seguinte e crescem](../03-css-e-flexbox.md#os-itens-que-passam-à-linha-seguinte-e-crescem).
 
-### Exercício 16: Os próximos diretos
+### Exercício 19: Os próximos diretos
 
-Na página dos diretos, cada direto passa a ser um cartão branco. Tem uma borda da cor da tinta e espaço interior. A lista fica sem bolinhas nem recuo.
+Na página dos diretos, cada direto passa a ser um cartão branco. Tem uma borda da cor da tinta e espaço interior. O título dele leva a letra dos `h1`, sem negrito, com 24 píxeis, escritos em `rem`. A lista fica sem bolinhas nem recuo, com 1rem entre os cartões.
 
 - Numa janela larga, com o browser no ecrã todo, os três cartões ficam na mesma linha, com o mesmo tamanho.
 - Na janela mais estreita que o browser deixar, ficam um por baixo do outro, cada um com a largura toda.
@@ -264,7 +277,7 @@ Na página dos diretos, cada direto passa a ser um cartão branco. Tem uma borda
 
 A largura de partida escolhes tu. Num comentário, escreve qual é e a conta que mostra que ela serve nas duas janelas.
 
-Rever: [Os itens que passam à linha seguinte e crescem](../03-css-e-flexbox.md#os-itens-que-passam-à-linha-seguinte-e-crescem) e [Fundos, bordas e cantos redondos](../03-css-e-flexbox.md#fundos-bordas-e-cantos-redondos).
+Rever: [Os itens que passam à linha seguinte e crescem](../03-css-e-flexbox.md#os-itens-que-passam-à-linha-seguinte-e-crescem), [Fundos, bordas e cantos redondos](../03-css-e-flexbox.md#fundos-bordas-e-cantos-redondos) e [O tipo de letra e o tamanho do texto](../03-css-e-flexbox.md#o-tipo-de-letra-e-o-tamanho-do-texto).
 
 <details>
 <summary>Pista</summary>
@@ -275,7 +288,7 @@ A janela mais estreita tem perto de 500 píxeis. Experimenta valores no separado
 
 ## O position
 
-### Exercício 17: Que position para cada caso
+### Exercício 20: Que position para cada caso
 
 Para cada caso, diz no `respostas.md` que valor do `position` usavas e a partir de onde contam as distâncias:
 
@@ -289,21 +302,27 @@ Para cada caso, diz no `respostas.md` que valor do `position` usavas e a partir 
 
 **e)** Na alínea c), o título leva `top: 5px` ou `bottom: 5px`? Porquê?
 
-Rever: [O fluxo normal e o position relative](../03-css-e-flexbox.md#o-fluxo-normal-e-o-position-relative) e [O position sticky e o fixed prendem uma caixa à janela](../03-css-e-flexbox.md#o-position-sticky-e-o-fixed-prendem-uma-caixa-à-janela).
+Rever: [Parte 7: Tirar uma caixa do sítio com o position](../03-css-e-flexbox.md#parte-7-tirar-uma-caixa-do-sítio-com-o-position).
 
-### Exercício 18: O selo do clip novo
+### Exercício 21: O rodapé preso
 
-O clip do telemóvel saiu hoje. No `index.html`, acrescenta esta linha logo a seguir ao `<li>` dele:
+Enquanto a página dos clips não chega ao fim, o rodapé fica preso ao fundo da janela, com a ligação "Voltar ao topo" à vista. No fim da página, está no lugar dele e não tapa nada. Dá-lhe também o fundo das páginas, para o texto não se misturar com o que passa por trás.
+
+Rever: [O position sticky e o fixed prendem uma caixa à janela](../03-css-e-flexbox.md#o-position-sticky-e-o-fixed-prendem-uma-caixa-à-janela).
+
+### Exercício 22: O selo do clip novo
+
+O clip do telemóvel saiu hoje. No `index.html`, acrescenta esta linha dentro do `<li>` dele, antes da imagem:
 
 ```html
 <strong class="novo">Novo</strong>
 ```
 
-O selo fica por cima da miniatura, no canto de cima, à esquerda, a 0.5rem de cada lado. Tem o fundo vermelho, o texto branco e um pouco de espaço interior.
+O selo fica por cima da miniatura, no canto de cima, à esquerda, a 0.5rem do topo e da esquerda dela. Tem o fundo vermelho, o texto branco e um pouco de espaço interior.
 
 Rever: [O position absolute e a caixa de referência](../03-css-e-flexbox.md#o-position-absolute-e-a-caixa-de-referência).
 
-### Exercício 19: O direto adiado
+### Exercício 23: O direto adiado
 
 O sushi foi adiado. No `diretos.html`, acrescenta esta linha no fim do primeiro cartão, antes do `</li>`:
 
@@ -311,33 +330,39 @@ O sushi foi adiado. No `diretos.html`, acrescenta esta linha no fim do primeiro 
 <strong class="adiado">Adiado</strong>
 ```
 
-- O selo fica no canto de baixo, à esquerda, do cartão, a 1rem da borda dos dois lados.
-- Tem um fundo próprio, com um contraste de 4,5 ou mais com o texto dele.
+- No cartão, o selo fica em baixo, à esquerda, a 1rem de cada uma dessas bordas.
+- O fundo dele tem um contraste de 4,5 ou mais com o texto que leva.
 - Em nenhuma largura da janela tapa o texto do cartão.
-- Os três cartões continuam a arrumar-se como no exercício 16.
+- Os três cartões continuam a arrumar-se como no exercício 19.
 
 Testa numa janela larga e na mais estreita que o browser deixar.
 
 Rever: [O position absolute e a caixa de referência](../03-css-e-flexbox.md#o-position-absolute-e-a-caixa-de-referência) e [O modelo de caixa](../03-css-e-flexbox.md#o-modelo-de-caixa).
 
+### Exercício 24: O cabeçalho preso
+
+O cabeçalho fica preso ao topo da janela, para o menu estar sempre à mão quando se desce a página dos clips. Nada passa por cima dele, nem o selo do clip novo.
+
+Rever: [O position sticky e o fixed prendem uma caixa à janela](../03-css-e-flexbox.md#o-position-sticky-e-o-fixed-prendem-uma-caixa-à-janela) e [O z-index decide que caixa fica à frente](../03-css-e-flexbox.md#o-z-index-decide-que-caixa-fica-à-frente).
+
 ## Os estados
 
-### Exercício 20: O rato e o foco
+### Exercício 25: O rato e o foco
 
 Em todas as ligações das duas páginas:
 
-- com o rato por cima, o sublinhado fica com 3 píxeis de grossura;
-- com o foco do teclado, a ligação ganha uma moldura de 3 píxeis, da cor da tinta, que não encosta ao texto.
+- com o rato por cima, o sublinhado do texto fica com 3 píxeis de grossura;
+- com o foco do teclado, a ligação ganha uma moldura de 3 píxeis, da cor da tinta, que não encosta às letras da ligação.
 
 Rever: [As pseudo-classes :hover e :focus-visible](../03-css-e-flexbox.md#as-pseudo-classes-hover-e-focus-visible).
 
-### Exercício 21: O foco no cabeçalho
+### Exercício 26: O foco no cabeçalho
 
-Percorre a página com a tecla Tab. No cabeçalho, a moldura do exercício 20 não se vê. Escreve uma regra nova, sem mudares a que já tens:
+Percorre a página com a tecla Tab. No cabeçalho, a moldura do exercício 25 não se vê. Escreve uma regra nova, sem mudares a que já tens:
 
 - a moldura das ligações do cabeçalho é amarela;
 - a das outras ligações continua da cor da tinta;
-- a regra nova fica acima da do exercício 20 no ficheiro, e ganha na mesma.
+- a regra nova fica acima da do exercício 25 no ficheiro, e ganha na mesma.
 
 Num comentário por cima dela, explica porque ganha, se não é a última.
 
@@ -345,7 +370,7 @@ Rever: [O foco tem de se ver](../03-css-e-flexbox.md#o-foco-tem-de-se-ver) e [A 
 
 ## A folha do colega
 
-### Exercício 22: Os recordes que não ficam vermelhos
+### Exercício 27: Os recordes que não ficam vermelhos
 
 O `recordes.css` diz no início o que devia fazer, e ainda falha em duas coisas. O título não tem o tamanho pedido, e os recordes batidos esta semana não estão a vermelho. São dois erros, cada um numa linha. Corrige-os sem trocares as regras de sítio e sem usares `!important`.
 
@@ -361,8 +386,7 @@ Rever: [O inspetor mostra a regra que ganhou](../03-css-e-flexbox.md#o-inspetor-
 
 ## Desafios
 
-1. Prende o cabeçalho ao topo da janela, para o menu estar sempre à mão quando se desce a página dos clips. Se os clips passarem por cima dele, lê o bloco "Para ires mais longe: o z-index", no guia.
-2. Um colega quer juntar esta folha ao canal. Diz no `respostas.md` que dois problemas de acessibilidade ela cria e como os corrigias:
+1. Um colega quer juntar esta folha ao canal. Diz no `respostas.md` que dois problemas de acessibilidade ela cria e como os corrigias:
 
    ```css
    a {
@@ -374,7 +398,7 @@ Rever: [O inspetor mostra a regra que ganhou](../03-css-e-flexbox.md#o-inspetor-
    }
    ```
 
-3. Quando o rato passa por cima de um cartão dos diretos, a borda do cartão muda de cor. Escolhe uma cor com contraste com o fundo da página.
+2. Quando o rato passa por cima de um cartão dos diretos, a borda do cartão muda de cor. Escolhe uma cor com 3 ou mais de contraste com o fundo da página, medido no Contrast Checker do fim do guia. Para uma borda, 3 chega.
 
 ## Critérios de conclusão
 
@@ -382,11 +406,12 @@ Rever: [O inspetor mostra a regra que ganhou](../03-css-e-flexbox.md#o-inspetor-
 - O HTML só ganhou os dois `link`, a classe `clips` e os dois selos.
 - O cabeçalho, o rodapé, os clips e os diretos ficam como os exercícios pedem, numa janela larga e na mais estreita.
 - Nenhuma das três páginas mexe para o lado.
+- O cabeçalho e o rodapé continuam à vista quando se desce a página, e nada passa por cima deles.
 - Os selos ficam nos cantos pedidos, e o do direto adiado não tapa o texto.
-- O foco vê-se em todas as ligações.
+- O foco vê-se em todas as ligações. Se o rodapé preso tapar uma, desce a página.
 - O `estilos.css` tem os três comentários pedidos: o contraste do cabeçalho, a conta da largura dos cartões e a razão da regra do foco.
 - O `recordes.css` está corrigido e acaba com o relatório de um erro, em três linhas.
-- O `respostas.md` tem as respostas dos exercícios 1, 3, 6, 7, 10 e 17, com o número do exercício e a letra da alínea.
+- O `respostas.md` tem as respostas dos exercícios 1, 3, 6, 8, 11 e 20, com o número do exercício e a letra da alínea.
 - A pasta do canal, com as páginas, as duas folhas de estilos e o `respostas.md`, é o que entregas, como o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)

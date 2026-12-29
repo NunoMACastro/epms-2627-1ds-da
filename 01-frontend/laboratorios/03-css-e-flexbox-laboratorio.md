@@ -31,7 +31,7 @@ Dás aspeto ao teu site com uma folha de estilos. Escolhes um objeto do mundo do
 
 ## Preparar o projeto
 
-1. Abre o teu site no VS Code, e um terminal na pasta dele. O `git status` deve responder `nothing to commit, working tree clean`. Se aparecerem ficheiros mudados, guarda-os primeiro num commit.
+1. Abre o teu site no VS Code, e um terminal na pasta dele. O `git status` deve responder `nothing to commit, working tree clean`. Se aparecerem ficheiros mudados, guarda-os primeiro num commit. Se partiste da pasta do exemplo, a resposta é `fatal: not a git repository`. Põe-na primeiro no Git, como na [fase 11 do laboratório do Git](../../02-git/laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#fase-11-o-teu-site-no-git), e cria um `registo.md` ao lado dela.
 
 2. Abre a página inicial no browser. Deixa-a aberta, porque vais recarregá-la muitas vezes.
 
@@ -74,7 +74,7 @@ Crias a folha de estilos e ligas-lhe as duas páginas, com uma primeira regra qu
 
    Faz o mesmo na segunda página, `duelo.html` no exemplo. Guarda os três ficheiros.
 
-3. Recarrega a página, com F5, ou Cmd+R no Mac. O que deves ver: o fundo com a tua cor, e tudo o resto igual. O browser encontrou o `estilos.css`. Se o fundo continuar branco, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+3. Recarrega a página. O que deves ver: o fundo com a tua cor, e tudo o resto igual. O browser encontrou o `estilos.css`. Se o fundo continuar branco, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 4. Abre a segunda página, pelo menu. O que deves ver: o mesmo fundo, porque as duas páginas usam a mesma folha. O HTML só ganhou o `link`: o que cada elemento é continua igual.
 
@@ -241,7 +241,7 @@ Descarregas uma letra para os títulos, liga-la ao site e escolhes os tamanhos, 
     git commit -m "Acrescenta as cores e a letra do site"
     ```
 
-    O que deves ver: no `git status`, o `estilos.css` e a pasta `letras/` em `Untracked files`, e as páginas e o README em `Changes not staged for commit`. O nome de uma pasta no `git add` junta tudo o que está dentro dela. No `git diff --staged`, o ficheiro da letra aparece só como `Binary files`, porque não é texto. Sais com a tecla `q`. O commit responde `6 files changed`. Se não tens o `README.md`, tira-o do `git add`, e são `5 files changed`.
+    O que deves ver: no `git status`, o `estilos.css` e a pasta `letras/` em `Untracked files`, e as páginas e o README em `Changes not staged for commit`. O nome de uma pasta no `git add` junta tudo o que está dentro dela. No `git diff --staged`, o ficheiro da letra aparece só como `Binary files`, porque não é texto. O commit responde `6 files changed`. Se não tens o `README.md`, tira-o do `git add`, e são `5 files changed`.
 
 ### Paragem 5
 
@@ -916,7 +916,7 @@ Primeiro, as verificações rápidas:
 
 1. Guardaste o ficheiro e recarregaste a página? No VS Code, um ficheiro por guardar tem uma bolinha no separador.
 2. O que diz o separador Styles? Carrega no elemento que não mudou e vê se a tua regra aparece, se está riscada ou se tem um triângulo amarelo.
-3. Não te lembras de um gesto? Abrir uma pasta, criar um ficheiro e abrir o `registo.md` estão no [laboratório 02](02-html-e-semantica-laboratorio.md#preparar-o-projeto). O terminal está no [laboratório 01 do Git](../../02-git/laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#fase-1-o-terminal-recebe-comandos).
+3. Não te lembras de um gesto? Abrir uma pasta e criar um ficheiro estão no [laboratório 01](01-web-e-planeamento-laboratorio.md#preparar-o-projeto). Abrir o `registo.md` está no [laboratório 02](02-html-e-semantica-laboratorio.md#o-registomd-ficou-dentro-da-pasta-do-site-ou-não-o-encontras). O terminal está no [laboratório 01 do Git](../../02-git/laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#fase-1-o-terminal-recebe-comandos), que diz também [como se sai de uma resposta aos bocados](../../02-git/laboratorios/01-guardar-versoes-com-o-git-laboratorio.md#a-última-linha-do-terminal-é--ou-end).
 
 ### O fundo continua branco na fase 1
 
