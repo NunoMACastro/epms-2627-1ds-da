@@ -550,7 +550,7 @@ Sais do GitHub no portátil e confirmas que não ficou nenhuma sessão aberta. E
    gh auth status
    ```
 
-   Se o `gh` perguntar de que conta sais, escolhe a tua. O que deves ver: a segunda resposta já não tem o teu nome de utilizador.
+   Se o `gh` perguntar de que conta sais, escolhe a tua. Se aparecer um erro, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar). O que deves ver: a segunda resposta já não tem o teu nome de utilizador.
 
 2. Fecha todas as janelas privadas do browser. Se ficar uma aberta, a tua conta continua aberta nela.
 
@@ -620,6 +620,10 @@ O repositório do GitHub não nasceu vazio: ficou ligada a opção do README, do
 #### O gh auth status mostra a conta de outra pessoa
 
 Quem usou o portátil antes de ti não saiu do GitHub. Sai dessa conta, com `gh auth logout`, e entra com a tua, como na fase 11. Avisa o professor, para essa pessoa saber que deixou a conta aberta. Se um envio foi recusado com o nome dela, repete-o.
+
+#### O gh auth logout dá um erro
+
+O `gh` não conseguiu falar com o GitHub, e a resposta tem a frase `Local credentials were kept.`: a tua sessão continua no portátil. Corre `gh auth logout --no-revoke`, que não precisa de rede. Depois confirma com o `gh auth status`: o teu nome de utilizador já não pode aparecer.
 
 #### O git push pede para entrares no GitHub
 
