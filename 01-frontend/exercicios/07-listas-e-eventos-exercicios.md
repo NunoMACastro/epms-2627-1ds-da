@@ -2,11 +2,11 @@
 
 # Ficha de exercícios: Listas e eventos
 
-Nesta ficha, os clips de um canal vivem em listas, no script. Desenhas a parede dos clips, com pesquisa, e uma compilação de onde se tiram clips. Os exercícios 1 a 15 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-com-listas](../../exemplos/frontend/falhei-outra-vez-com-listas/README.md), fora do teu site: cada página já está ligada ao seu script. Para rever: o [guia do tema](../07-listas-e-eventos.md) e o [laboratório](../laboratorios/07-listas-e-eventos-laboratorio.md).
+Nesta ficha, os clips de um canal vivem em listas, no script. Desenhas a parede dos clips, com pesquisa, e uma compilação de onde se tiram clips. Os exercícios 1 a 16 são obrigatórios. Trabalha numa cópia da pasta [falhei-outra-vez-com-listas](../../exemplos/frontend/falhei-outra-vez-com-listas/README.md), fora do teu site: cada página já está ligada ao seu script. Para rever: o [guia do tema](../07-listas-e-eventos.md) e o [laboratório](../laboratorios/07-listas-e-eventos-laboratorio.md).
 
 ## Só na consola
 
-Estes cinco exercícios fazem-se no `treino.js`, com o `treino.html` aberto. O que interessa aparece na consola.
+Estes seis exercícios fazem-se no `treino.js`, com o `treino.html` aberto. O que interessa aparece na consola.
 
 ### Exercício 1: Um clip, num objeto
 
@@ -65,19 +65,31 @@ Escreve a função `procurarClips(lista, texto)`. Devolve uma lista nova, com os
 
 Rever: [Procurar um texto dentro de outro](../07-listas-e-eventos.md#procurar-um-texto-dentro-de-outro).
 
+### Exercício 6: Menos um clip
+
+Escreve a função `tirarClip(lista, titulo)`. Devolve uma lista nova, com todos os clips menos o que tem esse título. A lista que recebe não muda.
+
+| Chamada, pela ordem | Dá |
+| --- | ---: |
+| `tirarClip(clips, "Acabei o nível às escuras").length` | 3 |
+| `tirarClip(clips, "Um clip que não existe").length` | 4 |
+| `clips.length` | 4 |
+
+Rever: [Os dados mudam primeiro, e a página desenha-se a partir deles](../07-listas-e-eventos.md#os-dados-mudam-primeiro-e-a-página-desenha-se-a-partir-deles).
+
 ## A parede dos clips
 
-Estes quatro exercícios fazem-se no `clips.js`, que já tem a lista dos seis clips, com o `index.html` aberto. Procura no HTML os `id` que vais usar.
+Estes cinco exercícios fazem-se no `clips.js`, que já tem a lista dos seis clips, com o `index.html` aberto. Procura no HTML os `id` que vais usar.
 
-### Exercício 6: O primeiro clip
+### Exercício 7: O primeiro clip
 
 Quando a página abre, a parede mostra o primeiro clip da lista. É um `li` com a miniatura e, por baixo, o título num `h2`. O `alt` da miniatura é o texto que ela tem desenhado, que também está no objeto.
 
 Rever: [O `createElement` cria um elemento novo](../07-listas-e-eventos.md#o-createelement-cria-um-elemento-novo).
 
-### Exercício 7: A parede inteira
+### Exercício 8: A parede inteira
 
-Transforma o código do exercício 6 em duas funções. A `criarClip(clip)` devolve o `li` de um clip, e a `desenharClips(lista)` desenha na parede os clips da lista que recebe. Quando a página abre, aparecem os seis.
+Transforma o código do exercício 7 em duas funções. A `criarClip(clip)` devolve o `li` de um clip, e a `desenharClips(lista)` desenha na parede os clips da lista que recebe. Quando a página abre, aparecem os seis.
 
 Confirma na consola:
 
@@ -89,7 +101,7 @@ Confirma na consola:
 
 Rever: [Uma função desenha a lista toda](../07-listas-e-eventos.md#uma-função-desenha-a-lista-toda).
 
-### Exercício 8: O que procuras
+### Exercício 9: O que procuras
 
 Enquanto se escreve no campo, o parágrafo por baixo dele diz o que se está a procurar:
 
@@ -98,14 +110,15 @@ Enquanto se escreve no campo, o parágrafo por baixo dele diz o que se está a p
 | Vazio | Escreve uma palavra do título. |
 | g | À procura de: g |
 | gato | À procura de: gato |
+| SEM | À procura de: SEM |
 
 Depois de apagares o texto todo, volta a frase do campo vazio.
 
 Rever: [O objeto do evento diz o que aconteceu](../07-listas-e-eventos.md#o-objeto-do-evento-diz-o-que-aconteceu).
 
-### Exercício 9: A pesquisa
+### Exercício 10: A pesquisa
 
-Enquanto se escreve no campo, a parede mostra só os clips que têm esse texto no título. Quando não há nenhum, aparece a frase que está escondida por baixo da parede. O parágrafo do exercício 8 continua a funcionar.
+Enquanto se escreve no campo, a parede mostra só os clips que têm esse texto no título. Quando não há nenhum, aparece a frase que está escondida por baixo da parede. O parágrafo do exercício 9 continua a funcionar.
 
 | O campo | A parede | A frase |
 | --- | --- | --- |
@@ -117,11 +130,17 @@ Enquanto se escreve no campo, a parede mostra só os clips que têm esse texto n
 
 Rever: [Procurar um texto dentro de outro](../07-listas-e-eventos.md#procurar-um-texto-dentro-de-outro) e [A lista vazia tem uma mensagem](../07-listas-e-eventos.md#a-lista-vazia-tem-uma-mensagem).
 
+### Exercício 11: Ver depois
+
+Cada clip da parede ganha um botão "Ver depois". Um clique muda o parágrafo por cima da parede para o título desse clip, como "Para veres depois: O meu gato jogou por mim e ganhou". Com a parede filtrada, o título continua a ser o do clip em que carregaste.
+
+Rever: [O botão de cada cartão sabe qual é o seu](../07-listas-e-eventos.md#o-botão-de-cada-cartão-sabe-qual-é-o-seu).
+
 ## A compilação
 
 Uma compilação junta vários clips num só vídeo. Estes exercícios fazem-se no `compilacao.js`, que já tem a lista dos cinco clips, com o `compilacao.html` aberto.
 
-### Exercício 10: Os clips por ordem
+### Exercício 12: Os clips por ordem
 
 Quando a página abre, a lista numerada mostra um item por clip. Cada um tem o título e os minutos entre parênteses, como "Acabei o nível às escuras (3 min)". Os clips de 5 minutos ou mais levam também a palavra "longo": "O meu gato jogou por mim e ganhou (5 min, longo)".
 
@@ -129,7 +148,7 @@ Testa também com um sexto clip, de 6 minutos, à tua escolha, no fim da lista. 
 
 Rever: [Uma função desenha a lista toda](../07-listas-e-eventos.md#uma-função-desenha-a-lista-toda) e [Cada cartão pode ser diferente](../07-listas-e-eventos.md#cada-cartão-pode-ser-diferente).
 
-### Exercício 11: A duração total
+### Exercício 13: A duração total
 
 O parágrafo da duração mostra a soma dos minutos dos clips, calculada pelo script a partir da lista.
 
@@ -142,7 +161,7 @@ Para testares o segundo caso, tira o objeto da lista, recarrega e volta a pô-lo
 
 Rever: [O `for...of` percorre a lista](../07-listas-e-eventos.md#o-forof-percorre-a-lista).
 
-### Exercício 12: Só os clips curtos
+### Exercício 14: Só os clips curtos
 
 Com a caixa "Mostrar só os clips curtos" marcada, a lista mostra só os clips de 3 minutos ou menos. A duração passa a ser a desses. Quando se desmarca, volta tudo.
 
@@ -155,15 +174,9 @@ Confirma que a caixa também se marca com a barra de espaços.
 
 Rever: [O objeto do evento diz o que aconteceu](../07-listas-e-eventos.md#o-objeto-do-evento-diz-o-que-aconteceu).
 
-### Exercício 13: Um botão em cada clip
+### Exercício 15: Tirar um clip
 
-Cada clip ganha um botão "Tirar". Por agora, um clique não tira nada: escreve na consola o título do clip desse botão.
-
-Rever: [O botão de cada cartão sabe qual é o seu](../07-listas-e-eventos.md#o-botão-de-cada-cartão-sabe-qual-é-o-seu).
-
-### Exercício 14: Tirar um clip
-
-**a)** O botão "Tirar" tira mesmo o clip da compilação, e a duração acompanha. Com a caixa desmarcada, tirar o clip do gato deixa os outros quatro e "Duração total: 13 minutos".
+**a)** Cada clip ganha um botão "Tirar", que o tira da compilação, e a duração acompanha. Com a caixa desmarcada, tirar o clip do gato deixa os outros quatro e "Duração total: 13 minutos".
 
 **b)** Depois de tirar um clip, a lista continua a respeitar a caixa dos curtos. Quando não há clips para mostrar, aparece a frase "Não há clips para mostrar.". Depois de mudares o código, recarrega a página e tira outra vez o clip do gato. A partir daí, segue a tabela sem recarregar:
 
@@ -173,7 +186,7 @@ Rever: [O botão de cada cartão sabe qual é o seu](../07-listas-e-eventos.md#o
 | Desmarcas a caixa | O do telemóvel, o das panquecas e o do skate | Duração total: 10 minutos |
 | Tiras os três | Nenhum, com a frase | Duração total: 0 minutos |
 
-Rever: [Os dados mudam primeiro, e a página desenha-se a partir deles](../07-listas-e-eventos.md#os-dados-mudam-primeiro-e-a-página-desenha-se-a-partir-deles) e [A lista vazia tem uma mensagem](../07-listas-e-eventos.md#a-lista-vazia-tem-uma-mensagem).
+Rever: [Parte 4: Mudar os dados](../07-listas-e-eventos.md#parte-4-mudar-os-dados) e [A lista vazia tem uma mensagem](../07-listas-e-eventos.md#a-lista-vazia-tem-uma-mensagem).
 
 <details>
 <summary>Pista</summary>
@@ -182,7 +195,7 @@ Depois de tirar um clip, a página desenha-se outra vez. Pensa em quem decide o 
 
 </details>
 
-### Exercício 15: Os três erros do colega
+### Exercício 16: Os três erros do colega
 
 Um colega fez a página dos bastidores, o `erros.html`, com outros clips, e marcou os que são novos. O `erros.js` tem três erros de propósito.
 
@@ -195,21 +208,21 @@ Rever: [Um ponto de paragem faz o código parar a meio](../06-javascript-e-dom.m
 <details>
 <summary>Pista</summary>
 
-A consola não mostra nenhum dos três erros. Põe um ponto de paragem dentro do ciclo do `desenharBastidores` e outro na linha do `if` do `mudarFiltro`.
+A consola não mostra nenhum dos três erros. Põe um ponto de paragem dentro do ciclo do `desenharBastidores` e outro na linha do `if` do `mudarFiltro`. Um `if` aceita como verdadeiro qualquer texto que não esteja vazio.
 
 </details>
 
 ## Desafios
 
 1. A compilação ganha um botão "Desfazer", por cima da lista, que volta a pôr no fim o último clip tirado. Sem nada para desfazer, o botão está desativado. Depois de desfazer, volta a ficar desativado, até se tirar outro clip.
-2. Cada clip da compilação, menos o primeiro, ganha um botão "Subir", que o troca com o clip de cima. Com a caixa dos curtos marcada, a troca faz-se na mesma na compilação toda, e veem-se só os curtos, pela ordem nova.
+2. Cada clip da compilação, menos o primeiro, ganha um botão "Subir", que o troca com o clip de cima. Com a caixa dos curtos marcada, a troca faz-se na mesma na compilação toda, e veem-se só os curtos, pela ordem nova. Se o clip de cima estiver escondido, não se nota nada até desmarcares a caixa.
 
 ## Critérios de conclusão
 
-- O `treino.js` faz os exercícios 1 a 5, e a consola mostra os valores das tabelas.
-- A parede desenha os seis clips a partir da lista, e a pesquisa passa nos casos da tabela.
-- A compilação passa nos casos dos exercícios 10 a 14, também com o clip de 6 minutos. Os da tabela do 14 fazem-se por ordem, sem recarregar.
-- No `erros.html`, a duração é 13 minutos, e a caixa mostra e esconde os clips novos. No fim do `erros.js` estão as três linhas sobre o erro da caixa.
+- O `treino.js` faz os exercícios 1 a 6, e a consola mostra os valores das tabelas.
+- A parede desenha os seis clips a partir da lista, e a pesquisa passa nos casos da tabela. O botão "Ver depois" escreve o título do clip dele.
+- A compilação passa nos casos dos exercícios 12 a 15, e no 12 também com um clip de 6 minutos. Os da tabela do 15 fazem-se por ordem, sem recarregar.
+- No `erros.html`, a duração é 13 minutos, e a caixa marcada deixa só os dois clips novos. No fim do `erros.js` estão as três linhas sobre o erro da caixa.
 - A pasta com a tua cópia do canal está entregue, da forma que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)

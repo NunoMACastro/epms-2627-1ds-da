@@ -189,6 +189,11 @@ button:disabled {
   border-radius: 0.5rem;
 }
 
+/* Na parede, o botão de cada clip alinha com o título. */
+.clips button {
+  margin-left: 0;
+}
+
 /* O rodapé: letra mais pequena. */
 footer {
   max-width: 70rem;

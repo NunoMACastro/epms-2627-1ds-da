@@ -292,6 +292,8 @@ O evento escolhe-se pelo elemento:
 | `input` | O texto de um campo muda, letra a letra | `evento.target.value`, o texto do campo |
 | `change` | Se marca ou desmarca uma caixa de seleção, `<input type="checkbox">` | `evento.target.checked`, que dá `true` se a caixa ficou marcada |
 
+Numa caixa, lê-se sempre o `checked`. O `value` dela é o texto `"on"`, esteja marcada ou não.
+
 Uma caixa de seleção também tem um rótulo. Com o `change`, a função lê se ela ficou marcada:
 
 ```html

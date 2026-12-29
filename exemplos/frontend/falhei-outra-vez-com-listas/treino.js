@@ -1,1 +1,1 @@
-// treino.js: os exercícios 1 a 5 da ficha, que só usam a consola.
+// treino.js: os exercícios 1 a 6 da ficha, que só usam a consola.

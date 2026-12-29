@@ -716,7 +716,7 @@ A coleção do teu site passa a sair de uma lista de objetos, com a pesquisa pel
 
 4. No `site.js`, apaga a parte do destaque do laboratório 06: os dois comentários, a linha do `const valorDoPrimeiro`, a do `const primeiroCartao` e o `if`. O `if` vai passar para dentro do `criarCartao`, que corre uma vez por item, e cada cartão decide o seu destaque.
 
-   Há dois comentários que falavam do primeiro cartão. No topo do `site.js`, a segunda linha passa a `// Desenha a coleção, com pesquisa e destaque, e mostra e esconde a curiosidade.`. No `estilos.css`, a regra do destaque também diz "no primeiro cartão". Escreve lá "nos cartões com o valor 5 ou mais".
+   Há dois comentários que falavam do primeiro cartão. No topo do `site.js`, a segunda linha passa a `// Desenha a coleção, com pesquisa e destaque, e mostra e esconde a curiosidade.`. No `estilos.css`, o comentário da regra do destaque também fala do primeiro cartão. A primeira frase dele passa a `O cartão em destaque: o site.js põe esta classe nos cartões com o valor 5 ou mais.`.
 
 5. No fim do `site.js`, acrescenta os elementos e as duas funções do desenho:
 
