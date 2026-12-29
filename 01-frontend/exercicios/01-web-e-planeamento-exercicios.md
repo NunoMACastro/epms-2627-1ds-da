@@ -2,40 +2,48 @@
 
 # Ficha de exercícios: A Web, os utilizadores e o planeamento
 
-Praticas a Internet e a Web, as três linguagens, os endereços, os códigos de resposta e o mapa de um site. No fim, fazes o plano do teu. Os exercícios 1 a 7 são obrigatórios. Escreve as respostas no VS Code, num ficheiro `respostas.md`, com o número do exercício e a letra da alínea, e faz os desenhos em papel. Entregas o ficheiro, os desenhos e o plano do teu site onde o professor indicar. Para rever: o [guia do tema](../01-web-e-planeamento.md) e o [laboratório](../laboratorios/01-web-e-planeamento-laboratorio.md).
+Nesta ficha, segues uma página até ao ecrã, planeias o site de um canal de clips e, no fim, planeias o teu. Os exercícios 1 a 14 são obrigatórios. Escreve as respostas num `respostas.md`, numa pasta para esta ficha, e faz os desenhos em papel. Para rever: o [guia do tema](../01-web-e-planeamento.md) e o [laboratório](../laboratorios/01-web-e-planeamento-laboratorio.md).
 
-## Exercício 1: Distinguir a Internet da Web
+## O cenário
 
-Para cada situação, diz se a pessoa está a usar a Web, ou se está a usar a Internet mas não a Web. Justifica cada resposta numa frase curta.
+A Bia e o Dinis têm um canal inventado, o Falhei Outra Vez, com clips de coisas que correm mal. Querem um site para ele, e contaram isto:
 
-**a)** A Rita abre o site da escola no browser para ver a ementa da cantina.
+- há 36 clips: 12 na cozinha, 14 na rua e 10 em casa. Cada um tem um título, uma imagem e uma frase;
+- fazem um direto por semana, com dia e hora marcados;
+- quem quer entrar num direto tem de ler as regras antes;
+- quase toda a gente abre o canal no telemóvel, no intervalo, à procura do clip de que um amigo falou;
+- o símbolo do canal é um penso rápido, que já está desenhado;
+- a Bia quer pôr o número de telemóvel dela, para receber ideias, e uma fotografia do vizinho que ficou sem sebe.
 
-**b)** O Tiago joga um jogo em rede na consola, contra jogadores de outros países.
+Os exercícios 1 a 6 usam situações do canal, e os exercícios 7 a 11 e o 13 fazem o plano do site dele.
 
-**c)** A avó faz uma videochamada numa aplicação instalada no telemóvel.
+## Como a página chega ao ecrã
 
-**d)** A Joana lê o correio eletrónico num site, aberto no browser do computador.
+### Exercício 1: A Internet ou a Web
+
+Para cada situação, diz se a pessoa está a usar a Web, ou se está a usar a Internet mas não a Web. Justifica cada resposta numa frase.
+
+**a)** A Rita abre o site do canal no browser do telemóvel.
+
+**b)** O Dinis joga em rede na consola, contra pessoas de outros países.
+
+**c)** A Bia entra no direto por uma aplicação de videochamadas instalada no telemóvel.
+
+**d)** O Tom lê o correio eletrónico num site, aberto no browser do computador.
 
 Rever: [A Internet e a Web não são a mesma coisa](../01-web-e-planeamento.md#a-internet-e-a-web-não-são-a-mesma-coisa).
 
-<details>
-<summary>Pista</summary>
+### Exercício 2: A linguagem de cada trabalho
 
-Em cada caso, pergunta-te o que a pessoa tem aberto: páginas lidas num browser, ou outra aplicação que comunica pela rede?
+Nas alíneas a) a c), diz se a mudança é trabalho do HTML, do CSS ou do JavaScript. Justifica cada resposta numa frase.
 
-</details>
+**a)** Os títulos dos clips passam a ser verdes e maiores.
 
-## Exercício 2: A linguagem de cada trabalho
+**b)** Quando se carrega em "Só na cozinha", ficam à vista só os clips da cozinha.
 
-Nas alíneas a) a c), diz se cada mudança pedida num site é trabalho do HTML, do CSS ou do JavaScript. Justifica cada resposta numa frase curta.
+**c)** As regras do direto, que estavam num parágrafo corrido, passam a estar marcadas como lista.
 
-**a)** Os títulos das páginas passam a ser azuis e maiores.
-
-**b)** Quando se carrega no botão "Só sobremesas", a lista de receitas passa a mostrar só as sobremesas.
-
-**c)** A lista de ingredientes, que estava escrita como um parágrafo corrido, passa a estar marcada como lista.
-
-**d)** De que linguagem é esta linha de código? Justifica numa frase.
+**d)** De que linguagem é esta linha de código? Como o sabes?
 
 ```text
 nav { background: #2e7d32; }
@@ -43,160 +51,204 @@ nav { background: #2e7d32; }
 
 Rever: [Três linguagens, três trabalhos](../01-web-e-planeamento.md#três-linguagens-três-trabalhos).
 
-<details>
-<summary>Pista</summary>
+### Exercício 3: Partir um endereço
 
-A mudança é sobre o que a coisa é, sobre como aparece, ou sobre o que acontece quando alguém faz alguma coisa? Na alínea d), compara a forma da linha com as três partes do botão "Gostar", no guia.
-
-</details>
-
-## Exercício 3: Partir um endereço
-
-**a)** Parte este endereço em protocolo, domínio e caminho:
+Diz qual é o protocolo, o domínio e o caminho deste endereço. No caminho, diz o que é uma pasta e o que é o ficheiro.
 
 ```text
-https://www.example.com/clube/torneios/outono.html
+https://www.example.com/clips/panquecas.html
 ```
 
-**b)** Neste segundo endereço, diz qual é o protocolo e onde está o ficheiro:
+Rever: [O endereço de uma página](../01-web-e-planeamento.md#o-endereço-de-uma-página).
+
+### Exercício 4: Escrever um endereço
+
+**a)** A página `abril.html` está na pasta `diretos`, que está dentro da pasta `arquivo`. O servidor chama-se `www.example.com`, e a conversa com ele vai cifrada. Escreve o endereço completo da página.
+
+**b)** O Dinis enviou este endereço à Bia, por mensagem. Qual é o protocolo, e onde está o ficheiro?
 
 ```text
-file:///C:/Users/aluno/Documents/clube-de-xadrez/index.html
+file:///C:/Users/dinis/Documents/falhei-outra-vez/index.html
 ```
 
-**c)** Envias o endereço da alínea b) a um colega, por mensagem. O colega tem os mesmos ficheiros, tirados do mesmo ZIP, mas guardou-os noutra pasta do computador dele. Abre-lhe a página? E se ele os tivesse guardado exatamente no mesmo caminho? Explica cada resposta numa frase.
+**c)** A Bia tem os mesmos ficheiros, tirados do mesmo ZIP, mas guardou-os noutra pasta do computador dela. O endereço do Dinis abre-lhe a página? E se ela os tivesse guardado exatamente no mesmo caminho? Explica cada resposta numa frase.
 
 Rever: [O endereço de uma página](../01-web-e-planeamento.md#o-endereço-de-uma-página) e [Uma página do teu disco não vem de um servidor](../01-web-e-planeamento.md#uma-página-do-teu-disco-não-vem-de-um-servidor).
 
 <details>
 <summary>Pista</summary>
 
-O protocolo acaba antes de `://`. O domínio é o nome do servidor, e vai até à barra seguinte. Na alínea c), pensa no sítio onde o ficheiro está guardado.
+Na alínea c), o browser da Bia vai procurar esse caminho. Em que disco?
 
 </details>
 
-## Exercício 4: Os códigos de resposta
+### Exercício 5: Doze mil gostos
 
-Diz que código de resposta recebe o browser em cada situação, e a família a que pertence. Justifica cada resposta numa frase curta.
+O clip das panquecas tem 12 gostos. O Dinis abriu a página no computador dele e, no separador Elements, mudou o texto para "12 000 gostos". Tirou uma captura do ecrã e enviou-a à turma.
 
-**a)** A página pedida existe, e o servidor envia-a sem problemas.
+**a)** A Bia abre a mesma página no telemóvel, um minuto depois. Quantos gostos vê?
 
-**b)** Uma ligação aponta para uma página que foi apagada do site.
+**b)** O Dinis recarrega a página. Quantos gostos vê?
+
+**c)** Explica as duas respostas numa ou duas frases, com as palavras "ficheiro" e "DOM". O que é que a captura prova?
+
+Rever: [Mudar o DOM não muda o ficheiro](../01-web-e-planeamento.md#mudar-o-dom-não-muda-o-ficheiro).
+
+### Exercício 6: Os códigos de resposta
+
+Diz que código recebe o browser em cada situação, e a família a que pertence. Justifica cada resposta numa frase.
+
+**a)** A página do clip existe, e o servidor envia-a sem problemas.
+
+**b)** Um amigo enviou-te a ligação para um clip que a Bia já apagou.
 
 **c)** A página existe, mas, do lado do site, alguma coisa falha antes de ela ser enviada.
 
-**d)** Escreveste o endereço antigo de uma página que mudou de endereço, e o browser levou-te sozinho ao novo.
+**d)** O canal mudou os clips de endereço. Abriste um endereço antigo, e o browser levou-te sozinho ao novo.
 
 Rever: [A resposta diz como correu o pedido](../01-web-e-planeamento.md#a-resposta-diz-como-correu-o-pedido).
 
+## O plano do site do canal
+
+### Exercício 7: Para quem é
+
+Com o que a Bia e o Dinis contaram, escreve:
+
+- quem é o utilizador do site;
+- a tarefa principal dele, a começar por um verbo;
+- a história de uma visita, em três ou quatro frases, com uma pessoa com nome.
+
+Rever: [O utilizador e a tarefa principal](../01-web-e-planeamento.md#o-utilizador-e-a-tarefa-principal).
+
+### Exercício 8: O que o site vai ter
+
+Faz o inventário de conteúdos do site do canal. Escreve uma linha por conteúdo, com o conteúdo, o tipo e a origem, separados por ponto e vírgula. Por baixo, diz o que a Bia pediu e não pode entrar, porquê, e o que se põe no lugar para ela receber as ideias.
+
+Rever: [O inventário de conteúdos](../01-web-e-planeamento.md#o-inventário-de-conteúdos).
+
+### Exercício 9: O mapa do site do canal
+
+**a)** Desenha o mapa do site do canal, com uma caixa por página e linhas para as ligações. As páginas dos clips têm todas a mesma forma, e podem ser uma só caixa. Há mais do que um mapa certo. Justifica numa frase onde puseste a lista dos 36 clips.
+
+**b)** Diz que páginas vão para o menu, e porque é que as outras ficam de fora.
+
+Rever: [O mapa do site](../01-web-e-planeamento.md#o-mapa-do-site) e [Passo 3: As páginas](../01-web-e-planeamento.md#passo-3-as-páginas).
+
 <details>
 <summary>Pista</summary>
 
-O primeiro algarismo diz a família. Em cada situação, pergunta-te se correu bem e, se não correu, se o problema está no que se pediu ou no servidor.
+O exemplo do guia tinha seis mobs, e aqui há 36 clips. O que muda na página inicial?
 
 </details>
 
-## Exercício 5: Desenhar o mapa de um site
+### Exercício 10: O wireframe estreito
 
-A Carolina quer fazer o site "Receitas da Avó", com este conteúdo, já agrupado:
+Desenha o wireframe estreito da página inicial do canal, com uma anotação em cada zona. As zonas já estão por ordem:
 
-- uma apresentação do site, a dizer que as receitas são da família e para quem é;
-- 36 receitas, cada uma com os ingredientes e os passos: 12 sopas, 14 pratos principais e 10 doces;
-- uma página com a história do caderno de receitas da família.
+1. o cabeçalho, com o desenho de um penso, o nome do canal e o menu do exercício 9;
+2. o título da página e uma frase;
+3. os clips que decidires mostrar aqui, cada um com a imagem e o título, que é uma ligação;
+4. o próximo direto, com o dia e a hora;
+5. o rodapé, com o aviso de que o canal é inventado.
 
-**a)** Desenha o mapa do site, com uma caixa por página e linhas para as ligações. As páginas das receitas, todas com a mesma forma, podem ser uma só caixa. Há mais do que um mapa certo: escolhe um e segue as regras do guia. Justifica numa frase onde puseste a lista das receitas.
+Rever: [O wireframe](../01-web-e-planeamento.md#o-wireframe).
 
-**b)** Diz que páginas vão para o menu, que se repete em todas as páginas. Justifica numa frase porque é que as outras ficam de fora.
+### Exercício 11: O wireframe largo
 
-Rever: [O mapa do site](../01-web-e-planeamento.md#o-mapa-do-site) e [Passo 4: As páginas](../01-web-e-planeamento.md#passo-4-as-páginas).
+Desenha o wireframe largo da mesma página. Decide o que ganha em ficar lado a lado. A ordem de leitura é a do exercício 10.
 
-<details>
-<summary>Pista</summary>
+Rever: [O wireframe estreito e o largo têm a mesma ordem de leitura](../01-web-e-planeamento.md#o-wireframe-estreito-e-o-largo-têm-a-mesma-ordem-de-leitura).
 
-Começa pela página inicial, no topo, e decide onde fica a lista das receitas. Para o menu, relê a regra das páginas de que há muitas.
+### Exercício 12: Dois desenhos que não concordam
 
-</details>
-
-## Exercício 6: Confirmar que o mapa e o wireframe concordam
-
-O Rafael fez o plano do site do clube de teatro da escola. Este é o mapa dele:
+O Tom fez o plano do site do canal dele, o Um Dia Sem, em que passa um dia sem uma coisa. Este é o mapa. Cada linha é uma página, e as que estão mais para dentro abrem-se a partir da de cima:
 
 ```text
 Início
-├── Peças
-│   ├── A Ilha dos Relógios
-│   └── O Último Autocarro
+├── Os dias
+│   ├── Um dia sem falar
+│   └── Um dia sem ecrãs
 ├── Galeria
-└── Inscrições
+└── Participar
 ```
 
 E este é o wireframe estreito da página inicial, com as anotações dele à direita:
 
 ```text
 ┌────────────────────────────────┐
-│ Clube de Teatro                │   cabeçalho
-│ Início   Peças   Inscrever-me  │   menu: três ligações
+│ Um Dia Sem                     │   cabeçalho
+│ Início   Os dias   Desafia-me  │   menu: três ligações
 ├────────────────────────────────┤
-│ SOBE AO PALCO CONNOSCO         │   título da página
+│ HOJE, UM DIA SEM ELEVADOR      │   título da página
 │ ~~~~~~~~~~~~~~~~~~~~~~~~~~     │   apresentação
-│ ~~~~~~~~~~~~~~~~~~             │
 │                                │
-│ EM CENA ESTE ANO               │   lista das peças
-│ - A Ilha dos Relógios          │   ligação
-│ - O Último Autocarro           │   ligação
+│ OS DIAS QUE JÁ PASSARAM        │   lista dos dias
+│ - Um dia sem falar             │   ligação
+│ - Um dia sem ecrãs             │   ligação
 │                                │
-│ [X] [X] [X]                    │   fotografias do último
-│                                │   espetáculo, sem ligação
+│ [X] [X] [X]                    │   fotografias do último dia,
+│                                │   sem ligação
 ├────────────────────────────────┤
-│ Clube de Teatro da escola      │   rodapé, sem ligações
+│ Canal do Tom                   │   rodapé, sem ligações
 └────────────────────────────────┘
 ```
 
-**a)** Completa a tabela de verificação, com uma linha por ligação desenhada no wireframe e o destino que ela tem no mapa. As duas primeiras linhas já estão preenchidas.
+**a)** Esta tabela tem uma linha por ligação desenhada no wireframe. Escreve as linhas que faltam, com as quatro partes separadas por ponto e vírgula.
 
 | Ligação desenhada | Onde está | Destino no mapa | Resultado |
 | --- | --- | --- | --- |
 | Início | Menu | Início | Existe |
-| Peças | Menu | Peças | Existe |
+| Os dias | Menu | Os dias | Existe |
 
-**b)** Olhando para o mapa e para este wireframe, há dois problemas no plano do Rafael. Diz quais são e propõe uma correção para cada um. Pode haver mais do que uma correção certa: diz qual escolherias e porquê.
+**b)** Há dois problemas no plano do Tom. Diz quais são e propõe uma correção para cada um. Pode haver mais do que uma correção certa: diz qual escolhias e porquê.
 
-Rever: [O mapa e os wireframes têm de concordar](../01-web-e-planeamento.md#o-mapa-e-os-wireframes-têm-de-concordar) e [Passo 9: Verificar a coerência](../01-web-e-planeamento.md#passo-9-verificar-a-coerência).
+Rever: [O mapa e os wireframes têm de concordar](../01-web-e-planeamento.md#o-mapa-e-os-wireframes-têm-de-concordar) e [Passo 7: Verificar](../01-web-e-planeamento.md#passo-7-verificar).
 
 <details>
 <summary>Pista</summary>
 
-Na alínea a), faz uma linha por cada ligação que as anotações marcam, em todas as zonas do wireframe. Na alínea b), aplica as verificações do guia que se podem fazer com um só wireframe.
+Na alínea b), aplica as quatro verificações do guia, uma a uma. Uma delas não se pode fazer só com um wireframe.
 
 </details>
 
-## Exercício 7: O plano do teu site
+### Exercício 13: Quando está pronto
 
-Faz o plano do teu site, com o tema que escolheste do menu do professor. Faz uma cópia do [modelo do brief e wireframe](../../projeto/modelos/brief-e-wireframe.md) e preenche os campos que a tabela do guia diz que se preenchem neste tema. O mapa do site tem pelo menos duas páginas. O mapa e os wireframes desenham-se em papel e fotografam-se.
+A Bia escreveu estes critérios de aceitação para o site do canal. Reescreve cada um, para que qualquer pessoa o consiga confirmar com um sim ou um não:
 
-O plano está pronto quando um colega encontra nele uma informação que lhe pedes, sem explicações tuas. Escreve no brief o que aconteceu. Guarda a cópia do brief e as fotografias onde o professor indicar. Ficam numa pasta com o nome do teu site, em minúsculas e sem espaços, como `estante-digital`.
+- "O site é rápido de usar."
+- "O telemóvel funciona bem."
+- "As ligações estão boas."
 
-Rever: [Um site planeia-se antes de se escrever](../01-web-e-planeamento.md#um-site-planeia-se-antes-de-se-escrever), [O brief junta o plano num só documento](../01-web-e-planeamento.md#o-brief-junta-o-plano-num-só-documento) e [Exemplo guiado: o plano da Estante Digital](../01-web-e-planeamento.md#exemplo-guiado-o-plano-da-estante-digital).
+Rever: [O brief junta o plano num só documento](../01-web-e-planeamento.md#o-brief-junta-o-plano-num-só-documento).
+
+## O teu site
+
+### Exercício 14: O plano do teu site
+
+Faz o plano do teu site, com o tema que escolheste do menu do professor. Preenche a parte "O plano" de uma cópia do [modelo do brief](../../projeto/modelos/brief-e-wireframe.md). O [README dos modelos](../../projeto/modelos/README.md) diz como a fazer. O mapa tem pelo menos duas páginas. O mapa e os wireframes desenham-se em papel e fotografam-se.
+
+O plano está pronto quando um colega encontra nele uma informação que lhe pedes, sem explicações tuas. A cópia do brief e as fotografias ficam numa pasta com o nome do teu site, em minúsculas e sem espaços, como `sobrevive-a-noite`. É nessa pasta que vais escrever as páginas.
+
+Rever: [Um site planeia-se antes de se escrever](../01-web-e-planeamento.md#um-site-planeia-se-antes-de-se-escrever) e [Exemplo guiado: o plano do Sobrevive à Noite](../01-web-e-planeamento.md#exemplo-guiado-o-plano-do-sobrevive-à-noite).
 
 <details>
 <summary>Pista</summary>
 
-Segue a ordem do diagrama do guia: o utilizador, o conteúdo, o mapa, os wireframes, a verificação e o brief. Escolhe uma pessoa concreta, e não "toda a gente". Começa pequeno: três páginas bem pensadas valem mais do que vinte vazias.
+Já fizeste cada parte para o canal, nos exercícios 7 a 13. Segue a mesma ordem. Começa pequeno: três páginas bem pensadas valem mais do que vinte vazias.
 
 </details>
 
 ## Desafios
 
-1. Desenha o wireframe largo da página inicial do clube de teatro do exercício 6, já com os dois problemas corrigidos. Põe lado a lado o que achares que ganha em ficar lado a lado, sem mudar a ordem de leitura do wireframe estreito.
-
-2. Num site de receitas, pesquisaste "sopa" e, nos resultados, carregaste em Seguinte. A barra de endereço passou a mostrar `https://receitas.example.com/pesquisa.html?termo=sopa&pagina=2#resultados`. Parte o endereço em protocolo, domínio, caminho, parâmetros e fragmento, e diz o que achas que faz cada parâmetro. Rever: [O endereço de uma página](../01-web-e-planeamento.md#o-endereço-de-uma-página).
+1. Desenha o wireframe estreito da página de um clip. Decide o que a pessoa quer fazer a seguir, depois de o ver, e que ligações a levam lá. Confirma que cada ligação tem destino no teu mapa do exercício 9. Rever: [O mapa e os wireframes têm de concordar](../01-web-e-planeamento.md#o-mapa-e-os-wireframes-têm-de-concordar).
+2. Num site de clips, pesquisaste "panquecas" e, nos resultados, carregaste em Seguinte. A barra de endereço passou a mostrar `https://clips.example.com/pesquisa.html?termo=panquecas&pagina=2#resultados`. Parte o endereço em protocolo, domínio, caminho, parâmetros e fragmento, e diz o que achas que faz cada parâmetro. Rever: [O endereço de uma página](../01-web-e-planeamento.md#o-endereço-de-uma-página).
 
 ## Critérios de conclusão
 
-- Nos exercícios 1, 2 e 4, cada resposta tem uma justificação.
-- No exercício 3, as partes dos endereços estão separadas, e as duas perguntas da alínea c) têm a resposta explicada.
-- No exercício 5, o mapa tem a página inicial no topo e todas as páginas ligadas a ela.
-- No exercício 6, a tabela está completa, e os dois problemas têm uma correção cada.
-- O plano do teu site tem o brief, o mapa e os dois wireframes, e um colega encontrou nele o que procurava.
+- O `respostas.md` tem as respostas dos exercícios 1 a 9, 12 e 13, com as justificações que cada um pede.
+- O mapa do canal tem a página inicial no topo e todas as páginas ligadas a ela.
+- Os dois wireframes do canal têm as mesmas zonas, pela mesma ordem de leitura.
+- O brief do teu site tem a parte "O plano" preenchida, e um colega encontrou nele o que procurava.
+- Entregaste o `respostas.md`, os desenhos do canal e a pasta do plano do teu site, como o professor indicou.
 
 ![Rodapé](../../imagens/rodape.png)

@@ -4,7 +4,7 @@
 
 ## O que vais construir
 
-Neste laboratório não escreves código: vês as páginas por dentro, com as ferramentas do programador, e fazes experiências com elas. O que constróis é um ficheiro `registo.md`, com uma observação no fim de cada fase.
+Neste laboratório não escreves código: abres páginas por dentro, mudas uma, estragas um endereço e espreitas a conversa entre o browser e os servidores. O que constróis é um `registo.md`, com cinco observações tuas.
 
 1. [Fase 1: Uma página do teu disco não vem de um servidor](#fase-1-uma-página-do-teu-disco-não-vem-de-um-servidor)
 2. [Fase 2: O browser constrói uma árvore, o DOM](#fase-2-o-browser-constrói-uma-árvore-o-dom)
@@ -17,240 +17,221 @@ Neste laboratório não escreves código: vês as páginas por dentro, com as fe
 
 ## O que precisas
 
-- O Chrome ou o Edge: confirma que o tens abrindo-o. Deve aparecer uma janela com a barra de endereço no topo. Os passos são iguais nos dois.
-- O VS Code, o editor das aulas: confirma que o tens abrindo-o. Deve aparecer a janela do editor, com uma coluna de ícones à esquerda.
-- A pasta do repositório da disciplina, com a Estante Digital, o site de exemplo dos guias. Se ainda não a tens, "Preparar o projeto" diz como a obter.
-- Ligação à Internet, a partir da fase 4: confirma que a tens abrindo um site qualquer.
+- O Chrome ou o Edge. Os passos são iguais nos dois.
+- O VS Code, o editor das aulas.
+- A pasta da disciplina, com o Sobrevive à Noite, o site de exemplo dos guias. Se ainda não a tens, o passo 1 diz como a obter.
+- Internet, a partir da fase 4.
 
 ## Preparar o projeto
 
-1. Arranja a pasta do repositório da disciplina, se ainda não a tens, para teres a Estante Digital no teu disco. Se o professor não te disser outra forma, abre no browser o endereço `https://github.com/NunoMACastro/epms-2627-1ds-da`. Carrega no botão verde Code e escolhe Download ZIP. O browser descarrega um ficheiro ZIP, que guarda várias pastas num só ficheiro.
+1. Descarrega a pasta da disciplina, se ainda não a tens. No browser, abre `https://github.com/NunoMACastro/epms-2627-1ds-da`, carrega no botão verde Code e escolhe Download ZIP. O ZIP guarda várias pastas num só ficheiro.
 
-2. Descompacta o ZIP numa pasta tua, antes de abrires qualquer página lá de dentro, porque dentro do ZIP as ligações entre as páginas podem falhar. No Windows, carrega com o botão direito no ficheiro e escolhe a opção de extrair. No Mac, faz duplo clique no ficheiro. O que deves ver: uma pasta `epms-2627-1ds-da-main`, com as pastas `01-frontend`, `exemplos`, `imagens` e `projeto` lá dentro. No Windows, pode aparecer outra pasta com o mesmo nome dentro da primeira: abre-a até veres `01-frontend`. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+2. Descompacta o ZIP numa pasta tua, porque dentro dele as ligações entre as páginas podem falhar. No Windows, carrega com o botão direito no ficheiro e escolhe a opção de extrair. No Mac, faz duplo clique. O que deves ver: uma pasta `epms-2627-1ds-da-main`, com `01-frontend`, `exemplos` e `projeto` lá dentro. No Windows, pode haver outra pasta com o mesmo nome dentro da primeira.
 
-3. Abre no VS Code a pasta `epms-2627-1ds-da-main`, a que tem `01-frontend` lá dentro, porque é lá que vai ficar o teu registo. No menu File, escolhe Open Folder... e depois a pasta. Se o VS Code perguntar se confias nos autores dos ficheiros, carrega em "Yes, I trust the authors", porque são os ficheiros da disciplina. O que deves ver: à esquerda, o painel Explorer, com as pastas `01-frontend` e `exemplos`.
+3. Abre no VS Code a pasta que tem `01-frontend` lá dentro. No menu File, escolhe Open Folder... e depois a pasta. Se o VS Code perguntar se confias nos autores dos ficheiros, carrega em "Yes, I trust the authors", porque são os ficheiros da disciplina. O que deves ver: à esquerda, o painel Explorer, com as pastas.
 
-4. Cria o `registo.md`, o ficheiro onde escreves o que observas no fim de cada fase, a não ser que o professor te indique outro sítio. No painel Explorer, carrega numa zona vazia. Depois carrega no ícone de ficheiro novo, New File..., no topo do painel, ao lado do nome da pasta. Escreve `registo.md` e carrega em Enter.
-
-   O que deves ver: o `registo.md` no painel Explorer, ao lado das pastas, e aberto, vazio, no meio da janela. Sempre que escreveres nele, guarda com Ctrl+S, ou Cmd+S no Mac.
+4. Cria o `registo.md`, um ficheiro de texto simples, onde vais escrever as observações. No painel Explorer, carrega numa zona vazia. Depois carrega no ícone de ficheiro novo, New File..., no topo do painel, escreve `registo.md` e carrega em Enter. O que deves ver: o ficheiro na lista, ao lado das pastas, e aberto no meio da janela. Sempre que escreveres nele, guarda com Ctrl+S, ou Cmd+S no Mac.
 
 ## Fase 1: Uma página do teu disco não vem de um servidor
 
-Abres a Estante Digital a partir do teu disco e vês, pelo endereço, que nenhum servidor a enviou. Rever: [Uma página do teu disco não vem de um servidor](../01-web-e-planeamento.md#uma-página-do-teu-disco-não-vem-de-um-servidor).
+Abres o Sobrevive à Noite a partir do teu disco e vês, pelo endereço, que nenhum servidor o enviou. Rever: [Uma página do teu disco não vem de um servidor](../01-web-e-planeamento.md#uma-página-do-teu-disco-não-vem-de-um-servidor).
 
-1. Abre a página inicial da Estante Digital. No browser, carrega em Ctrl+O (Cmd+O no Mac), vai à pasta do repositório e abre `exemplos/frontend/estante-digital/index.html`. O que deves ver: uma página com o título "Recomendados pela turma" e listas de livros, vídeos e sítios. É texto preto sobre fundo branco, sem estilos. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+1. No browser, carrega em Ctrl+O, ou Cmd+O no Mac. Na pasta da disciplina, abre `exemplos/frontend/sobrevive-a-noite-so-com-html/index.html`. O que deves ver: o título "Quem podes encontrar esta noite" e uma lista de mobs, em texto preto sobre fundo branco. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-2. Antes de olhares para a barra de endereço, prevê: o endereço desta página começa por `https://` ou por outra coisa? Depois, carrega uma vez na barra de endereço, porque o Chrome esconde o início até carregares lá. O que deves ver: o endereço começa por `file:///`, seguido do caminho do ficheiro no teu disco, com `index.html` no fim. Isto quer dizer que o browser leu o ficheiro diretamente do disco, sem servidor nenhum.
+2. Antes de olhares para a barra de endereço, prevê: o endereço começa por `https://` ou por outra coisa? Carrega uma vez na barra, porque o Chrome esconde o início. O que deves ver: `file:///`, seguido do caminho do ficheiro no teu disco. O browser leu-o de lá, sem o pedir a ninguém.
 
-3. Carrega na ligação "Sobre" e depois em "Início", no menu. O que deves ver: o endereço continua a começar por `file:///`. Só muda o nome do ficheiro no fim, de `index.html` para `sobre.html` e outra vez para `index.html`.
+3. Carrega em "A primeira noite", no menu, e depois em "Mobs". O que deves ver: só muda o nome do ficheiro, no fim do endereço. As duas páginas estão na mesma pasta do teu disco.
 
 ### Paragem 1
 
-Tens a Estante Digital aberta a partir do teu disco. Escreve no `registo.md` a observação 1: o início do endereço, `file:///`, seguido do caminho da tua pasta.
-
-Pensa antes de continuares: se enviasses este endereço a um colega, por mensagem, ele via a página no computador dele? A resposta: não. O endereço aponta para um ficheiro no teu disco, e no computador do colega esse ficheiro não está nesse sítio.
+O Sobrevive à Noite está aberto a partir do teu disco, e sabes em que pasta está.
 
 ## Fase 2: O browser constrói uma árvore, o DOM
 
-Abres as ferramentas do programador e encontras, na árvore do DOM, cada parte da página. Rever: [O browser constrói uma árvore, o DOM](../01-web-e-planeamento.md#o-browser-constrói-uma-árvore-o-dom) e [As ferramentas do programador](../01-web-e-planeamento.md#as-ferramentas-do-programador).
+Abres as ferramentas do programador e encontras, na árvore, cada parte da página. Rever: [O browser constrói uma árvore, o DOM](../01-web-e-planeamento.md#o-browser-constrói-uma-árvore-o-dom) e [As ferramentas do programador](../01-web-e-planeamento.md#as-ferramentas-do-programador).
 
-1. Abre as ferramentas do programador, as ferramentas do browser que mostram a página por dentro. Com a Estante Digital aberta, carrega em F12 (Cmd+Option+I no Mac). O que deves ver: as ferramentas abrem-se à direita ou em baixo da janela, com uma fila de separadores no topo, como Elements e Console. Se não estiverem em Elements, carrega em Elements, que em português pode aparecer como Elementos. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+1. Com a página dos mobs aberta, carrega em F12, ou Cmd+Option+I no Mac. O que deves ver: as ferramentas abrem-se à direita ou em baixo, com uma fila de separadores no topo. Se não estiverem em Elements, carrega nele. Em português, pode chamar-se Elementos. Se as ferramentas não abrirem, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-2. Olha para a árvore. O que deves ver: `html` em cima e, lá dentro, `head` e `body`. Antes do `html` aparecem o `<!doctype html>` e, a verde, comentários: notas para quem lê o código, que o browser não mostra na página. Os pequenos triângulos à esquerda de cada linha abrem e fecham cada ramo. Abre o `body` e, lá dentro, o `main`.
+2. Olha para a árvore. O que deves ver: o `html` e, lá dentro, o `head` e o `body`. As linhas entre `<!--` e `-->` são comentários, notas para quem lê o código. Os triângulos à esquerda abrem e fecham cada ramo. Dentro do `body`, abre o `main`.
 
-3. Passa o rato devagar pelas linhas da árvore, sem carregar. O que deves ver: na página, a parte que corresponde a cada linha fica pintada de azul. Isto quer dizer que cada ramo da árvore desenha uma parte da página.
+3. Da árvore para a página. Passa o rato pelas linhas, sem carregar. O que deves ver: a parte da página que cada linha desenha fica pintada.
 
-4. Agora faz o caminho contrário, da página para a árvore. Na página, carrega com o botão direito no título grande e escolhe Inspecionar, ou Inspect, com o browser em inglês. O que deves ver: as ferramentas saltam para a linha desse título e deixam-na selecionada. A linha começa por `<h1>`: o título grande é um elemento `h1`.
+4. Da página para a árvore. Carrega com o botão direito no título grande e escolhe Inspecionar. O que deves ver: a linha dele, selecionada, a começar por `<h1`.
 
-5. Há ainda uma terceira forma. No canto superior esquerdo das ferramentas, carrega no ícone com uma seta a apontar para um quadrado e depois carrega na ligação "Sobre" do menu. O que deves ver: fica selecionada uma linha que começa por `<a`, que é como o HTML marca uma ligação.
+5. Também da página para a árvore, com outra ferramenta. No canto superior esquerdo das ferramentas, carrega no ícone com uma seta a apontar para um quadrado, e depois em "A primeira noite", no menu. O que deves ver: uma linha que começa por `<a`, o elemento de uma ligação.
+
+6. Escolhe três coisas da página, que não sejam o título nem o menu, e descobre o elemento de cada uma. Escreve-as no `registo.md`, como observação 1. Para cada uma, diz também qual dos três caminhos usaste, e porquê.
 
 ### Paragem 2
 
-Encontras na árvore a linha de qualquer parte da página, e na página a parte de qualquer linha. Escreve no `registo.md` a observação 2: o elemento do título grande, `h1`.
-
-Pensa antes de continuares: das três formas de ligar a página à árvore, qual usavas para descobrir que elemento é o logótipo, e porquê? A resposta: a segunda ou a terceira, porque partem da página: já vês o logótipo e queres a sua linha na árvore. A primeira serve para o caminho contrário. A linha do logótipo começa por `<img`, que é como o HTML marca uma imagem.
+Encontras na árvore qualquer parte da página, e a observação 1 tem três elementos que tu escolheste.
 
 ## Fase 3: Mudar o DOM não muda o ficheiro
 
 Mudas o título da página no DOM e confirmas que o ficheiro fica igual. Rever: [Mudar o DOM não muda o ficheiro](../01-web-e-planeamento.md#mudar-o-dom-não-muda-o-ficheiro).
 
-1. Na árvore, seleciona outra vez a linha do `h1` e faz duplo clique no texto do título, entre `<h1>` e `</h1>`. O que deves ver: o texto passa a poder ser editado, como numa caixa de texto.
+1. Na árvore, faz duplo clique no texto do título, entre `<h1>` e `</h1>`. Apaga-o, escreve `Hoje ninguém te ataca` e carrega em Enter. O que deves ver: o título mudou na página.
 
-2. Apaga o texto, escreve `Olá, sou o DOM` e carrega em Enter. O que deves ver: na página, o título passou a dizer "Olá, sou o DOM".
+2. Carrega em Ctrl+U, ou Cmd+Option+U no Mac, que mostra o código-fonte, o texto do ficheiro, num separador novo. O que deves ver: o `h1` continua a dizer "Quem podes encontrar esta noite". Fecha esse separador.
 
-3. Antes do passo seguinte, prevê: no código-fonte da página, que é o texto do ficheiro, o que diz agora o título? Depois carrega em Ctrl+U (Cmd+Option+U no Mac), que abre o código-fonte num separador novo do browser. O que deves ver: o `h1` continua a dizer "Recomendados pela turma", porque o ficheiro não mudou. Fecha esse separador. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+3. Carrega em F5, ou Cmd+R no Mac, para recarregar a página. O que deves ver: o título antigo. O browser deitou fora o DOM que mudaste e construiu outro, a partir do ficheiro. A tua mudança só existia nesta cópia: num site a sério, mais ninguém a via.
 
-4. Volta à página e recarrega-a com F5 (Cmd+R no Mac). O que deves ver: o título volta a ser "Recomendados pela turma". Isto quer dizer que o browser construiu um DOM novo a partir do ficheiro, e a tua mudança desapareceu.
-
-5. Escreve no `registo.md`, como observação 3, por palavras tuas e com as palavras "ficheiro" e "DOM", o que esta experiência mostrou. Uma resposta completa diz o que mudou, o que ficou igual e porque é que a mudança desapareceu. Por exemplo: "Mudei o DOM, e por isso a página mudou. O ficheiro no disco não mudou. Quando recarreguei, o browser construiu um DOM novo a partir do ficheiro, e a mudança desapareceu."
+4. No `registo.md`, escreve a observação 2: duas ou três frases a explicar esta experiência a quem não a viu. Tens de dizer o que mudou, o que ficou igual e porque é que a mudança desapareceu, com as palavras "ficheiro" e "DOM".
 
 ### Paragem 3
 
-Mostraste com uma experiência que mudar o DOM não muda o ficheiro, e não estragaste nada. A tua observação 3 diz o que mudou, o que ficou igual e porque é que a mudança desapareceu.
-
-Pensa antes de continuares: se o professor mudasse o título da Estante Digital nas ferramentas do programador do computador dele, o teu título mudava? A resposta: não. Ele mudava só o DOM da cópia que o browser dele tem aberta, e os ficheiros ficavam iguais.
+O título voltou ao que era, e a tua observação 2 explica porquê.
 
 ## Fase 4: O browser acrescenta o que falta no ficheiro
 
-Visitas uma cópia do primeiro site da Web, de 1992, e encontras no DOM elementos que o ficheiro não tem. Rever: [O browser acrescenta o que falta no ficheiro](../01-web-e-planeamento.md#o-browser-acrescenta-o-que-falta-no-ficheiro).
+Abres uma cópia do primeiro site da Web, de 1992, e encontras no DOM elementos que o ficheiro não tem. Rever: [O browser acrescenta o que falta no ficheiro](../01-web-e-planeamento.md#o-browser-acrescenta-o-que-falta-no-ficheiro).
 
-1. Num separador novo, escreve este endereço e carrega em Enter:
+1. Num separador novo, abre este endereço, que é o de uma cópia guardada pelo W3C:
 
    ```text
-   https://info.cern.ch/hypertext/WWW/TheProject.html
+   https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html
    ```
 
-   O que deves ver: uma página em inglês, com o título "World Wide Web", só com texto e ligações azuis e sublinhadas. É uma das primeiras páginas da Web, guardada pelo CERN tal como era. Se a página não abrir, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O que deves ver: uma página em inglês, com o título "World Wide Web", só com texto e ligações. Se não abrir, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-2. Carrega em Ctrl+U (Cmd+Option+U no Mac) para ver o código-fonte. O que deves ver, em três pormenores:
+2. Abre o código-fonte e lê as primeiras cinco linhas. O que deves ver: os nomes em maiúsculas, como se escrevia nos anos 90, e nenhum `<!doctype html>`. No lugar do `head` de hoje está `<HEADER>`, com o `<TITLE>` lá dentro. Deixa este separador aberto.
 
-   - os nomes entre `<` e `>` estão em maiúsculas, como `<TITLE>` e `<H1>`, como se escrevia nos anos 90;
-   - não há `<!doctype html>` no início;
-   - no lugar onde hoje se escreveria `<head>` está `<HEADER>`, com o `<TITLE>` lá dentro.
+3. Volta à página, abre as ferramentas em Elements e compara a árvore com o código-fonte. O que deves ver: o `html` e um `head` vazio, que não estão no ficheiro. Abre o `header`, dentro do `body`: o `title` foi lá parar.
 
-   Não feches o separador do código-fonte: vais compará-lo com a árvore no passo seguinte.
+   Para as regras de hoje, um `header` é um cabeçalho que se vê, e fica no `body`. O browser não adivinhou que o `HEADER` de 1992 era a cabeça da página.
 
-3. Antes de abrires a árvore, prevê: vais encontrar lá elementos que o ficheiro não tem? Depois volta ao separador da página, abre as ferramentas do programador no separador Elements e compara o topo da árvore com o código-fonte. Abre também o `body`, e lá dentro o `header`. O que deves ver: a árvore começa por `html`, com um `head` vazio e um `body`, e o `header` está dentro do `body`.
-
-4. Descobre os dois elementos que estão no DOM e não estão no ficheiro, e dentro de que elemento foi parar o `title`. A resposta: o `html` e o `head`, e o `title` foi parar dentro do `header`. O `body` não conta, porque o ficheiro tem `<BODY>` na linha 5. A seguir ao `title`, no mesmo `header`, está um elemento `nextid`, de 1992, que hoje não quer dizer nada.
+4. Na mesma página, carrega na ligação "People" e faz a mesma comparação. No `registo.md`, escreve a observação 3. Diz o que o browser acrescentou nesta página e onde ficou o `title` desta vez. Explica porque é que ficou num sítio diferente.
 
 ### Paragem 4
 
-Viste numa página verdadeira que o DOM tem elementos que o ficheiro não tem. Escreve no `registo.md` a observação 4: os dois elementos acrescentados, e onde foi parar o `title`.
-
-Pensa antes de continuares: porque é que o `title` foi parar dentro de um `header`, no `body`? A resposta: para as regras de hoje, um `header` é um cabeçalho que se vê, e fica no `body`. O browser não percebeu que o `HEADER` de 1992 queria dizer a cabeça da página. Pô-lo no `body`, com o `title` dentro, e deixou o `head` vazio.
+Viste, em duas páginas verdadeiras, um DOM diferente do ficheiro.
 
 ## Fase 5: O endereço de uma página
 
 Partes o endereço do primeiro site nas suas partes. Rever: [O endereço de uma página](../01-web-e-planeamento.md#o-endereço-de-uma-página).
 
-1. Volta ao separador do primeiro site e carrega uma vez na barra de endereço, como na fase 1, para veres o endereço completo. Separa o protocolo, que vem antes de `://`, o domínio, que vai daí até à barra seguinte, e o caminho, que é o resto. A resposta: o protocolo é `https`, o domínio é `info.cern.ch` e o caminho é `/hypertext/WWW/TheProject.html`.
+1. Volta à página "World Wide Web", carrega na barra de endereço e lê o endereço por partes. O `https` é o protocolo, `www.w3.org` é o domínio, e o resto é o caminho. No caminho, `TheProject.html` é o ficheiro, e o que vem antes são pastas do servidor. A pasta `19921103-hypertext` tem no nome a data que o W3C deu à cópia.
 
-2. Compara com o endereço da Estante Digital, da fase 1. O que deves ver: o da Estante começa por `file:///` e não tem domínio, porque não veio de nenhum servidor.
+2. No fim do endereço, troca `TheProject.html` por `WhatIs.html` e carrega em Enter. O que deves ver: a página "What is HyperText", que explica o que é o hipertexto. Mudaste o caminho, e o servidor enviou outro ficheiro da mesma pasta. Volta atrás.
 
 ### Paragem 5
 
-Sabes dizer as partes de um endereço. Escreve no `registo.md` a observação 5: o protocolo, o domínio e o caminho do endereço do primeiro site.
-
-Pensa antes de continuares: no caminho `/hypertext/WWW/TheProject.html`, o que é a parte `TheProject.html`? A resposta: o nome do ficheiro, dentro das pastas `hypertext` e `WWW` do servidor.
+Sabes ler um endereço, e já mudaste um à mão.
 
 ## Fase 6: O pedido diz o que o browser quer
 
-Segues, no separador Network, o pedido que o browser fez para mostrar o primeiro site. Rever: [O pedido diz o que o browser quer](../01-web-e-planeamento.md#o-pedido-diz-o-que-o-browser-quer).
+Segues, no separador Network, os pedidos que o browser faz ao servidor. Rever: [O pedido diz o que o browser quer](../01-web-e-planeamento.md#o-pedido-diz-o-que-o-browser-quer).
 
-1. Ainda na página do primeiro site, com as ferramentas abertas, carrega no separador Network (em português, Rede). O que deves ver: a lista está vazia, porque as ferramentas só registam os pedidos feitos enquanto estão abertas.
+1. Na página do primeiro site, com as ferramentas abertas, carrega no separador Network, em português Rede. O que deves ver: uma lista, vazia ou com poucas linhas. As ferramentas registam aqui os pedidos feitos enquanto estão abertas.
 
-2. Na fila de cima do separador, marca a caixa Disable cache (em português, Desativar cache). A cache é a cópia que o browser guardou da página na primeira visita. Sem a caixa marcada, ele podia usá-la em vez de pedir a página ao servidor.
+2. Na fila de cima do separador, marca a caixa Disable cache, em português Desativar cache. A cache é a cópia da página que o browser guardou na primeira visita. Com a caixa marcada, ele pede sempre a página ao servidor.
 
-3. Recarrega a página com F5 (Cmd+R no Mac). O que deves ver: aparece uma linha com o nome `TheProject.html`. É o pedido que o browser fez ao servidor. Na barra de baixo das ferramentas, o total de pedidos é 1, porque esta página é só texto. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+3. Recarrega. O que deves ver: duas linhas. O `TheProject.html` é a página. O `favicon.ico` é o ícone do separador, que o browser pede sozinho. A página de 1992 é só texto, e não pede mais nada.
 
-4. Carrega na linha `TheProject.html`. No painel que se abre, carrega no separador Headers, em português Cabeçalhos, que mostra o que foi no pedido e veio na resposta. Procura o endereço do pedido, Request URL, e o método, Request Method. O que deves ver: o endereço é o da barra de endereço, e o método é `GET`. Isto quer dizer que o browser pediu ao servidor "dá-me este ficheiro".
+4. Carrega na linha `TheProject.html` e, no painel que se abre, no separador Headers, em português Cabeçalhos. O que deves ver: em Request URL, o endereço da página, e em Request Method, `GET`. O browser pediu "dá-me este ficheiro".
+
+5. Na página, carrega na ligação "People". Na lista aparece um pedido novo: abre-o e vê o método. O que deves ver: também `GET`. Carregar numa ligação é pedir outro ficheiro.
 
 ### Paragem 6
 
-Seguiste um pedido, com o endereço e o método. Escreve no `registo.md` a observação 6: o método do pedido de `TheProject.html`, que é `GET`.
-
-Pensa antes de continuares: quando carregas numa ligação, que método usa o browser? A resposta: também o `GET`, porque está a pedir outro ficheiro ao servidor.
+Sabes encontrar um pedido no separador Network e ler o endereço e o método.
 
 ## Fase 7: A resposta diz como correu o pedido
 
-Lês o código da resposta a um pedido que correu bem, e provocas um pedido que corre mal. Rever: [A resposta diz como correu o pedido](../01-web-e-planeamento.md#a-resposta-diz-como-correu-o-pedido).
+Lês o código de um pedido que correu bem e provocas um que corre mal. Rever: [A resposta diz como correu o pedido](../01-web-e-planeamento.md#a-resposta-diz-como-correu-o-pedido).
 
-1. No separador Headers, que ainda tens aberto, procura o código de resposta, Status Code. O que deves ver: `200 OK`. Isto quer dizer que o servidor encontrou a página e a enviou. Fecha o painel do pedido, no X do canto, e o mesmo 200 aparece na coluna Status da lista. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+1. No separador Headers do pedido de `People.html`, procura Status Code. O que deves ver: `200`. O servidor encontrou o ficheiro e enviou-o. Fecha o painel, no X: o mesmo número está na coluna Status da lista.
 
-2. Agora provoca um erro de propósito. Antes de o fazeres, prevê: que código de resposta vai dar uma página que não existe? Na barra de endereço, muda o fim do endereço de `TheProject.html` para `NaoExiste.html` e carrega em Enter. O que deves ver: a página mostra "Not Found", e no separador Network a linha `NaoExiste.html` tem o código 404. O servidor respondeu, mas a dizer que o que pediste não existe.
+   A lista limpa-se quando mudas de página. Por isso, escreve já no `registo.md` a primeira linha da observação 4. Leva o nome do ficheiro, o método, o código e o que o código quer dizer.
+
+2. No fim do endereço, troca `People.html` por `NaoExiste.html` e carrega em Enter. O que deves ver: a página "Page Not Found" e, na lista, a linha `NaoExiste.html` com o código 404. Há mais linhas, porque a página de erro do W3C é de hoje e traz imagens e estilos. O servidor está bem e respondeu: o problema está no que pediste. Escreve a segunda linha da observação 4.
+
+3. Volta atrás até à página "World Wide Web" e carrega noutra ligação, à tua escolha. Antes de olhares para a lista, prevê: que código vai dar? Escreve a terceira linha da observação 4, com o que viste.
 
 ### Paragem 7
 
-Leste o código de uma resposta certa e o de uma resposta a um pedido que falhou. Escreve no `registo.md` a observação 7: o código de `TheProject.html`, 200, e o de `NaoExiste.html`, 404.
-
-Pensa antes de continuares: o 404 começa por 4, e o 500, que quer dizer que o servidor avariou, começa por 5. O que diz o primeiro algarismo? A resposta: a família do código. Um código começado por 4 quer dizer que o problema está no pedido, aqui uma página que não existe. Um começado por 5 quer dizer que o problema é do servidor.
+A observação 4 tem três pedidos: um de `People.html`, um que falhou e um que tu escolheste.
 
 ## Fase 8: Uma página de hoje faz muitos pedidos
 
-Contas os pedidos de uma página de hoje e comparas com os do primeiro site. Rever: [Uma página de hoje faz muitos pedidos](../01-web-e-planeamento.md#uma-página-de-hoje-faz-muitos-pedidos).
+Contas os pedidos de duas páginas de hoje e comparas com os do primeiro site. Rever: [Uma página de hoje faz muitos pedidos](../01-web-e-planeamento.md#uma-página-de-hoje-faz-muitos-pedidos).
 
-1. Abre um separador novo e, nele, as ferramentas do programador no separador Network. Abre-as antes de escrever o endereço, porque só registam os pedidos feitos com elas abertas. Depois escreve este endereço, o da página do repositório da disciplina, e carrega em Enter:
+1. Abre um separador novo e, nele, as ferramentas em Network. Só depois abre a página da disciplina no GitHub:
 
    ```text
    https://github.com/NunoMACastro/epms-2627-1ds-da
    ```
 
-2. Antes de olhares para a barra de baixo das ferramentas, prevê: esta página vai fazer mais ou menos pedidos do que o primeiro site? Depois olha para o total de pedidos. O que deves ver: mais de cem. O número exato muda de visita para visita.
+   Antes de olhares para a barra de baixo das ferramentas, prevê: quantos pedidos fez esta página? O que deves ver: o número, antes da palavra `requests`. São dezenas, muitas vezes mais de cem, e o número muda de visita para visita.
+
+2. Carrega no título da coluna Type, para juntar os ficheiros do mesmo tipo. O que deves ver: folhas de estilos, em `stylesheet`, JavaScript, em `script`, e imagens, em `png`, `jpeg` ou `svg+xml`. Cada ficheiro de que a página precisa é um pedido.
+
+3. Faz o mesmo com a página inicial de um site que uses. No `registo.md`, escreve a observação 5: os pedidos do primeiro site, os do GitHub e os do site que escolheste. Diz também que tipo de ficheiro há mais na lista desse site.
 
 ### Paragem 8
 
-Viste que uma página de hoje faz muitos pedidos. Escreve no `registo.md` a observação 8: o número de pedidos do primeiro site, 1, e o da página do GitHub.
-
-Pensa antes de terminares: porque é que a página do GitHub faz tantos mais pedidos do que a de 1992? A resposta: a de 1992 é um só ficheiro, só com texto. A do GitHub precisa também de imagens, ícones, folhas de estilos, JavaScript e tipos de letra, e cada ficheiro é um pedido.
-
-O teu `registo.md` tem as oito observações. É o resultado deste laboratório.
+O teu `registo.md` tem as cinco observações.
 
 ## Se alguma coisa falhar
 
-1. As ferramentas do programador abriram? Se o F12 não abre nada, experimenta Fn+F12 ou Ctrl+Shift+I (Cmd+Option+I no Mac). Também podes usar o botão direito do rato e Inspecionar.
-2. Os nomes estão em português? Elementos, Consola e Rede são Elements, Console e Network, pela mesma ordem.
-3. As ferramentas estão abertas no separador certo do browser? Cada separador tem as suas. Se mudaste de separador, abre-as outra vez.
+1. As ferramentas do programador abriram? Se o F12 não abre nada, ou muda o volume do som, experimenta Fn+F12, Ctrl+Shift+I, ou Cmd+Option+I no Mac. Também podes usar o botão direito do rato e Inspecionar.
+2. Os nomes estão em português? Elementos, Consola e Rede são Elements, Console e Network.
+3. As ferramentas estão abertas no separador certo do browser? Cada separador tem as suas.
 4. Tens Internet? As fases 4 a 8 precisam dela.
 
-### O F12 não abre nada, ou muda o volume do som
+### O Edge pergunta se queres abrir as ferramentas do programador
 
-Em alguns portáteis, as teclas F só funcionam com a tecla Fn carregada. Usa Fn+F12, Ctrl+Shift+I, ou o botão direito do rato e Inspecionar.
-
-### No Edge, o F12 abre uma janela a perguntar se queres abrir as ferramentas do programador
-
-O Edge pede confirmação da primeira vez. Escolhe a opção de abrir as ferramentas.
+Pede confirmação da primeira vez. Escolhe a opção de as abrir.
 
 ### As ferramentas do programador não abrem de maneira nenhuma
 
 Podem estar desativadas nos computadores da escola. Avisa o professor.
 
-### As ferramentas abriram num sítio incómodo, a tapar a página
+### As ferramentas tapam a página
 
 No canto superior direito das ferramentas há um botão com três pontos. Em Dock side, escolhe outra posição.
 
-### Não encontro a pasta `01-frontend` dentro da pasta descompactada
+### As ligações do Sobrevive à Noite não abrem, ou os desenhos não aparecem
 
-No Windows, a pasta descompactada pode ter outra pasta com o mesmo nome lá dentro. Abre-a até veres `01-frontend` e `exemplos`.
-
-### As ligações da Estante Digital não abrem, ou o logótipo não aparece
-
-Abriste a página dentro do ZIP, sem o descompactar. Descompacta-o, como diz o passo 2 de "Preparar o projeto", e abre a página a partir da pasta descompactada.
+Abriste a página dentro do ZIP. Descompacta-o, como diz "Preparar o projeto", e abre a página a partir da pasta descompactada.
 
 ### Não consigo mudar o título no código-fonte
 
-O código-fonte, que se abre com Ctrl+U, mostra o ficheiro e não deixa editar. O título muda-se no separador Elements, com duplo clique no texto do `h1`.
+O código-fonte mostra o ficheiro e não deixa editar. O título muda-se no separador Elements, com duplo clique no texto do `h1`.
 
 ### O Ctrl+U não mostra nada
 
-Em alguns browsers o atalho é outro. Carrega com o botão direito numa zona vazia da página e escolhe Ver código-fonte da página, ou View page source, com o browser em inglês.
+Carrega com o botão direito numa zona vazia da página e escolhe Ver código-fonte da página.
+
+### O browser avisa que a ligação não é privada
+
+Quer dizer que não consegue confirmar que o servidor é quem diz ser. Não avances. Confirma o endereço, letra a letra. Se estiver certo, avisa o professor.
 
 ### A página do primeiro site não abre
 
-Não há ligação à Internet, ou a rede da escola bloqueia o endereço. Avisa o professor, que pode projetar o que se vê nas fases 4 a 8.
+A rede da escola pode bloquear o endereço. Avisa o professor, que pode projetar o que se vê nas fases 4 a 7.
 
 ### O separador Network está vazio
 
-As ferramentas só registam os pedidos feitos com elas abertas. Recarrega a página com as ferramentas abertas.
+As ferramentas só registam os pedidos feitos com elas abertas. Recarrega a página.
 
 ### Na coluna Status aparece 304, e não 200
 
-O browser já tinha guardado uma cópia da página e só perguntou ao servidor se ela tinha mudado. O 304 quer dizer "não mudou, usa a cópia que tens". Marca a caixa Disable cache, na fila de cima do separador Network, e recarrega.
+O browser já tinha uma cópia da página e só perguntou ao servidor se tinha mudado. O 304 quer dizer "usa a cópia que tens". Marca a caixa Disable cache e recarrega.
 
 ## Desafios
 
 Escreve as explicações dos desafios no fim do teu `registo.md`.
 
-1. Na Estante Digital, muda no DOM o texto da ligação "Sobre", do menu, para "Quem somos", e depois carrega nela. A ligação leva à mesma página que antes? Na página a que chegas, o menu diz "Sobre" ou "Quem somos"? Explica o que viste com as palavras "ficheiro" e "DOM". Pista: pensa no que o browser faz sempre que abre uma página.
-
-2. Na Estante Digital, o browser acrescenta à árvore algum elemento, como fez com o primeiro site? Confirma, comparando o código-fonte com o topo da árvore, e explica o que viste. Pista: procura no código-fonte da Estante as partes que faltavam ao ficheiro de 1992.
-
-3. Na barra de endereço da Estante Digital, muda `index.html` para `naoexiste.html` e carrega em Enter. O que aparece? Porque é que não é um 404, como no primeiro site? Pista: pensa em quem responde ao pedido quando a página vem do teu disco.
+1. No Sobrevive à Noite, muda no DOM o texto da ligação "A primeira noite", do menu, para "Fugir", e depois carrega nela. A ligação leva à mesma página que antes? Na página a que chegas, o que diz o menu? Explica o que viste com as palavras "ficheiro" e "DOM". Pista: pensa no que o browser faz sempre que abre uma página.
+2. No Sobrevive à Noite, o browser também acrescenta à árvore algum elemento, como fez com o primeiro site? Confirma nas três páginas, comparando o código-fonte com a árvore, e explica o que viste. Pista: procura no código-fonte as partes que faltavam ao ficheiro de 1992.
+3. Na barra de endereço do Sobrevive à Noite, muda `index.html` para `naoexiste.html` e carrega em Enter. O que aparece? Porque é que não é um 404, como no primeiro site? Pista: pensa em quem responde ao pedido quando a página vem do teu disco.
 
 ## Antes de terminares
 
-- [ ] O teu `registo.md` tem as oito observações e as frases da fase 3, e está guardado.
-- [ ] Sabes abrir as ferramentas do programador e encontrar na árvore qualquer parte de uma página.
-- [ ] Sabes seguir um pedido no separador Network e ler o método e o código de resposta.
+- [ ] O teu `registo.md` tem as cinco observações, escritas por ti, e está guardado.
+- [ ] Sabes encontrar na árvore qualquer parte de uma página.
+- [ ] Sabes encontrar um pedido no separador Network e ler o método e o código de resposta.
+- [ ] Entregaste o `registo.md`, como o professor indicou.
 
 ![Rodapé](../../imagens/rodape.png)
