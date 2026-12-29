@@ -22,7 +22,7 @@ ficha-git/
 └── respostas.md
 ```
 
-No VS Code, abre a pasta `canal`, e não a `ficha-git`, porque é na `canal` que o Git vai trabalhar. O `respostas.md` abre-se com Open File..., no menu File.
+No VS Code, abre a pasta `canal`, e não a `ficha-git`, porque é na `canal` que o Git vai trabalhar. O `respostas.md` fica fora dela, e abre-se à parte.
 
 ## Perceber o Git
 

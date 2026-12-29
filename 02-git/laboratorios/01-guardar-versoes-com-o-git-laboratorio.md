@@ -298,7 +298,7 @@ Lês o histórico da cópia e guardas a versão curta no `registo.md`. Rever: [O
    8b216b2 Guarda a primeira versão do site
    ```
 
-3. Abre o `registo.md`, com Open File..., no menu File. Está ao lado da pasta do teu site: confirma o caminho, porque o portátil pode mostrar o de outro colega. No fim, escreve o título `## Laboratório do Git` e cola as duas linhas do `git log --oneline`. É a versão curta que se cola, porque cabe um commit em cada linha.
+3. Abre o `registo.md`, com Open File..., no menu File. Está ao lado da pasta do teu site: confirma o caminho, porque o portátil pode mostrar o de outro colega. No fim, escreve o título `## Laboratório do Git` e cola as duas linhas do `git log --oneline`. É a versão curta que se cola, porque cabe um commit em cada linha e não mostra o email do autor.
 
 ### Paragem 8
 

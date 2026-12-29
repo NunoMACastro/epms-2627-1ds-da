@@ -497,7 +497,7 @@ Na pasta do teu site, trocas o email pelo privado, ligas o repositório ao GitHu
 
    O envio usa a conta com que entraste na fase 11. O que deves ver: as linhas com contagens, e no fim `main -> main` e `branch 'main' set up to track 'origin/main'.`. Se aparecer um pedido para entrares, no terminal ou numa janela, não escrevas nada e vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-5. No GitHub, recarrega a página do repositório, com F5. O que deves ver: os ficheiros do teu site, com o README por baixo. No topo da lista está o último commit, com o identificador curto. Corre o `git log --oneline -1` no terminal e confirma que é o mesmo.
+5. No GitHub, recarrega a página do repositório. O que deves ver: os ficheiros do teu site, com o README por baixo. No topo da lista está o último commit, com o identificador curto. Corre o `git log --oneline -1` no terminal e confirma que é o mesmo.
 
 6. No `README.md` do site, na linha "Como guardaste as versões", diz onde está o repositório, e guarda. No exemplo: "Com o Git, com um commit por alteração. O repositório está em https://github.com/UTILIZADOR/tier-list-da-primeira-noite."
 

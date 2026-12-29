@@ -261,21 +261,13 @@ Rever: [A conta e o email privado](../02-partilhar-versoes-com-o-github.md#a-con
 
 ### Exercício 19: Uma aula inteira
 
-O Dinis usou um portátil da escola para mudar o site, que já está no GitHub. O repositório é da Bia, que o autorizou a enviar. Na véspera, a Bia tinha enviado dois commits. Isto foi tudo o que ele correu nessa aula:
+O site já está no GitHub. O repositório é da Bia, que autorizou o Dinis a enviar, e na véspera ela enviou dois commits. Hoje, o Dinis vai acrescentar o direto do bolo ao `diretos.html`, num portátil da escola. A pasta do site já lá está, com o nome e o email dele.
 
-```text
-gh auth login
-gh auth status
-git add diretos.html
-git commit -m "Acrescenta o direto do bolo"
-git push
-```
+**a)** Escreve, por ordem, todos os comandos que ele corre nessa aula, do momento em que se senta ao momento em que se levanta. Marca também quando muda o ficheiro.
 
-**a)** Faltam dois comandos da rotina. Quais são, e em que sítio da lista entram?
+**b)** Na tua lista, há um comando que põe o site em dia antes da mudança, e outro que sai do GitHub. Diz o que acontecia se faltasse cada um.
 
-**b)** Para cada um, diz o que acontece por ele ter faltado.
-
-**c)** O colega que usou o portátil a seguir correu o `gh auth status`. O que viu, e o que deve fazer?
+**c)** O Dinis esqueceu-se de sair. O colega que usou o portátil a seguir correu o `gh auth status`. O que viu, e o que deve fazer?
 
 Rever: [Entrar no GitHub no início da aula](../02-partilhar-versoes-com-o-github.md#entrar-no-github-no-início-da-aula) e [Sair do GitHub no fim da aula](../02-partilhar-versoes-com-o-github.md#sair-do-github-no-fim-da-aula).
 
